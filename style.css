@@ -1715,3 +1715,10 @@ html[data-layout=desktop] .panel{width:clamp(350px,32vw,490px);flex-shrink:0}
 html[data-layout=desktop] .app-header{padding:14px 16px 8px}
 html[data-layout=desktop] .place-list{padding:8px 12px}
 html[data-layout=desktop] .mobile-view-switch{display:none}
+
+/* Görünüm seçimi her iki düzende de ekranın altında kalır. */
+.app-shell{height:calc(100% - 44px - env(safe-area-inset-bottom));height:calc(100dvh - 44px - env(safe-area-inset-bottom))}
+.layout-footer{height:calc(44px + env(safe-area-inset-bottom));padding:4px 12px calc(4px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:flex-end;gap:8px;background:var(--menu-bg);border-top:1px solid var(--border);color:var(--text-muted);font-size:12px}
+.layout-footer .layout-switch{display:flex;gap:5px;margin:0}
+html[data-layout=mobile] .layout-footer{justify-content:center}
+html[data-layout=mobile] .app-shell.view-list .panel{height:100%}
