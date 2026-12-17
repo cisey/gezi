@@ -1354,90 +1354,56 @@ html, body {
 }
 
 /* ================= MOBİL ODAKLI TASARIM (< 768px) ================= */
-@media (max-width: 767px) {
-  .desktop-brand {
+html[data-layout=mobile] .desktop-brand{
     display: none;
-  }
-
-  .btn-icon-label {
+  }html[data-layout=mobile] .btn-icon-label{
     display: none;
-  }
-
-  .mobile-view-switch {
+  }html[data-layout=mobile] .mobile-view-switch{
     display: inline-flex;
-  }
-
-  .app-shell {
+  }html[data-layout=mobile] .app-shell{
     flex-direction: column;
-  }
-
-  .panel {
+  }html[data-layout=mobile] .panel{
     width: 100%;
     border-right: none;
-  }
-
-  /* Varsayılan mod: Tam ekran temiz liste */
-  .app-shell.view-list .map-wrap {
+  }html[data-layout=mobile] .app-shell.view-list .map-wrap{
     display: none;
-  }
-
-  .app-shell.view-list .panel {
+  }html[data-layout=mobile] .app-shell.view-list .panel{
     height: 100%;
-  }
-
-  .app-shell.view-list .app-footer {
+  }html[data-layout=mobile] .app-shell.view-list .app-footer{
     display: none;
-  }
-
-  /* Harita modu: Üstte sabit kontrol çubuğu, altında kalan alanda tam harita */
-  .app-shell.view-map .panel {
+  }html[data-layout=mobile] .app-shell.view-map .panel{
     height: auto;
     flex-shrink: 0;
-  }
-
-  .app-shell.view-map .place-list,
-  .app-shell.view-map .app-footer {
+  }html[data-layout=mobile] .app-shell.view-map .place-list,
+html[data-layout=mobile] .app-shell.view-map .app-footer{
     display: none;
-  }
-
-  .app-shell.view-map .map-wrap {
+  }html[data-layout=mobile] .app-shell.view-map .map-wrap{
     flex: 1;
     height: auto;
     min-height: 0;
     width: 100%;
     position: relative;
     display: block;
-  }
-
-  .offline-tile-note {
+  }html[data-layout=mobile] .offline-tile-note{
     bottom: 24px;
     left: 10px;
-  }
-
-  /* Tam ekran paneller mobilde üstten tam oturur */
-  .modal:not(.modal-dialog-center) {
+  }html[data-layout=mobile] .modal:not(.modal-dialog-center){
     align-items: flex-start;
     padding: 0;
-  }
-
-  .modal:not(.modal-dialog-center) .modal-card {
+  }html[data-layout=mobile] .modal:not(.modal-dialog-center) .modal-card{
     width: 100%;
     height: 100%;
     height: 100dvh;
     max-height: 100dvh;
     max-width: 100%;
     border-radius: 0;
-  }
-
-  .modal.modal-dialog-center {
+  }html[data-layout=mobile] .modal.modal-dialog-center{
     align-items: center;
     padding: 16px;
-  }
-
-  .detail-links {
+  }html[data-layout=mobile] .detail-links{
     grid-template-columns: 1fr;
   }
-}
+
 
 /* ================= SOL GEZİNTİ & REHBER MENÜSÜ ================= */
 .btn-menu-toggle {
@@ -1736,3 +1702,16 @@ html, body {
   color: var(--text-muted);
   font-weight: 500;
 }
+
+/* Görünüm tercihi */
+.app-footer .layout-switch{display:flex;align-items:center;gap:5px;margin-top:6px;flex-wrap:wrap}
+.layout-switch button{border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--text);padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
+.layout-switch button[aria-pressed=true]{background:var(--primary-soft);color:var(--primary-dark);border-color:var(--primary);font-weight:700}
+html[data-layout=mobile] .app-shell.view-list .app-footer{display:block;flex-shrink:0;padding:6px 10px env(safe-area-inset-bottom)}
+html[data-layout=mobile] .app-shell.view-list .panel{min-height:0}
+html[data-layout=mobile] .place-list{min-height:0}
+html[data-layout=mobile] .app-shell.view-map .app-footer{display:block;flex-shrink:0}
+html[data-layout=desktop] .panel{width:clamp(350px,32vw,490px);flex-shrink:0}
+html[data-layout=desktop] .app-header{padding:14px 16px 8px}
+html[data-layout=desktop] .place-list{padding:8px 12px}
+html[data-layout=desktop] .mobile-view-switch{display:none}

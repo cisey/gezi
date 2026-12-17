@@ -11,6 +11,22 @@
   <link rel="stylesheet" href="./vendor/MarkerCluster.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.Default.css">
   <link rel="stylesheet" href="./style.css">
+<script>
+(function(){
+const key="gezi-atlasi-layout-v1", mq=matchMedia("(min-width: 768px)");
+let choice="auto";try{choice=localStorage.getItem(key)||"auto"}catch{}
+function apply(){
+const mode=choice==="mobile"||choice==="desktop"?choice:mq.matches?"desktop":"mobile";
+document.documentElement.dataset.layout=mode;
+document.querySelector('meta[name="viewport"]').content=mode==="desktop"&&choice==="desktop"&&screen.width<768?"width=1100":"width=device-width, initial-scale=1.0, viewport-fit=cover";
+document.querySelectorAll(".layout-switch button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.layout===mode)));
+window.dispatchEvent(new Event("resize"));
+}
+document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll(".layout-switch button").forEach(b=>b.addEventListener("click",()=>{choice=b.dataset.layout;try{localStorage.setItem(key,choice)}catch{}apply()}));apply()});
+mq.addEventListener("change",()=>{if(choice==="auto")apply()});
+apply();
+})();
+</script>
 </head>
 <body>
   <div id="app" class="app-shell view-list">
@@ -119,7 +135,7 @@
       <ul id="placeList" class="place-list"></ul>
 
       <footer class="app-footer">
-        Veri: Wikidata, Vikipedi, OpenStreetMap, <a href="./kultur-portali.html">Kültür Portalı</a>. · <a href="https://github.com/cisey/gezi-atlasi">GitHub</a>
+        Veri: Wikidata, Vikipedi, OpenStreetMap, <a href="./kultur-portali.html">Kültür Portalı</a>. · <a href="https://github.com/cisey/gezi-atlasi">GitHub</a><div class="layout-switch" role="group" aria-label="Ekran düzeni"><button type="button" data-layout="mobile">Mobil</button><button type="button" data-layout="desktop">Masaüstü</button></div>
       </footer>
     </aside>
 
