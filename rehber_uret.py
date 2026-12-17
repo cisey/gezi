@@ -238,7 +238,8 @@ def sayfa_html_uret(
 
   <footer class="foot">
     📍 Türkiye Gezi Planlayıcı · Google Haritalar puanları · Harita: © OpenStreetMap<br>
-    <a href="./index.html">Tüm 81 İl ve İlçe Rehberleri</a> · <a href="../">Etkileşimli Ana Uygulama</a>
+    <a href="./index.html">Tüm 81 İl ve İlçe Rehberleri</a> · <a href="../">Etkileşimli Ana Uygulama</a><br>
+    <span class="project-footer-links"><a href="https://cisey.github.io/">Projeler</a> · <a href="https://github.com/cisey/gezi-atlasi">GitHub</a></span>
   </footer>
 </div>
 
@@ -357,7 +358,8 @@ def dizin_html_uret(il_ozetleri, toplam_yer, toplam_puanli, toplam_mzk, toplam_i
   <main id="liste" class="il-grid"></main>
 
   <footer class="foot">
-    📍 Türkiye Gezi Planlayıcı · <a href="../">Ana Haritaya Dön</a>
+    📍 Türkiye Gezi Planlayıcı · <a href="../">Ana Haritaya Dön</a><br>
+    <span class="project-footer-links"><a href="https://cisey.github.io/">Projeler</a> · <a href="https://github.com/cisey/gezi-atlasi">GitHub</a></span>
   </footer>
 </div>
 

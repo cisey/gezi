@@ -1,6 +1,22 @@
 (() => {
   "use strict";
 
+  // Already published province/district guides share this script. Future guides
+  // get the same links from the generator without requiring JavaScript.
+  const footer = document.querySelector("footer.foot");
+  if (footer && !footer.querySelector(".project-footer-links")) {
+    const links = document.createElement("span");
+    links.className = "project-footer-links";
+    for (const [label, href] of [["Projeler", "https://cisey.github.io/"], ["GitHub", "https://github.com/cisey/gezi-atlasi"]]) {
+      if (links.childNodes.length) links.append(" · ");
+      const anchor = document.createElement("a");
+      anchor.textContent = label;
+      anchor.href = href;
+      links.append(anchor);
+    }
+    footer.append(document.createElement("br"), links);
+  }
+
   const dataEl = document.getElementById("veri");
   if (!dataEl) return;
   const V = JSON.parse(dataEl.textContent);
