@@ -836,7 +836,6 @@
     setMapViewport(() => map.fitBounds([[35.8, 26.0], [42.1, 44.8]], { animate: false }));
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
-      bounds: [[35.5, 25.5], [42.5, 45.2]],
       noWrap: true,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları',
     }).addTo(map);
