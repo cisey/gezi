@@ -1731,3 +1731,17 @@ html[data-layout=desktop] .map-info strong{font-size:15px;color:var(--text)}
 html[data-layout=desktop] .map-info p{margin:6px 0}
 html[data-layout=desktop] .map-info span{font-size:12px}
 html[data-layout=desktop] .offline-tile-note{bottom:auto;top:20px;left:auto;right:20px}
+
+/* Masaüstünde arama ve filtreler tam genişlikte, sonuçlar ve harita altta. */
+html[data-layout=desktop] .app-shell{display:grid;grid-template-columns:minmax(350px,36%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+html[data-layout=desktop] .panel{display:contents}
+html[data-layout=desktop] .app-header{grid-column:1/-1;grid-row:1;z-index:500;display:grid;grid-template-columns:minmax(340px,1fr) minmax(280px,0.65fr);gap:8px 16px;padding:10px 16px;background:var(--menu-bg);border-bottom:1px solid var(--border)}
+html[data-layout=desktop] .desktop-brand{grid-column:1/-1;margin:0}
+html[data-layout=desktop] .search-bar-row,html[data-layout=desktop] .loc-row{margin:0;min-width:0}
+html[data-layout=desktop] .quick-strip{grid-column:1/-1;margin:0;max-width:100%}
+html[data-layout=desktop] .kume-banner,html[data-layout=desktop] .list-meta-bar{grid-column:1/-1;margin:0}
+html[data-layout=desktop] .place-list{grid-column:1;grid-row:2;min-height:0;overflow:auto;margin:0;padding:10px 12px;background:var(--menu-bg);border-right:1px solid var(--border)}
+html[data-layout=desktop] .app-footer{grid-column:1;grid-row:3}
+html[data-layout=desktop] .map-wrap{grid-column:2;grid-row:2/4;display:block;padding:0;min-height:0;height:100%;overflow:hidden}
+html[data-layout=desktop] .map{width:100%;height:100%;max-height:none;border:0;border-radius:0}
+html[data-layout=desktop] .offline-tile-note{top:auto;bottom:24px;left:10px;right:auto}
