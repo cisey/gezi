@@ -825,16 +825,19 @@
     // Leaflet needs the visible container dimensions to calculate the zoom.
     if (!container.clientWidth || !container.clientHeight) return;
     map.invalidateSize();
+    // Keep the initial country overview fitted when the layout changes.
     const update = pendingMapViewport;
     pendingMapViewport = null;
     if (update) update();
   }
 
   function initMap() {
-    map = L.map("map", { zoomControl: true }).setView([39, 35.4], 5);
+    map = L.map("map", { zoomControl: true, minZoom: 5, maxZoom: 19, zoomSnap: 0.25, maxBounds: [[35.5, 25.5], [42.5, 45.2]], maxBoundsViscosity: 1, worldCopyJump: false }).setView([39, 35.4], 5);
     setMapViewport(() => map.fitBounds([[35.8, 26.0], [42.1, 44.8]], { animate: false }));
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
+      bounds: [[35.5, 25.5], [42.5, 45.2]],
+      noWrap: true,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları',
     }).addTo(map);
 
@@ -850,7 +853,7 @@
   }
 
   function isMapVisible() {
-    return window.innerWidth >= 768 || state.mobileView === "map";
+    return document.documentElement.dataset.layout === "desktop" || state.mobileView === "map";
   }
 
   function computeMarkerVisual(place, hasFriends) {
