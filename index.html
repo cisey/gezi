@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="./vendor/leaflet.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.Default.css">
-  <link rel="stylesheet" href="./style.css?v=20261217-1516">
+  <link rel="stylesheet" href="./style.css?v=20261217-refresh">
 <script>
 (function(){
 const key="gezi-atlasi-layout-v1", mq=matchMedia("(min-width: 768px)");
@@ -132,7 +132,7 @@ apply();
         </div>
       </header>
 
-      <ul id="placeList" class="place-list"></ul>
+      <div id="pull-refresh-status" class="pull-refresh-status" role="status" aria-live="polite" hidden></div><ul id="placeList" class="place-list"></ul>
 
       <footer class="app-footer">
         Veri: Wikidata, Vikipedi, OpenStreetMap, <a href="./kultur-portali.html">Kültür Portalı</a>. · <a href="https://github.com/cisey/gezi-atlasi">GitHub</a>
@@ -443,7 +443,7 @@ apply();
 
   <script src="./vendor/leaflet.js"></script>
   <script src="./vendor/leaflet.markercluster.js"></script>
-  <script src="./app.js"></script>
+  <script src="./app.js?v=20261217-refresh"></script>
 <footer class="layout-footer"><span>Görünüm</span><div class="layout-switch" role="group" aria-label="Ekran düzeni"><button type="button" data-layout="mobile">Mobil</button><button type="button" data-layout="desktop">Masaüstü</button></div></footer>
 </body>
 </html>

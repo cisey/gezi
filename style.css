@@ -1762,3 +1762,6 @@ html[data-layout=desktop] .map{height:100%;width:100%}
 html[data-layout=desktop] .place-list{grid-column:1;grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 12px;gap:8px}
 html[data-layout=desktop] .place-list .place-item{min-height:76px}
 html[data-layout=desktop] .app-footer{grid-column:1;grid-row:4}
+
+.pull-refresh-status{position:fixed;z-index:1000;top:12px;left:50%;transform:translateX(-50%);padding:9px 15px;border-radius:20px;background:var(--surface);color:var(--primary-dark);border:1px solid var(--border-strong);box-shadow:var(--shadow);font-size:13px;font-weight:700;pointer-events:none}
+.pull-refresh-status[hidden]{display:none}

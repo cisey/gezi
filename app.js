@@ -2306,5 +2306,32 @@ ${folders}
     getState: () => state,
   };
 
-  document.addEventListener("DOMContentLoaded", init);
+
+  // The result list scrolls inside a fixed app shell, so it needs its own pull gesture.
+  function setupPullRefresh() {
+    const list = document.getElementById("placeList");
+    const status = document.getElementById("pull-refresh-status");
+    let start = null, distance = 0;
+    list.addEventListener("touchstart", (event) => {
+      if (event.touches.length !== 1 || list.scrollTop > 0 || document.querySelector(".modal:not(.hidden), .nav-drawer.open")) { start = null; return; }
+      start = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+      distance = 0;
+    }, { passive: true });
+    list.addEventListener("touchmove", (event) => {
+      if (!start || event.touches.length !== 1 || list.scrollTop > 0) { start = null; status.hidden = true; return; }
+      const dy = event.touches[0].clientY - start.y, dx = event.touches[0].clientX - start.x;
+      if (Math.abs(dx) > Math.abs(dy)) { start = null; status.hidden = true; return; }
+      distance = dy;
+      status.hidden = dy < 30;
+      if (dy >= 30) status.textContent = dy >= 100 ? "Yenilemek için bırak" : "Yenilemek için aşağı çek";
+    }, { passive: true });
+    list.addEventListener("touchend", () => {
+      if (start && distance >= 100 && list.scrollTop <= 0) {
+        status.hidden = false; status.textContent = "Sayfa yenileniyor…"; location.reload();
+      } else status.hidden = true;
+      start = null; distance = 0;
+    }, { passive: true });
+    list.addEventListener("touchcancel", () => { start = null; distance = 0; status.hidden = true; }, { passive: true });
+  }
+  document.addEventListener("DOMContentLoaded", () => { setupPullRefresh(); init(); });
 })();
