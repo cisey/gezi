@@ -1722,3 +1722,12 @@ html[data-layout=desktop] .mobile-view-switch{display:none}
 .layout-footer .layout-switch{display:flex;gap:5px;margin:0}
 html[data-layout=mobile] .layout-footer{justify-content:center}
 html[data-layout=mobile] .app-shell.view-list .panel{height:100%}
+
+.map-info{display:none}
+html[data-layout=desktop] .map-wrap{display:flex;flex-direction:column;background:var(--menu-bg);padding:12px;gap:10px}
+html[data-layout=desktop] .map{flex:1;min-height:0;max-height:760px;border:1px solid var(--border-strong);border-radius:12px;overflow:hidden}
+html[data-layout=desktop] .map-info{display:block;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;color:var(--text-muted);font-size:14px;line-height:1.45}
+html[data-layout=desktop] .map-info strong{font-size:15px;color:var(--text)}
+html[data-layout=desktop] .map-info p{margin:6px 0}
+html[data-layout=desktop] .map-info span{font-size:12px}
+html[data-layout=desktop] .offline-tile-note{bottom:auto;top:20px;left:auto;right:20px}

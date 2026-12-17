@@ -832,7 +832,7 @@
   }
 
   function initMap() {
-    map = L.map("map", { zoomControl: true, minZoom: 5, maxZoom: 19, zoomSnap: 0.25, maxBounds: [[35.5, 25.5], [42.5, 45.2]], maxBoundsViscosity: 1, worldCopyJump: false }).setView([39, 35.4], 5);
+    map = L.map("map", { zoomControl: true, minZoom: 4, maxZoom: 19, zoomSnap: 0.25, worldCopyJump: false }).setView([39, 35.4], 5);
     setMapViewport(() => map.fitBounds([[35.8, 26.0], [42.1, 44.8]], { animate: false }));
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
