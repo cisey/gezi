@@ -1,5 +1,7 @@
 # 🗺️ Gezi Atlası
 
+**Kod lisansı:** [MIT](LICENSE), yalnızca `cisey` tarafından yazılan özgün kodu kapsar. Mekân verileri, puan ve yorum sayıları, harita, görseller ve üçüncü taraf kütüphaneler kendi kaynak koşullarına tabidir.
+
 **Türkiye genelinde 81 il ve 769 ilçeyi kapsayan, etkileşimli harita tabanlı gezi rehberi, puanlı keşif aracı ve günlük rota planlayıcısı.**
 
 Tamamen statik olarak çalışır — sunucu, veritabanı veya harita API anahtarı gerektirmez. Masaüstü ve mobil cihazlarda çevrimdışı PWA desteğiyle kullanılabilir.
