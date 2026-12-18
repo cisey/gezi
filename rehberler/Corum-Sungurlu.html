@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr" data-tema="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Sungurlu (Çorum) Gezilecek Yerler · Puanlı Rehber</title>
+<meta name="description" content="Çorum Sungurlu&#x27;da gezilecek 3 yer; Google Haritalar puan ve yorumlarına göre sırala.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://cisey.github.io/gezi-planlayici/rehberler/Corum-Sungurlu.html">
+<meta property="og:title" content="Sungurlu (Çorum) Gezilecek Yerler · Puanlı Rehber">
+<meta property="og:description" content="Çorum Sungurlu&#x27;da gezilecek 3 yer; Google Haritalar puan ve yorumlarına göre sırala.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cisey.github.io/gezi-planlayici/rehberler/Corum-Sungurlu.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Sungurlu (Çorum) Gezilecek Yerler · Puanlı Rehber", "description": "Çorum Sungurlu'da gezilecek 3 yer; Google Haritalar puan ve yorumlarına göre sırala.", "numberOfItems": 3, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "TouristAttraction", "name": "Hüseyindede Höyüğü", "url": "https://www.google.com/maps/search/?api=1&query=40.287%2C34.2328&query_place_id=ChIJ6X4jHQAPgUAR-5cei9BW7_w"}}, {"@type": "ListItem", "position": 2, "item": {"@type": "TouristAttraction", "name": "Fatmaören Höyüğü", "url": "https://www.google.com/maps/search/?api=1&query=40.3099835%2C34.2410374"}}, {"@type": "ListItem", "position": 3, "item": {"@type": "TouristAttraction", "name": "Boyalı Höyük", "url": "https://www.google.com/maps/search/?api=1&query=40.3211%2C34.2922"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/leaflet.css">
+<link rel="stylesheet" href="../vendor/MarkerCluster.css">
+<link rel="stylesheet" href="../vendor/MarkerCluster.Default.css">
+<link rel="stylesheet" href="./rehber.css">
+<script>try{var _t=localStorage.getItem('tema');document.documentElement.dataset.tema=(_t==='light')?'light':'dark';}catch(e){document.documentElement.dataset.tema='dark';}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top-nav" aria-label="Gezinti">
+    <div class="nav-links">
+      <a class="back" href="./Corum.html">← Çorum</a>
+      <a class="back" href="../">🗺️ Ana Harita</a>
+    </div>
+    <button type="button" id="temaBtn" class="tema-btn">☀️ Açık</button>
+  </nav>
+
+  <header class="head">
+    <h1>📍 Sungurlu · Çorum</h1>
+    <div class="sub-meta">Veri tarihi: 10.12.2026 · <span id="yerSayisi">3</span> yer · 2 Google puanlı</div>
+  </header>
+
+  <details class="ilce-kutusu"><summary><span>📍 Çorum · Diğer İlçeler (11)</span><span>▾</span></summary><div class="ilce-strip"><a class="ilce-chip" href="./Corum-Alaca.html">Alaca <span>(4)</span></a><a class="ilce-chip" href="./Corum-Bogazkale.html">Boğazkale <span>(14)</span></a><a class="ilce-chip" href="./Corum-Iskilip.html">İskilip <span>(2)</span></a><a class="ilce-chip" href="./Corum-Kargi.html">Kargı <span>(1)</span></a><a class="ilce-chip" href="./Corum-Lacin.html">Laçin <span>(2)</span></a><a class="ilce-chip" href="./Corum-Mecitozu.html">Mecitözü <span>(2)</span></a><a class="ilce-chip" href="./Corum-Merkez.html">Merkez <span>(10)</span></a><a class="ilce-chip" href="./Corum-Ortakoy.html">Ortaköy <span>(2)</span></a><a class="ilce-chip" href="./Corum-Osmancik.html">Osmancık <span>(2)</span></a><a class="ilce-chip aktif" href="./Corum-Sungurlu.html">Sungurlu <span>(3)</span></a><a class="ilce-chip" href="./Corum-Ugurludag.html">Uğurludağ <span>(1)</span></a></div></details>
+
+  <div class="filters">
+    <input id="q" type="search" placeholder="🔍 Yer adı, tür veya dönem ara...">
+    <details class="fdr" id="fdr">
+      <summary>⚙️ Sırala · Filtrele · Seç</summary>
+      <div class="fdr-icerik">
+        <div class="frow">
+          <select id="ic" aria-label="İlçe" style="display:none"></select>
+          <select id="sirala" aria-label="Sıralama">
+            <option value="puan">⭐ En Yüksek Puan</option>
+            <option value="yorum">💬 En Çok Yorum</option>
+            <option value="yakin">📍 Bana Yakın</option>
+          </select>
+        </div>
+        <div class="frow">
+          <label class="fld">En az puan<input id="mp" type="number" step="0.1" min="0" max="5" inputmode="decimal" placeholder="örn. 4,3"></label>
+          <label class="fld">En az yorum<input id="my" type="number" step="10" min="0" inputmode="numeric" placeholder="örn. 50"></label>
+          <label class="fld">Dönem<select id="donem" aria-label="Dönem"><option value="">Tüm dönemler</option></select></label>
+        </div>
+        <div class="check-row">
+          <label class="chk"><input id="mzk" type="checkbox"> 🎫 Sadece Müzekart</label>
+        </div>
+        <div class="act-row">
+          <button type="button" id="btnRastgele" class="reset">🎲 Nereye gitsem?</button>
+          <button type="button" id="btnPaylas" class="reset">🔗 Paylaş</button>
+          <button type="button" id="btnWa" class="reset">💬 WhatsApp</button>
+          <button type="button" id="btnSifirla" class="reset">↺ Sıfırla</button>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div id="nesecBox" class="nesec" style="display:none"></div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="chips" id="chips"></div>
+  <div id="map"></div>
+  <main id="list"></main>
+  <noscript><ul><li><a href="https://www.google.com/maps/search/?api=1&amp;query=40.287%2C34.2328&amp;query_place_id=ChIJ6X4jHQAPgUAR-5cei9BW7_w">Hüseyindede Höyüğü</a> (Höyük · ★ 5.0 · 2 yorum)</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=40.3099835%2C34.2410374">Fatmaören Höyüğü</a> (Höyük · ★ 5.0 · 1 yorum)</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=40.3211%2C34.2922">Boyalı Höyük</a> (Höyük)</li></ul></noscript>
+
+  <footer class="foot">
+    📍 Türkiye Gezi Planlayıcı · Google Haritalar puanları · Harita: © OpenStreetMap<br>
+    <a href="./index.html">Tüm 81 İl ve İlçe Rehberleri</a> · <a href="../">Etkileşimli Ana Uygulama</a>
+  </footer>
+</div>
+
+<script id="veri" type="application/json">{"isIl":false,"I":[{"n":"Fatmaören Höyüğü","d":"Sungurlu","g":"Arkeoloji","t":"Höyük","s":"15-30 dk","p":5.0,"y":1,"sc":4.02,"kp":[],"w":"https://tr.wikipedia.org/wiki/Fatma%C3%B6ren_H%C3%B6y%C3%BC%C4%9F%C3%BC","la":40.30998,"lo":34.24104,"l":"https://www.google.com/maps/search/?api=1&query=40.3099835%2C34.2410374","wt":2.0},{"n":"Boyalı Höyük","d":"Sungurlu","g":"Arkeoloji","t":"Höyük","s":"15-30 dk","kp":[],"w":"https://tr.wikipedia.org/wiki/Boyal%C4%B1_H%C3%B6y%C3%BCk","la":40.3211,"lo":34.2922,"l":"https://www.google.com/maps/search/?api=1&query=40.3211%2C34.2922","wt":2.0},{"n":"Hüseyindede Höyüğü","d":"Sungurlu","g":"Arkeoloji","t":"Höyük","s":"15-30 dk","p":5.0,"y":2,"sc":4.038,"kp":[],"w":"https://tr.wikipedia.org/wiki/H%C3%BCseyindede_H%C3%B6y%C3%BC%C4%9F%C3%BC","la":40.287,"lo":34.2328,"l":"https://www.google.com/maps/search/?api=1&query=40.287%2C34.2328&query_place_id=ChIJ6X4jHQAPgUAR-5cei9BW7_w","wt":2.0}]}</script>
+<script src="../vendor/leaflet.js"></script>
+<script src="../vendor/leaflet.markercluster.js"></script>
+<script src="./rehber.js"></script>
+</body>
+</html>

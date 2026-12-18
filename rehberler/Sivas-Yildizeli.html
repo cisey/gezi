@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr" data-tema="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Yıldızeli (Sivas) Gezilecek Yerler · Puanlı Rehber</title>
+<meta name="description" content="Sivas Yıldızeli&#x27;de gezilecek 5 yer; Google Haritalar puan ve yorumlarına göre sırala.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://cisey.github.io/gezi-planlayici/rehberler/Sivas-Yildizeli.html">
+<meta property="og:title" content="Yıldızeli (Sivas) Gezilecek Yerler · Puanlı Rehber">
+<meta property="og:description" content="Sivas Yıldızeli&#x27;de gezilecek 5 yer; Google Haritalar puan ve yorumlarına göre sırala.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cisey.github.io/gezi-planlayici/rehberler/Sivas-Yildizeli.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Yıldızeli (Sivas) Gezilecek Yerler · Puanlı Rehber", "description": "Sivas Yıldızeli'de gezilecek 5 yer; Google Haritalar puan ve yorumlarına göre sırala.", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "TouristAttraction", "name": "Altınkale", "url": "https://www.google.com/maps/search/?api=1&query=39.759969%2C36.74253"}}, {"@type": "ListItem", "position": 2, "item": {"@type": "TouristAttraction", "name": "Samuha Antik Kenti", "url": "https://www.google.com/maps/search/?api=1&query=39.619657%2C36.52801"}}, {"@type": "ListItem", "position": 3, "item": {"@type": "TouristAttraction", "name": "Sıcak Çermik Termal Tesisler", "url": "https://www.google.com/maps/search/?api=1&query=39.75739%2C36.739962&query_place_id=ChIJJyW8xj6lfkARW2gs0JSFlvo"}}, {"@type": "ListItem", "position": 4, "item": {"@type": "TouristAttraction", "name": "Sıcak Çermik Kaplıcaları", "url": "https://www.google.com/maps/search/?api=1&query=39.758411%2C36.736641"}}, {"@type": "ListItem", "position": 5, "item": {"@type": "TouristAttraction", "name": "Bathys Rhyax", "url": "https://www.google.com/maps/search/?api=1&query=39.836743%2C36.7011285"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/leaflet.css">
+<link rel="stylesheet" href="../vendor/MarkerCluster.css">
+<link rel="stylesheet" href="../vendor/MarkerCluster.Default.css">
+<link rel="stylesheet" href="./rehber.css">
+<script>try{var _t=localStorage.getItem('tema');document.documentElement.dataset.tema=(_t==='light')?'light':'dark';}catch(e){document.documentElement.dataset.tema='dark';}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top-nav" aria-label="Gezinti">
+    <div class="nav-links">
+      <a class="back" href="./Sivas.html">← Sivas</a>
+      <a class="back" href="../">🗺️ Ana Harita</a>
+    </div>
+    <button type="button" id="temaBtn" class="tema-btn">☀️ Açık</button>
+  </nav>
+
+  <header class="head">
+    <h1>📍 Yıldızeli · Sivas</h1>
+    <div class="sub-meta">Veri tarihi: 10.12.2026 · <span id="yerSayisi">5</span> yer · 4 Google puanlı</div>
+  </header>
+
+  <details class="ilce-kutusu"><summary><span>📍 Sivas · Diğer İlçeler (12)</span><span>▾</span></summary><div class="ilce-strip"><a class="ilce-chip" href="./Sivas-Altinyayla.html">Altınyayla <span>(1)</span></a><a class="ilce-chip" href="./Sivas-Divrigi.html">Divriği <span>(4)</span></a><a class="ilce-chip" href="./Sivas-Gemerek.html">Gemerek <span>(5)</span></a><a class="ilce-chip" href="./Sivas-Hafik.html">Hafik <span>(1)</span></a><a class="ilce-chip" href="./Sivas-Imranli.html">İmranlı <span>(1)</span></a><a class="ilce-chip" href="./Sivas-Kangal.html">Kangal <span>(5)</span></a><a class="ilce-chip" href="./Sivas-Koyulhisar.html">Koyulhisar <span>(3)</span></a><a class="ilce-chip" href="./Sivas-Merkez.html">Merkez <span>(11)</span></a><a class="ilce-chip" href="./Sivas-Susehri.html">Suşehri <span>(2)</span></a><a class="ilce-chip aktif" href="./Sivas-Yildizeli.html">Yıldızeli <span>(5)</span></a><a class="ilce-chip" href="./Sivas-Zara.html">Zara <span>(3)</span></a><a class="ilce-chip" href="./Sivas-Sarkisla.html">Şarkışla <span>(2)</span></a></div></details>
+
+  <div class="filters">
+    <input id="q" type="search" placeholder="🔍 Yer adı, tür veya dönem ara...">
+    <details class="fdr" id="fdr">
+      <summary>⚙️ Sırala · Filtrele · Seç</summary>
+      <div class="fdr-icerik">
+        <div class="frow">
+          <select id="ic" aria-label="İlçe" style="display:none"></select>
+          <select id="sirala" aria-label="Sıralama">
+            <option value="puan">⭐ En Yüksek Puan</option>
+            <option value="yorum">💬 En Çok Yorum</option>
+            <option value="yakin">📍 Bana Yakın</option>
+          </select>
+        </div>
+        <div class="frow">
+          <label class="fld">En az puan<input id="mp" type="number" step="0.1" min="0" max="5" inputmode="decimal" placeholder="örn. 4,3"></label>
+          <label class="fld">En az yorum<input id="my" type="number" step="10" min="0" inputmode="numeric" placeholder="örn. 50"></label>
+          <label class="fld">Dönem<select id="donem" aria-label="Dönem"><option value="">Tüm dönemler</option></select></label>
+        </div>
+        <div class="check-row">
+          <label class="chk"><input id="mzk" type="checkbox"> 🎫 Sadece Müzekart</label>
+        </div>
+        <div class="act-row">
+          <button type="button" id="btnRastgele" class="reset">🎲 Nereye gitsem?</button>
+          <button type="button" id="btnPaylas" class="reset">🔗 Paylaş</button>
+          <button type="button" id="btnWa" class="reset">💬 WhatsApp</button>
+          <button type="button" id="btnSifirla" class="reset">↺ Sıfırla</button>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div id="nesecBox" class="nesec" style="display:none"></div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="chips" id="chips"></div>
+  <div id="map"></div>
+  <main id="list"></main>
+  <noscript><ul><li><a href="https://www.google.com/maps/search/?api=1&amp;query=39.759969%2C36.74253">Altınkale</a> (Doğa · ★ 4.5 · 372 yorum)</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=39.619657%2C36.52801">Samuha Antik Kenti</a> (Antik Kent / Ören Yeri · ★ 4.4 · 27 yorum)</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=39.75739%2C36.739962&amp;query_place_id=ChIJJyW8xj6lfkARW2gs0JSFlvo">Sıcak Çermik Termal Tesisler</a> (Hamam · ★ 4.0 · 2708 yorum)</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=39.758411%2C36.736641">Sıcak Çermik Kaplıcaları</a> (Hamam · ★ 4.0 · 2708 yorum)</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=39.836743%2C36.7011285">Bathys Rhyax</a> (Antik Kent / Ören Yeri)</li></ul></noscript>
+
+  <footer class="foot">
+    📍 Türkiye Gezi Planlayıcı · Google Haritalar puanları · Harita: © OpenStreetMap<br>
+    <a href="./index.html">Tüm 81 İl ve İlçe Rehberleri</a> · <a href="../">Etkileşimli Ana Uygulama</a>
+  </footer>
+</div>
+
+<script id="veri" type="application/json">{"isIl":false,"I":[{"n":"Bathys Rhyax","d":"Yıldızeli","g":"Arkeoloji","t":"Antik Kent / Ören Yeri","s":"1-2 saat","dn":"Bizans / Erken İslam","kp":[],"w":"https://tr.wikipedia.org/wiki/Bathys_Rhyax","la":39.83674,"lo":36.70113,"l":"https://www.google.com/maps/search/?api=1&query=39.836743%2C36.7011285","wt":2.0},{"n":"Samuha Antik Kenti","d":"Yıldızeli","g":"Arkeoloji","t":"Antik Kent / Ören Yeri","s":"1-2 saat","p":4.4,"y":27,"sc":4.14,"kp":[],"w":"https://tr.wikipedia.org/wiki/Samuha","la":39.61966,"lo":36.52801,"l":"https://www.google.com/maps/search/?api=1&query=39.619657%2C36.52801","wt":2.0},{"n":"Sıcak Çermik Termal Tesisler","d":"Yıldızeli","g":"Tarihi Yapı ve Çarşı","t":"Hamam","s":"30-60 dk","p":4.0,"y":2708,"sc":4.0,"kp":[],"la":39.75739,"lo":36.73996,"l":"https://www.google.com/maps/search/?api=1&query=39.75739%2C36.739962&query_place_id=ChIJJyW8xj6lfkARW2gs0JSFlvo","wt":0.5},{"n":"Altınkale","d":"Yıldızeli","g":"Doğa","t":"Doğa","s":"30-60 dk","p":4.5,"y":372,"sc":4.441,"kp":[],"la":39.75997,"lo":36.74253,"l":"https://www.google.com/maps/search/?api=1&query=39.759969%2C36.74253","wt":0.5},{"n":"Sıcak Çermik Kaplıcaları","d":"Yıldızeli","g":"Tarihi Yapı ve Çarşı","t":"Hamam","s":"30-60 dk","p":4.0,"y":2708,"sc":4.0,"kp":["https://www.kulturportali.gov.tr/turkiye/sivas/gezilecekyer/sicak-cermk"],"la":39.75841,"lo":36.73664,"l":"https://www.google.com/maps/search/?api=1&query=39.758411%2C36.736641","wt":0.5}]}</script>
+<script src="../vendor/leaflet.js"></script>
+<script src="../vendor/leaflet.markercluster.js"></script>
+<script src="./rehber.js"></script>
+</body>
+</html>

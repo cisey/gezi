@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr" data-tema="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Sütçüler (Isparta) Gezilecek Yerler · Puanlı Rehber</title>
+<meta name="description" content="Isparta Sütçüler&#x27;de gezilecek 6 yer; Google Haritalar puan ve yorumlarına göre sırala.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://cisey.github.io/gezi-planlayici/rehberler/Isparta-Sutculer.html">
+<meta property="og:title" content="Sütçüler (Isparta) Gezilecek Yerler · Puanlı Rehber">
+<meta property="og:description" content="Isparta Sütçüler&#x27;de gezilecek 6 yer; Google Haritalar puan ve yorumlarına göre sırala.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cisey.github.io/gezi-planlayici/rehberler/Isparta-Sutculer.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Sütçüler (Isparta) Gezilecek Yerler · Puanlı Rehber", "description": "Isparta Sütçüler'de gezilecek 6 yer; Google Haritalar puan ve yorumlarına göre sırala.", "numberOfItems": 6, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "TouristAttraction", "name": "Yazılı Kanyon", "url": "https://www.google.com/maps/search/?api=1&query=37.463749%2C31.3"}}, {"@type": "ListItem", "position": 2, "item": {"@type": "TouristAttraction", "name": "Yazılı Kanyon", "url": "https://www.google.com/maps/search/?api=1&query=37.4634432%2C30.9099945&query_place_id=ChIJsauefRr4xBQRAHYady59lY8"}}, {"@type": "ListItem", "position": 3, "item": {"@type": "TouristAttraction", "name": "Adada", "url": "https://www.google.com/maps/search/?api=1&query=37.5727959%2C30.9840624"}}, {"@type": "ListItem", "position": 4, "item": {"@type": "TouristAttraction", "name": "Zorzela (Kesme)", "url": "https://www.google.com/maps/search/?api=1&query=37.4514328%2C31.2035537"}}, {"@type": "ListItem", "position": 5, "item": {"@type": "TouristAttraction", "name": "Şahinkaya Kalesi", "url": "https://www.google.com/maps/search/?api=1&query=37.436848%2C30.901652"}}, {"@type": "ListItem", "position": 6, "item": {"@type": "TouristAttraction", "name": "Sığırlık-II Kalesi", "url": "https://www.google.com/maps/search/?api=1&query=37.5018425%2C30.8911915"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/leaflet.css">
+<link rel="stylesheet" href="../vendor/MarkerCluster.css">
+<link rel="stylesheet" href="../vendor/MarkerCluster.Default.css">
+<link rel="stylesheet" href="./rehber.css">
+<script>try{var _t=localStorage.getItem('tema');document.documentElement.dataset.tema=(_t==='light')?'light':'dark';}catch(e){document.documentElement.dataset.tema='dark';}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top-nav" aria-label="Gezinti">
+    <div class="nav-links">
+      <a class="back" href="./Isparta.html">← Isparta</a>
+      <a class="back" href="../">🗺️ Ana Harita</a>
+    </div>
+    <button type="button" id="temaBtn" class="tema-btn">☀️ Açık</button>
+  </nav>
+
+  <header class="head">
+    <h1>📍 Sütçüler · Isparta</h1>
+    <div class="sub-meta">Veri tarihi: 10.12.2026 · <span id="yerSayisi">6</span> yer · 6 Google puanlı</div>
+  </header>
+
+  <details class="ilce-kutusu"><summary><span>📍 Isparta · Diğer İlçeler (11)</span><span>▾</span></summary><div class="ilce-strip"><a class="ilce-chip" href="./Isparta-Aksu.html">Aksu <span>(2)</span></a><a class="ilce-chip" href="./Isparta-Atabey.html">Atabey <span>(3)</span></a><a class="ilce-chip" href="./Isparta-Egirdir.html">Eğirdir <span>(11)</span></a><a class="ilce-chip" href="./Isparta-Gelendost.html">Gelendost <span>(1)</span></a><a class="ilce-chip" href="./Isparta-Keciborlu.html">Keçiborlu <span>(2)</span></a><a class="ilce-chip" href="./Isparta-Merkez.html">Merkez <span>(9)</span></a><a class="ilce-chip aktif" href="./Isparta-Sutculer.html">Sütçüler <span>(6)</span></a><a class="ilce-chip" href="./Isparta-Uluborlu.html">Uluborlu <span>(2)</span></a><a class="ilce-chip" href="./Isparta-Yalvac.html">Yalvaç <span>(9)</span></a><a class="ilce-chip" href="./Isparta-Yenisarbademli.html">Yenişarbademli <span>(1)</span></a><a class="ilce-chip" href="./Isparta-Sarkikaraagac.html">Şarkîkaraağaç <span>(2)</span></a></div></details>
+
+  <div class="filters">
+    <input id="q" type="search" placeholder="🔍 Yer adı, tür veya dönem ara...">
+    <details class="fdr" id="fdr">
+      <summary>⚙️ Sırala · Filtrele · Seç</summary>
+      <div class="fdr-icerik">
+        <div class="frow">
+          <select id="ic" aria-label="İlçe" style="display:none"></select>
+          <select id="sirala" aria-label="Sıralama">
+            <option value="puan">⭐ En Yüksek Puan</option>
+            <option value="yorum">💬 En Çok Yorum</option>
+            <option value="yakin">📍 Bana Yakın</option>
+          </select>
+        </div>
+        <div class="frow">
+          <label class="fld">En az puan<input id="mp" type="number" step="0.1" min="0" max="5" inputmode="decimal" placeholder="örn. 4,3"></label>
+          <label class="fld">En az yorum<input id="my" type="number" step="10" min="0" inputmode="numeric" placeholder="örn. 50"></label>
+          <label class="fld">Dönem<select id="donem" aria-label="Dönem"><option value="">Tüm dönemler</option></select></label>
+        </div>
+        <div class="check-row">
+          <label class="chk"><input id="mzk" type="checkbox"> 🎫 Sadece Müzekart</label>
+        </div>
+        <div class="act-row">
+          <button type="button" id="btnRastgele" class="reset">🎲 Nereye gitsem?</button>
+          <button type="button" id="btnPaylas" class="reset">🔗 Paylaş</button>
+          <button type="button" id="btnWa" class="reset">💬 WhatsApp</button>
+          <button type="button" id="btnSifirla" class="reset">↺ Sıfırla</button>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div id="nesecBox" class="nesec" style="display:none"></div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="chips" id="chips"></div>
+  <div id="map"></div>
+  <main id="list"></main>
+  <noscript><ul><li><a href="https://www.google.com/maps/search/?api=1&amp;query=37.463749%2C31.3">Yazılı Kanyon</a> (Park / Bahçe · ★ 4.6 · 4059 yorum)</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=37.4634432%2C30.9099945&amp;query_place_id=ChIJsauefRr4xBQRAHYady59lY8">Yazılı Kanyon</a> (Doğa (Nehir/Vadi) · ★ 4.6 · 4052 yorum)</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=37.5727959%2C30.9840624">Adada</a> (Antik Kent / Ören Yeri · ★ 4.5 · 203 yorum)</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=37.4514328%2C31.2035537">Zorzela (Kesme)</a> (Antik Kent / Ören Yeri · ★ 4.9 · 7 yorum)</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=37.436848%2C30.901652">Şahinkaya Kalesi</a> (Kale · ★ 5.0 · 1 yorum)</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=37.5018425%2C30.8911915">Sığırlık-II Kalesi</a> (Kale · ★ 4.0 · 8 yorum)</li></ul></noscript>
+
+  <footer class="foot">
+    📍 Türkiye Gezi Planlayıcı · Google Haritalar puanları · Harita: © OpenStreetMap<br>
+    <a href="./index.html">Tüm 81 İl ve İlçe Rehberleri</a> · <a href="../">Etkileşimli Ana Uygulama</a>
+  </footer>
+</div>
+
+<script id="veri" type="application/json">{"isIl":false,"I":[{"n":"Adada","d":"Sütçüler","g":"Arkeoloji","t":"Antik Kent / Ören Yeri","s":"1-2 saat","p":4.5,"y":203,"sc":4.401,"kp":[],"w":"https://tr.wikipedia.org/wiki/Adada","img":"https://commons.wikimedia.org/wiki/Special:FilePath/Adada_Antik_Kenti.jpg?width=2048","la":37.5728,"lo":30.98406,"l":"https://www.google.com/maps/search/?api=1&query=37.5727959%2C30.9840624","wt":2.5},{"n":"Yazılı Kanyon","d":"Sütçüler","g":"Doğa","t":"Doğa (Nehir/Vadi)","s":"30-60 dk","p":4.6,"y":4052,"sc":4.593,"kp":[],"img":"https://upload.wikimedia.org/wikipedia/commons/c/c8/P_20180323_124555.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original","la":37.46344,"lo":30.90999,"l":"https://www.google.com/maps/search/?api=1&query=37.4634432%2C30.9099945&query_place_id=ChIJsauefRr4xBQRAHYady59lY8","wt":1.0},{"n":"Zorzela (Kesme)","d":"Sütçüler","g":"Arkeoloji","t":"Antik Kent / Ören Yeri","s":"1-2 saat","p":4.9,"y":7,"sc":4.111,"kp":[],"la":37.45143,"lo":31.20355,"l":"https://www.google.com/maps/search/?api=1&query=37.4514328%2C31.2035537","wt":0.5},{"n":"Sığırlık-II Kalesi","d":"Sütçüler","g":"Kale ve Savunma","t":"Kale","s":"45-90 dk","p":4.0,"y":8,"sc":4.0,"kp":[],"la":37.50184,"lo":30.89119,"l":"https://www.google.com/maps/search/?api=1&query=37.5018425%2C30.8911915","wt":2.0},{"n":"Yazılı Kanyon","d":"Sütçüler","g":"Doğa","t":"Park / Bahçe","s":"30-60 dk","p":4.6,"y":4059,"sc":4.593,"dn":"Cumhuriyet","kp":[],"w":"https://tr.wikipedia.org/wiki/Yaz%C4%B1l%C4%B1_Kanyon_Tabiat_Park%C4%B1","img":"https://upload.wikimedia.org/wikipedia/commons/f/fb/Yaz%C4%B1l%C4%B1_kanyaon_-_panoramio.jpg","la":37.46375,"lo":31.3,"l":"https://www.google.com/maps/search/?api=1&query=37.463749%2C31.3","wt":2.5},{"n":"Şahinkaya Kalesi","d":"Sütçüler","g":"Kale ve Savunma","t":"Kale","s":"45-90 dk","p":5.0,"y":1,"sc":4.02,"kp":[],"la":37.43685,"lo":30.90165,"l":"https://www.google.com/maps/search/?api=1&query=37.436848%2C30.901652","wt":0.5}]}</script>
+<script src="../vendor/leaflet.js"></script>
+<script src="../vendor/leaflet.markercluster.js"></script>
+<script src="./rehber.js"></script>
+</body>
+</html>
