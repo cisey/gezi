@@ -1,29 +1,19 @@
 :root, html[data-tema="dark"] {
-  --bg: #0b0f17;
-  --card: rgba(26, 32, 44, 0.72);
-  --card-hover: rgba(36, 45, 62, 0.9);
-  --text: #f8fafc;
-  --muted: #94a3b8;
-  --line: rgba(255, 255, 255, 0.08);
-  --accent: #38bdf8;
-  --accent-soft: rgba(56, 189, 248, 0.14);
-  --gold: #fbbf24;
-  --gold-soft: rgba(251, 191, 36, 0.14);
   color-scheme: dark;
+  --bg:#121722; --panel:#1b2331; --card:#1b2331; --card2:#232e3e;
+  --ink:#f1f5f9; --muted:#a9b6c8; --line:#394557;
+  --accent:#38bdf8; --on-accent:#09131c; --gezi:#34d399;
+  --accent-soft:#183449; --gezi-soft:#173e35;
+  --text:var(--ink); --card-hover:var(--card2); --gold:#fbbf24; --gold-soft:#412e17;
 }
 
 html[data-tema="light"] {
-  --bg: #f3f4f6;
-  --card: rgba(255, 255, 255, 0.94);
-  --card-hover: #ffffff;
-  --text: #111827;
-  --muted: #5b6678;
-  --line: rgba(15, 23, 42, 0.11);
-  --accent: #0369a1;
-  --accent-soft: rgba(3, 105, 161, 0.09);
-  --gold: #b45309;
-  --gold-soft: rgba(180, 83, 9, 0.10);
   color-scheme: light;
+  --bg:#f4f6f9; --panel:#fff; --card:#fff; --card2:#eef2f7;
+  --ink:#111827; --muted:#526071; --line:#cbd5e1;
+  --accent:#0369a1; --on-accent:#fff; --gezi:#047857;
+  --accent-soft:#e0f2fe; --gezi-soft:#d1fae5;
+  --text:var(--ink); --card-hover:var(--card2); --gold:#b45309; --gold-soft:#fef3c7;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -515,3 +505,14 @@ html[data-tema="dark"] #map .leaflet-tile-pane {
   .thumb { flex: 0 0 38px; width: 38px; height: 38px; }
   .map-btn { padding: 7px 9px; font-size: 12px; }
 }
+
+/* Shared Atlas guide styling; all generated records remain unchanged. */
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.45}
+h1{font-size:20px;line-height:1.25;font-weight:700;letter-spacing:0}h2{font-size:16px;line-height:1.35;font-weight:700;letter-spacing:0;text-transform:none}
+.nm{font-size:15px;line-height:1.32;font-weight:650}.meta-tags,.sub-meta,.pt small{font-size:12px;line-height:1.35}
+.card-group,.nesec{border-radius:12px}.row{border-left:3px solid var(--gezi);padding:10px;gap:8px}.row:hover{background:var(--card2)}
+:where(.tema-btn,.ilce-chip,.frow input,.frow select,.tabs button,.chips button,.map-btn,.wiki-btn,.reset,.daha,.gec,.nesec button,.fdr summary,.ilce-kutusu summary){min-height:44px;border-radius:10px;font-size:14px;line-height:1.3}
+.wiki-btn{width:44px}.tema-btn{color:var(--ink)}.map-btn:hover{color:var(--on-accent)}
+:where(button,a,input,select,summary,[tabindex]):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(min-width:1050px){body{padding-inline:18px}}
+@media(max-width:600px){body{padding-inline:12px}.row{flex-wrap:wrap}.row-actions{margin-left:auto}.pt{flex-basis:44px}.nm{overflow-wrap:anywhere}}
