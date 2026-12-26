@@ -101,3 +101,7 @@ python google_places_eslestir.py --il Ankara --limit 20
 - T.C. Kültür ve Turizm Bakanlığı Kültür Portalı
 - T.C. Kültür ve Turizm Bakanlığı Müzekart listesi
 - Google Haritalar puan ve yorum verileri
+
+### Denetim düzeltmeleri
+
+[G01–G16 teknik durum ve kaynak kontrolü](docs/AUDIT_FIXES_20261226.md). Yeni veri derlemesi veya yayın, mevcut arşivden ayrı değerlendirilir.

@@ -206,6 +206,11 @@
   const LIST_PAGE_SIZE = 40;
   let map = null;
   let pendingMapViewport = null;
+  let automaticMapViewport = null;
+  let applyingMapViewport = false;
+  let refreshPromise = null;
+  let initKumePromise = null;
+  const UNKNOWN_DISTRICT = "__unknown_district__";
   let clusterGroup = null;
   let userLocMarker = null;
   let kumeCircle = null;
@@ -276,6 +281,11 @@
     toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
   }
 
+  function isExtraRecord(place) {
+    return place.gizli === "evet" || place.onem === "dusuk" ||
+      (place.onem === undefined && ["Höyük", "Tepe / Dağ"].includes(place.tur) && !place.wikipedia_tr && !place.image_url);
+  }
+
   function isDefaultHidden(place) {
     if (place.gizli === "evet" && !state.filters.showHidden) return true;
     if (place.gizli !== "evet" && !state.filters.showUnimportantMounds) {
@@ -315,8 +325,12 @@
     };
   }
 
+  function visibleByChoice(place) {
+    return !isDefaultHidden(place) || (state.filters.status === "g" && state.votes[place.id] === "g");
+  }
+
   function matchesBaseFilters(place, ignoreKey = "") {
-    if (isDefaultHidden(place)) return false;
+    if (!visibleByChoice(place)) return false;
 
     const f = state.filters;
     if (state.kumeSet && !state.kumeSet.has(place.id)) return false;
@@ -341,7 +355,7 @@
     if (f.status === "x" && myVote !== "x") return false;
 
     if (ignoreKey !== "cities" && f.cities.size > 0 && !f.cities.has(place.city)) return false;
-    if (ignoreKey !== "districts" && f.districts.size > 0 && !f.districts.has(place.district)) return false;
+    if (ignoreKey !== "districts" && f.districts.size > 0 && !f.districts.has(place.district || UNKNOWN_DISTRICT)) return false;
     if (ignoreKey !== "groups" && f.groups.size > 0 && !f.groups.has(place.grup)) return false;
     if (ignoreKey !== "types" && f.types.size > 0 && !f.types.has(place.tur)) return false;
     if (ignoreKey !== "durations" && f.durations.size > 0 && !f.durations.has(getDurationBucket(place.ziyaret_dk))) {
@@ -367,7 +381,7 @@
     return true;
   }
 
-  function applyFiltersAndRender() {
+  function applyFiltersAndRender(resetPaging = true) {
     const filtered = state.places.filter((p) => matchesBaseFilters(p));
     const sortMode = state.filters.sort;
 
@@ -400,6 +414,7 @@
     }
     state.filteredPlaces = filtered;
 
+    populateCitySelects();
     syncLocationControls();
     syncQuickStripState();
     renderStatusCounts();
@@ -410,7 +425,7 @@
     } else {
       filterDrawerDirty = true;
     }
-    renderPlaceList();
+    renderPlaceList(resetPaging);
     renderMapMarkers();
     updateFilterBadge();
   }
@@ -502,9 +517,10 @@
   function populateCitySelects() {
     const sayac = new Map();
     for (const p of state.places) {
-      if (isDefaultHidden(p)) continue;
+      if (!visibleByChoice(p)) continue;
       sayac.set(p.city, (sayac.get(p.city) || 0) + 1);
     }
+    for (const selected of state.filters.cities) if (!sayac.has(selected)) sayac.set(selected, 0);
     const iller = [...sayac.entries()].sort((x, y) => x[0].localeCompare(y[0], "tr"));
     const optsHtml =
       '<option value="">🗺️ Tüm Türkiye</option>' +
@@ -515,7 +531,7 @@
   }
 
   function populateDistrictSelects(city) {
-    const key = `${city}|${state.filters.showUnimportantMounds ? 1 : 0}|${state.filters.showHidden ? 1 : 0}|${state.extraLoaded ? 1 : 0}`;
+    const key = `${city}|${state.filters.showUnimportantMounds ? 1 : 0}|${state.filters.showHidden ? 1 : 0}|${state.extraLoaded ? 1 : 0}|${state.filters.status}`;
     if (key === lastDistrictKey) return;
     lastDistrictKey = key;
 
@@ -531,9 +547,11 @@
 
     const sayac = new Map();
     for (const p of state.places) {
-      if (p.city !== city || !p.district || isDefaultHidden(p)) continue;
-      sayac.set(p.district, (sayac.get(p.district) || 0) + 1);
+      if (p.city !== city || !visibleByChoice(p)) continue;
+      const district = p.district || UNKNOWN_DISTRICT;
+      sayac.set(district, (sayac.get(district) || 0) + 1);
     }
+    for (const selected of state.filters.districts) if (!sayac.has(selected)) sayac.set(selected, 0);
     const ilceler = [...sayac.entries()].sort((x, y) => x[0].localeCompare(y[0], "tr"));
     if (ilceler.length === 0) {
       quickDist.innerHTML = '<option value="">İlçe bilgisi yok</option>';
@@ -545,7 +563,7 @@
 
     const optsHtml =
       `<option value="">Tüm ilçeler (${ilceler.length})</option>` +
-      ilceler.map(([ilce, n]) => `<option value="${escapeHtml(ilce)}">${escapeHtml(ilce)} (${n})</option>`).join("");
+      ilceler.map(([ilce, n]) => `<option value="${escapeHtml(ilce)}">${ilce === UNKNOWN_DISTRICT ? "İlçe bilinmiyor" : escapeHtml(ilce)} (${n})</option>`).join("");
 
     quickDist.innerHTML = optsHtml;
     quickDist.disabled = false;
@@ -581,9 +599,9 @@
     if (city) state.filters.cities.add(city);
     if (state.kumeSet) kumeKapat(false);
     applyFiltersAndRender();
-    if (zoomToCity && city && map && state.filteredPlaces.length) {
-      const pts = state.filteredPlaces.slice(0, 400).map((p) => [p.lat, p.lon]);
-      setMapViewport(() => map.fitBounds(L.latLngBounds(pts), { padding: [30, 30], maxZoom: 12 }));
+    if (zoomToCity && map) {
+      if (!city) fitCountry();
+      else fitFilteredPlaces(12);
     }
   }
 
@@ -591,10 +609,7 @@
     state.filters.districts.clear();
     if (dist) state.filters.districts.add(dist);
     applyFiltersAndRender();
-    if (dist && map && state.filteredPlaces.length) {
-      const pts = state.filteredPlaces.slice(0, 200).map((p) => [p.lat, p.lon]);
-      setMapViewport(() => map.fitBounds(L.latLngBounds(pts), { padding: [30, 30], maxZoom: 13 }));
-    }
+    if (map) fitFilteredPlaces(dist ? 13 : 12);
   }
 
   function renderChipGroup(containerId, itemsMap, selectedSet, onToggle) {
@@ -711,12 +726,12 @@
     const hiddenTag =
       place.gizli === "evet" && place.gizli_sebep
         ? `<span class="hidden-reason-tag">${escapeHtml(place.gizli_sebep)}</span>`
-        : "";
+        : isExtraRecord(place) ? `<span class="hidden-reason-tag">Ek kayıt</span>` : "";
 
     const mzTag = place.muzekart === "evet" ? `<span class="mzk-tag" title="Müzekart geçerli">🎫</span>` : "";
 
     const gRatingTag = place.google_puan
-      ? `<span class="g-rating-tag" title="Google Haritalar puanı">★ ${place.google_puan.toFixed(1).replace(".", ",")} (${formatReviewCount(place.google_oy)})</span>`
+      ? `<span class="g-rating-tag" title="Arşiv Google Haritalar puanı; edinim tarihi doğrulanmadı">Arşiv ★ ${place.google_puan.toFixed(1).replace(".", ",")} (${formatReviewCount(place.google_oy)})</span>`
       : "";
 
     const distTag =
@@ -756,21 +771,7 @@
 
     li.querySelector(".star-btn").addEventListener("click", (ev) => {
       ev.stopPropagation();
-      const btn = ev.currentTarget;
-      const wasFav = state.votes[place.id] === "g";
-      if (wasFav) delete state.votes[place.id];
-      else state.votes[place.id] = "g";
-      storageSet(STORAGE_KEYS.VOTES, state.votes);
-      if (state.filters.status !== "all" || state.filters.together) {
-        applyFiltersAndRender();
-        return;
-      }
-      const isNowFav = state.votes[place.id] === "g";
-      btn.classList.toggle("on", isNowFav);
-      btn.textContent = isNowFav ? "⭐" : "☆";
-      li.classList.toggle("is-x", false);
-      renderStatusCounts();
-      updateSingleMarker(place.id);
+      setVote(place.id, "g", li);
     });
 
     li.addEventListener("click", () => {
@@ -786,10 +787,12 @@
   function renderPlaceList(resetPaging = true) {
     if (resetPaging) listShown = LIST_PAGE_SIZE;
     const listEl = document.getElementById("placeList");
+    const previousScroll = listEl.scrollTop;
     const summaryEl = document.getElementById("listSummary");
     const total = state.filteredPlaces.length;
     summaryEl.textContent = `${total} yer` + (total > listShown ? ` (ilk ${listShown})` : "");
     listEl.innerHTML = "";
+    if (resetPaging) listEl.scrollTop = 0;
 
     if (total === 0) {
       listEl.innerHTML = `<li class="empty-hint" style="padding:18px;text-align:center;">Seçili süzgeçlere uyan yer bulunamadı.</li>`;
@@ -812,28 +815,44 @@
       frag.appendChild(li);
     }
     listEl.appendChild(frag);
+    if (!resetPaging) listEl.scrollTop = previousScroll;
   }
 
   // ---------- Harita ----------
-  function setMapViewport(update) {
+  function setMapViewport(update, automatic = false) {
+    automaticMapViewport = automatic ? update : null;
     pendingMapViewport = update;
     refreshMapViewport();
   }
 
   function refreshMapViewport() {
     const container = map.getContainer();
-    // Leaflet needs the visible container dimensions to calculate the zoom.
     if (!container.clientWidth || !container.clientHeight) return;
-    map.invalidateSize();
-    // Keep the initial country overview fitted when the layout changes.
-    const update = pendingMapViewport;
+    map.invalidateSize({pan: false, debounceMoveend: true});
+    const update = pendingMapViewport || automaticMapViewport;
     pendingMapViewport = null;
-    if (update) update();
+    if (update) {
+      applyingMapViewport = true;
+      try { update(); } finally { applyingMapViewport = false; }
+    }
+  }
+
+  function fitCountry() {
+    setMapViewport(() => map.fitBounds([[35.8, 26.0], [42.1, 44.8]], { animate: false }), true);
+  }
+
+  function fitFilteredPlaces(maxZoom) {
+    const pts = state.filteredPlaces.filter(p => Number.isFinite(p.lat) && Number.isFinite(p.lon)).map(p => [p.lat, p.lon]);
+    if (pts.length) setMapViewport(() => map.fitBounds(L.latLngBounds(pts), { padding: [30, 30], maxZoom, animate: false }), true);
+    else automaticMapViewport = null;
   }
 
   function initMap() {
     map = L.map("map", { zoomControl: true, minZoom: 4, maxZoom: 19, zoomSnap: 0.25, worldCopyJump: false }).setView([39, 35.4], 5);
-    setMapViewport(() => map.fitBounds([[35.8, 26.0], [42.1, 44.8]], { animate: false }));
+    map.on("dragstart zoomstart boxzoomstart", () => {
+      if (!applyingMapViewport) automaticMapViewport = null;
+    });
+    fitCountry();
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       noWrap: true,
@@ -841,7 +860,7 @@
     }).addTo(map);
 
     clusterGroup = L.markerClusterGroup({
-      chunkedLoading: true,
+      chunkedLoading: false,
       chunkInterval: 100,
       chunkDelay: 25,
       maxClusterRadius: 50,
@@ -958,19 +977,25 @@
     clusterGroup.addLayers(markers);
   }
 
-  function setVote(placeId, vote) {
+  function setVote(placeId, vote, card = null) {
     if (state.votes[placeId] === vote) {
       delete state.votes[placeId];
     } else {
       state.votes[placeId] = vote;
     }
     storageSet(STORAGE_KEYS.VOTES, state.votes);
+    lastDistrictKey = "";
     if (state.filters.status !== "all" || state.filters.together) {
-      applyFiltersAndRender();
+      applyFiltersAndRender(false);
       return;
     }
     renderStatusCounts();
-    renderPlaceList(false);
+    if (card && card.isConnected) {
+      const hadFocus = card.contains(document.activeElement);
+      const replacement = createPlaceListItem(state.placesById.get(placeId));
+      card.replaceWith(replacement);
+      if (hadFocus) replacement.querySelector(".star-btn").focus({preventScroll: true});
+    } else renderPlaceList(false);
     updateSingleMarker(placeId);
   }
 
@@ -1186,10 +1211,10 @@
     }
   }
 
-  function getOrtakPlaces(excludeAnyX = true) {
+  function getOrtakPlaces(excludeAnyX = true, includeExtra = false) {
     const list = [];
     for (const p of state.places) {
-      if (isDefaultHidden(p)) continue;
+      if (!includeExtra && isDefaultHidden(p)) continue;
       const stats = getPlaceVoteStats(p.id);
       if (stats.stars.length === 0) continue;
       if (excludeAnyX && stats.nos.length > 0) continue;
@@ -1250,11 +1275,13 @@
   // ---------- Plan ve Dışa Aktar ----------
   function getPlanSourcePlaces() {
     const source = document.getElementById("planSource").value;
+    const includeExtra = document.getElementById("includeExtraPlan").checked;
+    let picked;
     if (source === "ortak" && state.friends.length > 0) {
       const excludeAnyX = document.getElementById("excludeAnyX").checked;
-      return getOrtakPlaces(excludeAnyX);
-    }
-    return state.places.filter((p) => state.votes[p.id] === "g");
+      picked = getOrtakPlaces(excludeAnyX, includeExtra);
+    } else picked = state.places.filter((p) => state.votes[p.id] === "g");
+    return picked.filter(p => includeExtra || !isExtraRecord(p));
   }
 
   function orderNearestNeighbor(places, startId) {
@@ -1631,7 +1658,6 @@ ${folders}
       state.kumeler = await res.json();
     } catch {
       btn.classList.add("hidden");
-      return;
     }
     btn.addEventListener("click", () => {
       kumeListele();
@@ -1903,6 +1929,7 @@ ${folders}
     });
 
     const resetAllFilters = () => {
+      clearTimeout(searchDebounceTimer);
       state.filters.search = "";
       document.getElementById("searchInput").value = "";
       document.getElementById("clearSearchBtn").classList.add("hidden");
@@ -2243,6 +2270,7 @@ ${folders}
       document.getElementById("planModal").classList.remove("hidden");
     });
     document.getElementById("planSource").addEventListener("change", renderPlanTab);
+    document.getElementById("includeExtraPlan").addEventListener("change", renderPlanTab);
     document.getElementById("planDays").addEventListener("input", renderPlanTab);
     document.getElementById("planHours").addEventListener("input", renderPlanTab);
     document.getElementById("exportKmlBtn").addEventListener("click", exportKml);
@@ -2274,7 +2302,7 @@ ${folders}
       }
       populateCitySelects();
       applyFiltersAndRender();
-      initKume();
+      initKumePromise = initKume();
       handleIncomingHash();
       if (state.nearbyAutoWanted && state.startNearby) state.startNearby(true);
 
@@ -2307,13 +2335,81 @@ ${folders}
   };
 
 
+  async function fetchFreshArray(path) {
+    const response = await fetch(path, {cache: "reload", headers: {"X-Gezi-Refresh": "1"}});
+    if (!response.ok) throw new Error("Güncel veri alınamadı.");
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error("Beklenmeyen veri biçimi.");
+    return data;
+  }
+
+  async function refreshPlaces() {
+    if (refreshPromise) return refreshPromise;
+    const status = document.getElementById("pull-refresh-status");
+    status.hidden = false;
+    status.textContent = "Veriler yenileniyor…";
+    refreshPromise = (async () => {
+      try {
+        if (initKumePromise) await initKumePromise;
+        if (extraLoadPromise) await extraLoadPromise;
+        let loadExtra = state.extraLoaded || state.filters.showHidden || state.filters.showUnimportantMounds ||
+          Object.keys(state.votes).some(id => !state.placesById.has(id));
+        let [main, extra, clusters] = await Promise.all([
+          fetchFreshArray("./data/yerler.json"),
+          loadExtra ? fetchFreshArray("./data/yerler_diger.json") : Promise.resolve([]),
+          fetchFreshArray("./data/kumeler.json")
+        ]);
+        if (!loadExtra && (state.extraLoaded || extraLoadPromise || state.filters.showHidden || state.filters.showUnimportantMounds)) {
+          if (extraLoadPromise) await extraLoadPromise;
+          extra = await fetchFreshArray("./data/yerler_diger.json");
+          loadExtra = true;
+        }
+        if (!main.length || main.concat(extra).some(p => !p || !p.id || typeof p.name !== "string" ||
+            typeof p.city !== "string" || !Number.isFinite(p.lat) || !Number.isFinite(p.lon))) {
+          throw new Error("Yer verisi geçersiz.");
+        }
+        const places = decoratePlaces(main.concat(extra));
+        const byId = new Map(places.map(p => [p.id, p]));
+        if (byId.size !== places.length || clusters.some(c => !c || !Array.isArray(c.ids))) {
+          throw new Error("Tekrarlanan yer veya geçersiz küme.");
+        }
+        const oldCluster = state.kumeInfo;
+        const sameCluster = oldCluster && clusters.find(c => c.id === oldCluster.id &&
+          c.ids.length === oldCluster.ids.length && c.ids.every(id => state.kumeSet.has(id)));
+        state.places = places;
+        state.placesById = byId;
+        state.extraLoaded = loadExtra;
+        extraLoadPromise = null;
+        state.kumeler = clusters;
+        document.getElementById("kumeBtn").classList.toggle("hidden", !clusters.length);
+        markerCache.clear();
+        markerKeyCache.clear();
+        lastMapSetSig = "";
+        lastDistrictKey = "";
+        if (oldCluster) {
+          if (sameCluster) kumeSec(sameCluster);
+          else { kumeKapat(false); showToast("Küme değişti; yeniden seçebilirsin."); }
+        }
+        applyFiltersAndRender();
+        if (automaticMapViewport && state.filters.cities.size) fitFilteredPlaces(state.filters.districts.size ? 13 : 12);
+        status.textContent = "Veriler güncellendi.";
+      } catch {
+        status.textContent = "Güncellenemedi; mevcut veriler korunuyor.";
+      } finally {
+        setTimeout(() => { if (!refreshPromise) status.hidden = true; }, 2200);
+        refreshPromise = null;
+      }
+    })();
+    return refreshPromise;
+  }
+
   // The result list scrolls inside a fixed app shell, so it needs its own pull gesture.
   function setupPullRefresh() {
     const list = document.getElementById("placeList");
     const status = document.getElementById("pull-refresh-status");
     let start = null, distance = 0;
     list.addEventListener("touchstart", (event) => {
-      if (event.touches.length !== 1 || list.scrollTop > 0 || document.querySelector(".modal:not(.hidden), .nav-drawer.open")) { start = null; return; }
+      if (refreshPromise || event.touches.length !== 1 || list.scrollTop > 0 || document.querySelector(".modal:not(.hidden), .nav-drawer.open")) { start = null; return; }
       start = { x: event.touches[0].clientX, y: event.touches[0].clientY };
       distance = 0;
     }, { passive: true });
@@ -2327,7 +2423,7 @@ ${folders}
     }, { passive: true });
     list.addEventListener("touchend", () => {
       if (start && distance >= 100 && list.scrollTop <= 0) {
-        status.hidden = false; status.textContent = "Sayfa yenileniyor…"; location.reload();
+        refreshPlaces();
       } else status.hidden = true;
       start = null; distance = 0;
     }, { passive: true });

@@ -1,0 +1,199 @@
+import http.server
+import json
+import os
+import re
+from pathlib import Path
+import threading
+import unittest
+from playwright.sync_api import sync_playwright
+
+BASE = Path(__file__).resolve().parents[1]
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    changed = None
+    fail = False
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,directory=str(BASE),**kwargs)
+    def log_message(self,*args): pass
+    def do_GET(self):
+        if not self.path.startswith("/gezi/"):
+            self.send_error(404); return
+        self.path = self.path[len("/gezi"):]
+        if self.path.split("?")[0] == "/data/yerler.json":
+            if Handler.fail:
+                self.send_error(503); return
+            if Handler.changed is not None:
+                data = Handler.changed
+                self.send_response(200); self.send_header("Content-Type","application/json")
+                self.send_header("Content-Length",str(len(data))); self.end_headers()
+                self.wfile.write(data); return
+        super().do_GET()
+
+class BrowserAudit(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server = http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler)
+        threading.Thread(target=cls.server.serve_forever,daemon=True).start()
+        cls.url = f"http://127.0.0.1:{cls.server.server_port}/gezi/"
+        cls.p = sync_playwright().start()
+        args = {"headless":True}
+        if os.environ.get("GEZI_CHROME"):
+            args["executable_path"] = os.environ["GEZI_CHROME"]
+        cls.browser = cls.p.chromium.launch(**args)
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close(); cls.p.stop(); cls.server.shutdown(); cls.server.server_close()
+    def setUp(self):
+        Handler.changed = None; Handler.fail = False
+        self.errors=[]; self.ctxs=[]
+    def tearDown(self):
+        for c in self.ctxs: c.close()
+        self.assertFalse(self.errors, self.errors)
+    def page(self,w=390,h=844):
+        ctx=self.browser.new_context(viewport={"width":w,"height":h},has_touch=True)
+        self.ctxs.append(ctx)
+        ctx.route(re.compile(".*"),lambda route: route.continue_() if route.request.url.startswith(self.url) else route.abort())
+        p=ctx.new_page()
+        p.on("pageerror",lambda e:self.errors.append(str(e)))
+        p.goto(self.url)
+        p.wait_for_selector(".place-item",timeout=20000)
+        p.evaluate("() => navigator.serviceWorker.ready")
+        p.wait_for_function("() => !!navigator.serviceWorker.controller",timeout=20000)
+        return p,ctx
+    def count(self,p): return p.evaluate("window.__GEZI_APP__.getState().filteredPlaces.length")
+    def pull(self,p):
+        p.evaluate("""() => {
+          const list=document.querySelector('#placeList'); list.scrollTop=0;
+          const touch=(y)=>new Touch({identifier:1,target:list,clientX:50,clientY:y});
+          list.dispatchEvent(new TouchEvent('touchstart',{touches:[touch(100)],bubbles:true}));
+          list.dispatchEvent(new TouchEvent('touchmove',{touches:[touch(225)],bubbles:true}));
+          list.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[touch(225)],bubbles:true}));
+        }""")
+    def test_g06_layout_and_theme(self):
+        for w,h in [(360,800),(390,844),(1366,768),(844,390),(768,1024)]:
+            with self.subTest(w=w,h=h):
+                p,_=self.page(w,h)
+                self.assertTrue(p.locator(".place-item").first.is_visible())
+                self.assertIn("Arşiv ★",p.locator(".place-item").first.inner_text())
+                p.locator(".place-item").first.scroll_into_view_if_needed()
+                self.assertTrue(p.locator(".place-item").first.evaluate("""el=>{let r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}"""))
+                self.assertTrue(p.evaluate("document.documentElement.scrollWidth<=innerWidth"))
+                p.locator(".atlas-theme-toggle").first.click()
+                self.assertEqual(p.locator("html").get_attribute("data-tema"),"dark")
+                p.locator(".place-item").first.scroll_into_view_if_needed()
+                self.assertTrue(p.evaluate("document.documentElement.scrollWidth<=innerWidth"))
+    def marker_weight(self,p):
+        return p.evaluate("""() => {
+          const b=document.querySelector('#map').getBoundingClientRect();
+          return [...document.querySelectorAll('.leaflet-marker-icon')].reduce((sum,n)=>{
+            let r=n.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;
+            return sum+(x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom?(parseInt(n.innerText,10)||1):0);
+          },0);
+        }""")
+    def test_g07_map_resize(self):
+        p,_=self.page(1440,1050)
+        p.wait_for_timeout(500)
+        self.assertEqual(self.marker_weight(p),8799)
+        p.set_viewport_size({"width":390,"height":844})
+        p.locator("#viewMapBtn").click()
+        p.wait_for_timeout(700)
+        self.assertEqual(self.marker_weight(p),8799)
+        p.set_viewport_size({"width":1366,"height":768})
+        p.wait_for_timeout(700)
+        self.assertEqual(self.marker_weight(p),8799)
+        for _ in range(3):
+            p.locator(".leaflet-control-zoom-in").click()
+            p.wait_for_timeout(750)
+        p.wait_for_timeout(800)
+        zoomed = self.marker_weight(p)
+        self.assertLess(zoomed,8799)
+        p.set_viewport_size({"width":1300,"height":740})
+        p.wait_for_timeout(1000)
+        self.assertLess(self.marker_weight(p),8799)
+    def test_g08_guide_category_remains(self):
+        p,_=self.page()
+        p.goto(self.url+"rehberler/Ankara.html")
+        p.locator("#tabs button[data-a='Müze']").click()
+        p.locator("#q").fill("Gençlik Parkı")
+        p.wait_for_timeout(350)
+        self.assertIn("(0)",p.locator("#tabs button[data-a='Müze']").inner_text())
+        p.locator("#tabs button[data-a='']").click()
+        self.assertTrue(p.locator("#list").get_by_text("Gençlik Parkı",exact=True).count())
+    def test_g09_single_pull_preserves_filter_and_failure(self):
+        p,ctx=self.page()
+        p.locator("#ilSelect").select_option("Ankara")
+        data=json.loads((BASE/"data/yerler.json").read_text(encoding="utf-8"))
+        target=next(x for x in data if x["city"]=="Ankara")
+        Handler.changed=json.dumps([x for x in data if x["id"]!=target["id"]],ensure_ascii=False).encode()
+        before=self.count(p)
+        self.pull(p)
+        p.wait_for_function(f"window.__GEZI_APP__.getState().filteredPlaces.length === {before-1}",timeout=15000)
+        self.assertEqual(p.locator("#ilSelect").input_value(),"Ankara")
+        Handler.fail=True
+        self.pull(p)
+        p.get_by_text("Güncellenemedi; mevcut veriler korunuyor.",exact=True).wait_for()
+        self.assertEqual(self.count(p),before-1)
+    def test_g12_g13_g14_filters(self):
+        p,_=self.page()
+        search=p.locator("#searchInput")
+        p.locator("#ilSelect").select_option("Ankara")
+        search.fill("zelve")
+        p.locator("#clearFiltersInlineBtn").click()
+        p.wait_for_timeout(300)
+        self.assertEqual(self.count(p),8799)
+        p.locator(".more-btn").click()
+        p.locator("#placeList").evaluate("el=>el.scrollTop=3000")
+        p.locator("#ilSelect").select_option("Ankara")
+        self.assertEqual(p.locator("#placeList").evaluate("el=>el.scrollTop"),0)
+        p.locator("#toggleFiltersBtn").click()
+        p.locator("#showHiddenRecords").check()
+        p.wait_for_function("window.__GEZI_APP__.getState().extraLoaded")
+        p.locator("#resetFiltersBtn").click()
+        p.locator("#applyFiltersBtn").click()
+        p.locator("#ilSelect").select_option("Ankara")
+        self.assertIn("(323)",p.locator("#ilSelect option:checked").inner_text())
+        p.locator("#ilceSelect").select_option("__unknown_district__")
+        self.assertEqual(self.count(p),54)
+    def test_g10_hidden_favorite(self):
+        p,_=self.page()
+        p.locator("#toggleFiltersBtn").click()
+        p.locator("#showHiddenRecords").check()
+        p.wait_for_function("window.__GEZI_APP__.getState().extraLoaded")
+        p.locator("#applyFiltersBtn").click()
+        p.locator("#searchInput").fill("Hacıbektaş")
+        p.wait_for_timeout(350)
+        card=p.locator(".place-item").filter(has_text="Atatürk Evi").filter(has_text="çift kayıt").first
+        card.locator(".star-btn").click()
+        p.reload()
+        p.wait_for_function("window.__GEZI_APP__.getState().extraLoaded")
+        p.locator("#favQuickBtn").click()
+        self.assertEqual(self.count(p),1)
+        p.locator("#openPlanBtn").evaluate("el=>el.click()")
+        self.assertIn("en az bir",p.locator("#planContent").inner_text())
+        p.locator("#includeExtraPlan").check()
+        self.assertIn("Atatürk Evi",p.locator("#planContent").inner_text())
+        p.locator("#planModal .modal-close").click()
+        p.locator(".place-item .star-btn").click()
+        self.assertEqual(self.count(p),0)
+    def test_g15_vote_badge(self):
+        p,_=self.page()
+        p.locator("#searchInput").fill("Zelve")
+        p.wait_for_timeout(350)
+        p.locator(".place-item").first.click()
+        p.locator("#detailModal").get_by_text("İstemiyorum",exact=False).first.click()
+        p.locator("#detailModal .modal-close").click()
+        p.locator(".place-item .star-btn").first.click()
+        self.assertEqual(p.locator(".place-item").first.locator(".vote-tag.x").count(),0)
+    def test_g16_cold_offline_and_missing_guide(self):
+        p,ctx=self.page()
+        ctx.set_offline(True)
+        p.reload()
+        p.wait_for_selector(".place-item",timeout=15000)
+        self.assertEqual(self.count(p),8799)
+        res=p.goto(self.url+"rehberler/Ankara.html")
+        self.assertEqual(res.status,503)
+        self.assertEqual(p.title(),"Çevrimdışı")
+        result=p.evaluate("""async()=>{try{const r=await fetch('./missing.js');return r.ok?await r.text():r.status}catch{return 'network-error'}}""")
+        self.assertEqual(result,"network-error")
+
+if __name__ == "__main__": unittest.main()
