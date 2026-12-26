@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="./vendor/leaflet.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.Default.css">
-  <link rel="stylesheet" href="./style.css?v=20261226-atlas-style">
+  <link rel="stylesheet" href="./style.css?v=20261226-map-layout">
 <script>
 (function(){
 const key="gezi-atlasi-layout-v1", mq=matchMedia("(min-width: 768px)");
@@ -18,7 +18,17 @@ let choice="auto";try{choice=localStorage.getItem(key)||"auto"}catch{}
 function apply(){
 const mode=choice==="mobile"||choice==="desktop"?choice:mq.matches?"desktop":"mobile";
 document.documentElement.dataset.layout=mode;
-document.querySelector('meta[name="viewport"]').content=mode==="desktop"&&choice==="desktop"&&screen.width<768?"width=1100":"width=device-width, initial-scale=1.0, viewport-fit=cover";
+const phoneDesktop=mode==="desktop"&&choice==="desktop"&&screen.width<768;
+document.documentElement.toggleAttribute("data-desktop-phone",phoneDesktop);
+document.querySelector('meta[name="viewport"]').content=phoneDesktop?"width=1100":"width=device-width, initial-scale=1.0, viewport-fit=cover";
+// Move the same Leaflet container, not its data or instance. Desktop tab order follows the visual order.
+const app=document.getElementById("app"),slot=document.getElementById("desktopMapSlot"),map=document.querySelector(".map-wrap");
+const destination=mode==="desktop"?slot:app;
+if(map&&destination&&map.parentElement!==destination){
+ const focused=map.contains(document.activeElement)?document.activeElement:null;
+ destination.appendChild(map);
+ if(focused){const target=mode==="desktop"||app.classList.contains("view-map")?focused:document.getElementById("viewMapBtn");if(target)target.focus({preventScroll:true})}
+}
 document.querySelectorAll(".layout-switch button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.layout===mode)));
 window.dispatchEvent(new Event("resize"));
 }
@@ -43,7 +53,7 @@ apply();
 </script>
 </head>
 <body>
-  <div id="app" class="app-shell view-list">
+  <div id="app" class="app-shell view-list" role="main">
     <!-- Ana Panel: Arama, Hızlı Süzgeçler ve Yer Listesi -->
     <aside id="panel" class="panel" aria-label="Gezilecek yerler">
       <header class="app-header">
@@ -98,6 +108,8 @@ apply();
             <option value="">İlçe (önce il seç)</option>
           </select>
         </div>
+
+        <div id="desktopMapSlot" class="desktop-map-slot"></div>
 
         <!-- 3. Satır: Yatay Kaydırılabilir Tek Şerit Hızlı Kontroller -->
         <div class="quick-strip" role="region" aria-label="Hızlı süzgeçler">
@@ -155,10 +167,10 @@ apply();
     </aside>
 
     <!-- Harita Alanı -->
-    <main class="map-wrap">
+    <div class="map-wrap" role="region" aria-label="Harita">
       <div id="map" class="map"></div>
       <div class="offline-tile-note">Çevrimdışı modda harita karoları yüklenmeyebilir.</div>
-    </main>
+    </div>
   </div>
 
   <!-- Sol Gezinti & Rehber Menüsü -->
