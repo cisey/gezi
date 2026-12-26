@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-tema="light">
 <head>
   <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0f766e">
+  <meta name="theme-color" content="#f4f6f9">
   <title>Gezi Atlası</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./vendor/leaflet.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.Default.css">
-  <link rel="stylesheet" href="./style.css?v=20261217-refresh">
+  <link rel="stylesheet" href="./style.css?v=20261226-atlas-style">
 <script>
 (function(){
 const key="gezi-atlasi-layout-v1", mq=matchMedia("(min-width: 768px)");
@@ -27,6 +27,20 @@ mq.addEventListener("change",()=>{if(choice==="auto")apply()});
 apply();
 })();
 </script>
+<script>
+(function(){
+ const key="tema";let choice="light";
+ try{const stored=localStorage.getItem(key);if(stored==="dark"||stored==="light")choice=stored}catch{}
+ function apply(save=false){
+  const dark=choice==="dark";document.documentElement.dataset.tema=choice;
+  document.querySelector('meta[name="theme-color"]').content=dark?"#121722":"#f4f6f9";
+  const button=document.getElementById("atlasThemeToggle");if(button){button.textContent=dark?"\u2600":"\u263e";const label=dark?"A\u00e7\u0131k temaya ge\u00e7":"Koyu temaya ge\u00e7";button.title=label;button.setAttribute("aria-label",label);button.setAttribute("aria-pressed",String(dark))}
+  if(save)try{localStorage.setItem(key,choice)}catch{}
+ }
+ apply();document.addEventListener("DOMContentLoaded",()=>{apply();document.getElementById("atlasThemeToggle").addEventListener("click",()=>{choice=choice==="dark"?"light":"dark";apply(true)})});
+ window.addEventListener("storage",event=>{if(event.key===key&&(event.newValue==="light"||event.newValue==="dark")){choice=event.newValue;apply()}});
+})();
+</script>
 </head>
 <body>
   <div id="app" class="app-shell view-list">
@@ -36,6 +50,7 @@ apply();
         <div class="desktop-brand">
           <span aria-hidden="true">🗺️</span>
           <strong>Gezi Atlası</strong>
+          <button id="atlasThemeToggle" type="button" class="atlas-theme-toggle" aria-label="Koyu temaya geç" aria-pressed="false">&#9789;</button>
         </div>
 
         <!-- 1. Satır: Menü + Arama + Süz + ⋯ Menü -->
@@ -443,7 +458,7 @@ apply();
 
   <script src="./vendor/leaflet.js"></script>
   <script src="./vendor/leaflet.markercluster.js"></script>
-  <script src="./app.js?v=20261217-refresh"></script>
+  <script src="./app.js?v=20261226-atlas-style"></script>
 <footer class="layout-footer"><span>Görünüm</span><div class="layout-switch" role="group" aria-label="Ekran düzeni"><button type="button" data-layout="mobile">Mobil</button><button type="button" data-layout="desktop">Masaüstü</button></div></footer>
 </body>
 </html>

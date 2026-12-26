@@ -4,8 +4,8 @@
   "description": "Türkiye'deki gezilecek yerleri süzün, yakınınızdakileri bulun, arkadaşlarınızla ortak seçim yapın ve rota planlayın.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#0f766e",
+  "background_color": "#f4f6f9",
+  "theme_color": "#f4f6f9",
   "lang": "tr",
   "icons": [
     {

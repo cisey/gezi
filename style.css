@@ -1,27 +1,27 @@
 :root {
-  --menu-bg: #f7f6f0;
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --surface-2: #f1f5f9;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --text: #0f172a;
-  --text-muted: #475569;
-  --primary: #0f766e;
-  --primary-dark: #115e59;
-  --primary-soft: #ccfbf1;
-  --warn-bg: #fef3c7;
-  --warn-border: #f59e0b;
-  --warn-text: #92400e;
-  --danger: #dc2626;
-  --star: #d97706;
-  --star-bg: #fef3c7;
-  --maybe: #2563eb;
-  --maybe-bg: #dbeafe;
-  --no: #64748b;
-  --no-bg: #e2e8f0;
-  --radius: 14px;
-  --shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+  color-scheme: light;
+  --bg:#f4f6f9; --panel:#fff; --card:#fff; --card2:#eef2f7;
+  --ink:#111827; --muted:#526071; --line:#cbd5e1;
+  --accent:#0369a1; --on-accent:#fff; --gezi:#047857;
+  --accent-soft:#e0f2fe; --gezi-soft:#d1fae5;
+  --menu-bg:var(--bg); --surface:var(--card); --surface-2:var(--card2);
+  --border:var(--line); --border-strong:var(--line); --text:var(--ink); --text-muted:var(--muted);
+  --primary:var(--accent); --primary-dark:var(--accent); --primary-soft:var(--accent-soft);
+  --warn-bg:#fef3c7; --warn-border:#f59e0b; --warn-text:#92400e;
+  --danger:#b91c1c; --danger-bg:#fee2e2; --danger-text:#991b1b;
+  --star:#b45309; --star-bg:#fef3c7; --maybe:#1d4ed8; --maybe-bg:#dbeafe;
+  --no:#475569; --no-bg:#e2e8f0; --radius:12px; --shadow:0 6px 20px rgba(15,23,42,.12);
+}
+html[data-tema="dark"] {
+  color-scheme: dark;
+  --bg:#121722; --panel:#1b2331; --card:#1b2331; --card2:#232e3e;
+  --ink:#f1f5f9; --muted:#a9b6c8; --line:#394557;
+  --accent:#38bdf8; --on-accent:#09131c; --gezi:#34d399;
+  --accent-soft:#183449; --gezi-soft:#173e35;
+  --warn-bg:#412e17; --warn-border:#c88c24; --warn-text:#fde68a;
+  --danger:#fda4af; --danger-bg:#49252c; --danger-text:#fecaca;
+  --star:#fbbf24; --star-bg:#412e17; --maybe:#bfdbfe; --maybe-bg:#263b59;
+  --no:#b6c0cd; --no-bg:#344153; --shadow:0 6px 20px rgba(0,0,0,.3);
 }
 
 *, *::before, *::after {
@@ -1765,3 +1765,43 @@ html[data-layout=desktop] .app-footer{grid-column:1;grid-row:4}
 
 .pull-refresh-status{position:fixed;z-index:1000;top:12px;left:50%;transform:translateX(-50%);padding:9px 15px;border-radius:20px;background:var(--surface);color:var(--primary-dark);border:1px solid var(--border-strong);box-shadow:var(--shadow);font-size:13px;font-weight:700;pointer-events:none}
 .pull-refresh-status[hidden]{display:none}
+
+/* Shared Atlas visual system: semantic map markers and application state are unchanged. */
+html,body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.45}
+.app-header{padding:8px 12px;gap:8px;background:var(--panel)}
+.desktop-brand,html[data-layout=mobile] .desktop-brand{display:flex;align-items:center;gap:8px;min-height:44px;font-size:20px;line-height:1.25;font-weight:700;color:var(--gezi)}
+.desktop-brand strong{flex:1;min-width:0;font-weight:700}
+.atlas-theme-toggle{min-width:44px;min-height:44px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card2);color:var(--ink);font-size:19px;cursor:pointer;display:grid;place-items:center;flex:none}
+.atlas-theme-toggle:hover{border-color:var(--accent)}
+.search-bar-row{gap:8px}.loc-row,.filter-loc-grid,.plan-row-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#searchInput{font-size:14px;line-height:1.3;border-radius:10px;padding-right:46px}
+.icon-clear{min-width:44px;min-height:44px;right:0}
+.btn-icon-pill,.btn,.loc-select,.select-md,.select-sm,.input-md,.input-full,.chip,.pill,.pill-select,.seg-btn,.modal-close,.filter-details summary,.layout-switch button,.nav-prov-toggle{min-height:44px;border-radius:10px;font-size:14px;line-height:1.3}
+.btn-icon-pill,.modal-close{min-width:44px;color:var(--ink)}
+.quick-strip,.chip-grid{gap:8px}.link-btn{min-height:44px}.more-menu{border-radius:12px}
+.badge,.pill.active,.seg-btn.active,.btn-primary,.nav-primary-link{color:var(--on-accent)}
+.place-list{gap:8px;padding:8px 12px;background:var(--bg)}
+.place-item{border-radius:12px;border-left:3px solid var(--gezi);padding:10px;gap:8px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.place-item:hover{border-color:var(--line);border-left-color:var(--gezi);background:var(--card2)}
+.place-item-title{font-size:15px;line-height:1.32;font-weight:650}.place-item-sub{font-size:12px;line-height:1.35;gap:5px}
+.place-kind-label{color:var(--gezi);font-weight:600}.star-btn{color:var(--muted);min-width:44px;min-height:44px}
+.mzk-tag,.g-rating-tag,.g-rating-chip,.shared-tag{background:var(--warn-bg);color:var(--warn-text)}
+.hidden-reason-tag{background:var(--danger-bg);color:var(--danger-text)}
+.chip.active .chip-cnt{background:var(--card);color:var(--accent)}
+.offline-tile-note{background:var(--card);color:var(--muted)}
+.modal-card,.friends-card,.plan-settings-card{border-radius:12px}.modal-title,.nav-brand{font-size:16px;line-height:1.35;font-weight:700}.nav-brand{color:var(--gezi)}
+.filter-label{font-size:12px;line-height:1.3;font-weight:600}
+.app-footer{font-size:12px;line-height:1.35;background:var(--panel)}
+.app-shell{height:calc(100% - 52px - env(safe-area-inset-bottom));height:calc(100dvh - 52px - env(safe-area-inset-bottom))}
+.layout-footer{height:calc(52px + env(safe-area-inset-bottom));background:var(--panel)}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html[data-layout=desktop] .app-header{padding:8px 18px;background:var(--panel)}
+html[data-layout=desktop] .place-list{padding:10px 18px;background:var(--bg)}
+@media(max-width:600px){html[data-layout=mobile] .place-list{display:flex;flex-direction:column}.place-item{padding:10px;gap:8px}.place-item-right{gap:2px}.place-thumb{width:48px;height:48px}.desktop-brand strong{font-size:20px}.app-header{padding:6px 12px;gap:6px}.list-meta-bar{gap:4px}}
+@media(min-width:1050px){
+ html[data-layout=desktop] .app-shell{grid-template-columns:minmax(0,3fr) minmax(260px,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+ html[data-layout=desktop] .app-header{grid-column:1/-1;grid-row:1}
+ html[data-layout=desktop] .place-list{grid-column:1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 18px}
+ html[data-layout=desktop] .map-wrap{grid-column:2;grid-row:2/4;align-self:start;height:clamp(260px,55vh,520px);margin:12px 18px 0 0;border-radius:12px}
+ html[data-layout=desktop] .app-footer{grid-column:1;grid-row:3}
+}

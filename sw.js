@@ -1,4 +1,4 @@
-const CACHE_SURUMU = "v168";
+const CACHE_SURUMU = "v169-atlas-design";
 const CACHE_ADI = `cisey-gezi-pages-${CACHE_SURUMU}`;
 
 const ONBELLEK_DOSYALARI = [
@@ -6,6 +6,8 @@ const ONBELLEK_DOSYALARI = [
   "./index.html",
   "./style.css",
   "./app.js",
+  "./style.css?v=20261226-atlas-style",
+  "./app.js?v=20261226-atlas-style",
   "./manifest.webmanifest",
   "./data/yerler.json",
   "./data/kumeler.json",

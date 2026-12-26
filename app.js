@@ -741,7 +741,7 @@
           ${gRatingTag}
           <span>${escapeHtml(locText)}</span>
           <span>•</span>
-          <span>${escapeHtml(place.tur)}</span>
+          <span class="place-kind-label">${escapeHtml(place.tur)}</span>
           <span>•</span>
           <span>${escapeHtml(place.ziyaret_suresi)}</span>
           ${distTag}
