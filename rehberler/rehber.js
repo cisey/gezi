@@ -149,11 +149,13 @@
   }
 
   if (ic) {
-    if (ILCELER.length >= 2) {
+    const unknownCount = I.filter(x => !x.d).length;
+    if (ILCELER.length >= 2 || (IS_IL && unknownCount)) {
       ic.style.display = "";
       ic.innerHTML =
         `<option value="">Tüm ilçeler (${ILCELER.length})</option>` +
-        ILCELER.map(([ad, slug, say]) => `<option value="${esc(ad)}">${esc(ad)} (${say})</option>`).join("");
+        ILCELER.map(([ad, slug, say]) => `<option value="${esc(ad)}">${esc(ad)} (${say})</option>`).join("") +
+        (unknownCount ? `<option value="__unknown_district__">İlçe bilinmiyor (${unknownCount})</option>` : "");
     } else {
       ic.style.display = "none";
     }
@@ -178,7 +180,7 @@
     const y0 = parseInt(my.value, 10) || 0;
     const ilceSec = ic && ic.style.display !== "none" ? ic.value : "";
     const donemSec = donem ? donem.value : "";
-    if (ilceSec && x.d !== ilceSec) return false;
+    if (ilceSec && (x.d || "__unknown_district__") !== ilceSec) return false;
     if (donemSec && x.dn !== donemSec) return false;
     if (mzk && mzk.checked && !x.mz) return false;
     if (txt && !x._fn.includes(txt)) return false;
@@ -211,7 +213,7 @@
   function satir(x) {
     const meta = GRUP_META[x.g] || GRUP_META["Diğer"];
     const puanHtml = x.p
-      ? `<b>★ ${formatPuan(x.p)}</b><small>${esc(formatOy(x.y))}</small>`
+      ? `<b title="Arşiv Google puanı; edinim tarihi doğrulanmadı">Arşiv ★ ${formatPuan(x.p)}</b><small>${esc(formatOy(x.y))}</small>`
       : `<b class="bos">—</b><small>puansız</small>`;
 
     const imgHtml = x.img
@@ -405,9 +407,9 @@
     for (const x of f) gCounts[x.g] = (gCounts[x.g] || 0) + 1;
     tabs.innerHTML =
       `<button type="button" role="tab" aria-selected="${ana === ""}" data-a="">✨ Tümü (${f.length})</button>` +
-      GRUP_SIRA.filter((g) => gCounts[g]).map((g) => {
+      GRUP_SIRA.filter((g) => gCounts[g] || ana === g).map((g) => {
         const icon = GRUP_META[g].icon;
-        return `<button type="button" role="tab" aria-selected="${ana === g}" data-a="${esc(g)}">${icon} ${esc(g)} (${gCounts[g]})</button>`;
+        return `<button type="button" role="tab" aria-selected="${ana === g}" data-a="${esc(g)}">${icon} ${esc(g)} (${gCounts[g] || 0})</button>`;
       }).join("") +
       `<button type="button" role="tab" aria-selected="${ana === HARITA}" data-a="${HARITA}">🗺️ Harita</button>`;
 
@@ -415,8 +417,9 @@
     if (ana && ana !== HARITA) {
       const tCounts = {};
       for (const x of f) if (x.g === ana) tCounts[x.t] = (tCounts[x.t] || 0) + 1;
+      if (alt && !tCounts[alt]) tCounts[alt] = 0;
       const tKeys = Object.keys(tCounts).sort((a, b) => a.localeCompare(b, "tr"));
-      if (tKeys.length > 1) {
+      if (tKeys.length > 1 || alt) {
         chips.innerHTML =
           `<button type="button" aria-pressed="${alt === ""}" data-s="">Hepsi</button>` +
           tKeys.map((t) => `<button type="button" aria-pressed="${alt === t}" data-s="${esc(t)}">${esc(t)} (${tCounts[t]})</button>`).join("");

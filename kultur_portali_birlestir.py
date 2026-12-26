@@ -72,7 +72,7 @@ def birlestir(yerler, portal, iller, haric_yerler=()):
     }
     ek_turler = {
         "Türbe / Mezar": ["Türbe", "Kümbet", "Anıt Mezar", "Mezarlık", "Şehitlik"],
-        "Kilise / Manastır": ["Sinagog"], "Cami": ["Mevlevihane"],
+        "Sinagog / Havra": ["Sinagog", "Havra"], "Mevlevihane": ["Mevlevihane"],
         "Han / Kervansaray": ["Han", "Kervansaray"], "Çarşı": ["Çarşı", "Bedesten"],
         "Tarihi Konak / Ev": ["Konak", "Köşk", "Kasır", "Saray"],
         "Tarihi Yapı (Diğer)": ["Sivil Mimari", "Taşınmaz Kültür Varlığı", "Kütüphane", "Kültür Merkezi", "İmaret", "Darüşşifa"],
@@ -137,6 +137,7 @@ def birlestir(yerler, portal, iller, haric_yerler=()):
             "kaynak": "kultur_portali", "onem": "", "gizli": "", "gizli_sebep": "",
             "wikipedia_tr": "", "wikidata_id": "", "image_url": "",
             "kultur_portali_url": [kaynak["url"]],
+            "kultur_portali_tur": kaynak["tur"],
         }
         yerler.append(yeni)
         illere_gore.setdefault(il, []).append(yeni)

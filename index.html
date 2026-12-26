@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="./vendor/leaflet.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.Default.css">
-  <link rel="stylesheet" href="./style.css?v=20261226-map-layout">
+  <link rel="stylesheet" href="./style.css?v=20261226-audit-fixes">
 <script>
 (function(){
 const key="gezi-atlasi-layout-v1", mq=matchMedia("(min-width: 768px)");
@@ -392,6 +392,10 @@ apply();
             <option value="ortak" disabled>Ortak liste (arkadaş ekleyince)</option>
           </select>
         </div>
+        <label class="switch-row">
+          <input id="includeExtraPlan" type="checkbox">
+          <span>Gizli veya düşük öncelikli kayıtları plana dahil et</span>
+        </label>
         <div class="plan-row-2">
           <div>
             <label for="planDays">Gün sayısı</label>
@@ -470,7 +474,7 @@ apply();
 
   <script src="./vendor/leaflet.js"></script>
   <script src="./vendor/leaflet.markercluster.js"></script>
-  <script src="./app.js?v=20261226-atlas-style"></script>
+  <script src="./app.js?v=20261226-audit-fixes"></script>
 <footer class="layout-footer"><span>Görünüm</span><div class="layout-switch" role="group" aria-label="Ekran düzeni"><button type="button" data-layout="mobile">Mobil</button><button type="button" data-layout="desktop">Masaüstü</button></div></footer>
 </body>
 </html>

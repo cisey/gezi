@@ -1810,3 +1810,10 @@ html[data-layout=desktop] .desktop-map-slot .map{width:100%;height:100%;min-heig
 html[data-layout=desktop] .place-list{grid-column:1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 18px;border-right:0}
 html[data-layout=desktop] .app-footer{grid-column:1;grid-row:3}
 @media(max-width:700px){html[data-layout=desktop] .app-header{grid-template-columns:minmax(0,1fr);padding:6px 12px}html[data-layout=desktop] .place-list{padding:8px 12px;grid-template-columns:minmax(0,1fr)}}
+
+@media (max-height: 560px) {
+  html[data-layout=desktop], html[data-layout=desktop] body { height: auto; min-height: 100%; overflow-y: auto; }
+  html[data-layout=desktop] .app-shell { height: auto; min-height: calc(100dvh - 52px); grid-template-rows: auto auto auto; overflow: visible; }
+  html[data-layout=desktop] .desktop-map-slot { height: clamp(112px, 28dvh, 156px); }
+  html[data-layout=desktop] .place-list { min-height: 110px; overflow: visible; align-content: start; }
+}

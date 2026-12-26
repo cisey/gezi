@@ -50,7 +50,7 @@ for grup, turler in {
                   "Kaya Kabartması / Tümülüs", "Kaya Kabartması / Yazıt", "Tümülüs / Dolmen"],
     "Kale ve Savunma": ["Kale", "Burç / Sur", "Şehir Kapısı"],
     "Müze": ["Müze"],
-    "Dini ve Mezar": ["Cami", "Kilise / Manastır", "Medrese", "Külliye", "Minare", "Türbe / Mezar"],
+    "Dini ve Mezar": ["Cami", "Kilise / Manastır", "Sinagog / Havra", "Mevlevihane", "Medrese", "Külliye", "Minare", "Türbe / Mezar"],
     "Tarihi Yapı ve Çarşı": ["Han / Kervansaray", "Hamam", "Çarşı", "Tarihi Konak / Ev", "Çeşme / Sebil", "Köprü",
                              "Su Yapısı", "Kule / Saat Kulesi", "Tarihi Yapı (Diğer)", "Heykel / Anıt",
                              "Anıt / Yapı (belirsiz)", "Yerleşim / Kasaba"],
@@ -134,10 +134,21 @@ def _nokta_poligonda(lon, lat, ring):
     return inside
 
 
-def eksik_ilceleri_doldur(cikti):
-    """ADM2.geojson ilçe sınırlarını kullanarak ilçe bilgisi boş kayıtlara ilçe atar."""
-    adm2_yol = r"C:\Users\Kahveci\projeler\local-radar\sinir_verisi\ADM2.geojson"
-    if not os.path.exists(adm2_yol):
+def _nokta_sinirda(lon, lat, ring, eps=1e-9):
+    for i in range(len(ring)):
+        x1, y1 = ring[i - 1][:2]
+        x2, y2 = ring[i][:2]
+        if min(x1, x2) - eps <= lon <= max(x1, x2) + eps and min(y1, y2) - eps <= lat <= max(y1, y2) + eps:
+            cross = (x2 - x1) * (lat - y1) - (y2 - y1) * (lon - x1)
+            if abs(cross) <= eps * max(1, abs(x2-x1), abs(y2-y1)):
+                return True
+    return False
+
+
+def eksik_ilceleri_doldur(cikti, adm2_yol=None):
+    """Yalnız açıkça sağlanan, il bilgili ve güvenilir ADM2 sınırlarından atama yapar."""
+    adm2_yol = adm2_yol or os.environ.get("GEZI_ADM2_PATH")
+    if not adm2_yol or not os.path.isfile(adm2_yol):
         return 0
     try:
         with open(adm2_yol, encoding="utf-8") as f:
@@ -147,7 +158,11 @@ def eksik_ilceleri_doldur(cikti):
 
     poligonlar = []
     for feat in gj.get("features", []):
-        ad = ((feat.get("properties") or {}).get("shapeName") or "").strip()
+        props = feat.get("properties") or {}
+        ad = (props.get("shapeName") or "").strip()
+        il = IL_ESLEME.get(fold(props.get("shapeProvince") or props.get("province") or ""))
+        if not ad or not il:
+            continue
         geom = feat.get("geometry") or {}
         gtype = geom.get("type")
         coords = geom.get("coordinates") or []
@@ -159,7 +174,7 @@ def eksik_ilceleri_doldur(cikti):
             xs = [pt[0] for pt in outer]
             ys = [pt[1] for pt in outer]
             holes = part[1:] if len(part) > 1 else []
-            poligonlar.append((min(xs), min(ys), max(xs), max(ys), outer, holes, ad))
+            poligonlar.append((min(xs), min(ys), max(xs), max(ys), outer, holes, ad, il))
 
     doldurulan = 0
     for k in cikti:
@@ -168,15 +183,23 @@ def eksik_ilceleri_doldur(cikti):
         lat, lon = k.get("lat"), k.get("lon")
         if not isinstance(lat, (int, float)) or not isinstance(lon, (int, float)):
             continue
-        for minx, miny, maxx, maxy, outer, holes, ad in poligonlar:
-            if minx <= lon <= maxx and miny <= lat <= maxy and _nokta_poligonda(lon, lat, outer):
+        matches = set()
+        border = False
+        for minx, miny, maxx, maxy, outer, holes, ad, il in poligonlar:
+            if not (minx <= lon <= maxx and miny <= lat <= maxy):
+                continue
+            if any(_nokta_sinirda(lon, lat, r) for r in [outer, *holes]):
+                border = True
+                continue
+            if _nokta_poligonda(lon, lat, outer):
                 if any(_nokta_poligonda(lon, lat, h) for h in holes):
                     continue
-                ilce_ad = ilce_duzelt(ad, k.get("city", ""))
-                if ilce_ad:
-                    k["district"] = ilce_ad
-                    doldurulan += 1
-                break
+                matches.add((il, ilce_duzelt(ad, il)))
+        if not border and len(matches) == 1:
+            il, ilce_ad = next(iter(matches))
+            if il == k.get("city") and ilce_ad:
+                k["district"] = ilce_ad
+                doldurulan += 1
     print(f"ADM2 sınırlarından boş ilçe doldurulan kayıt: {doldurulan}")
     return doldurulan
 
@@ -393,9 +416,41 @@ def _dist_km(a, b):
     return 2.0 * 6371.0 * math.asin(math.sqrt(h))
 
 
+def _google_url(kayit):
+    try:
+        url = up.urlsplit(kayit.get("gmaps_url") or "")
+        if url.scheme == "https" and url.hostname in {"www.google.com", "maps.google.com"}:
+            if not url.username and not url.password and url.port in (None, 443):
+                return url
+    except (AttributeError, TypeError, ValueError):
+        pass
+    return None
+
+
+def _koord_cifti(lat, lon):
+    try:
+        lat, lon = float(lat), float(lon)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return (lat, lon) if -90 <= lat <= 90 and -180 <= lon <= 180 else None
+
+
 def _gmaps_koord(gp_kay):
-    m = re.search(r"!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)", (gp_kay or {}).get("gmaps_url") or "")
-    return (float(m.group(1)), float(m.group(2))) if m else (None, None)
+    url = _google_url(gp_kay or {})
+    if not url or "/maps/place/" not in url.path:
+        return (None, None)
+    m = re.search(r"!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)", up.unquote(url.path))
+    return (_koord_cifti(*m.groups()) if m else None) or (None, None)
+
+
+def _gmaps_sorgu_koord(gp_kay):
+    """Arama noktası çelişki denetimidir; mekânın doğrulanmış konumu değildir."""
+    url = _google_url(gp_kay)
+    if not url:
+        return None
+    q = (up.parse_qs(url.query).get("query") or [""])[0]
+    m = re.fullmatch(r"\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*", q)
+    return _koord_cifti(*m.groups()) if m else None
 
 
 GOOGLE_DOGRULANMIS = {
@@ -473,22 +528,81 @@ def places_kimliklerini_isle(yerler, kayitlar):
 
 
 def google_kimlik(kayit):
-    url = up.urlsplit(kayit.get("gmaps_url") or "")
-    if url.scheme != "https" or url.hostname not in {"www.google.com", "maps.google.com"}:
+    url = _google_url(kayit)
+    if not url or not (url.path == "/maps" or url.path.startswith("/maps/")):
         return "", "", ""
     params = up.parse_qs(url.query)
+    if len(set(params.get("query_place_id", []))) > 1 or len(set(params.get("cid", []))) > 1:
+        return "", "", ""
     pid = (params.get("query_place_id") or [""])[0]
     cid = (params.get("cid") or [""])[0]
     if "/maps/place/" in url.path:
         url_yol = up.unquote(url.path)
         m = re.search(r"!\d+s(ChIJ[\w-]+)", url_yol)
+        if m and pid and pid != m[1]:
+            return "", "", ""
         pid = m[1] if m else pid
         ftid = re.search(r"!1s0x[\da-f]+:0x([\da-f]+)", url_yol, re.I)
         if ftid:
-            cid = str(int(ftid[1], 16))
+            path_cid = str(int(ftid[1], 16))
+            if cid and cid != path_cid:
+                return "", "", ""
+            cid = path_cid
     pid = pid if re.fullmatch(r"[A-Za-z0-9_-]+", pid) else ""
     cid = cid if re.fullmatch(r"\d+", cid) else ""
     return pid, cid, pid or cid
+
+
+def _puan_gecerli(puan):
+    try:
+        p, y = float(puan.get("puan")), float(puan.get("oy"))
+        return math.isfinite(p) and math.isfinite(y) and 1 <= p <= 5 and y > 0 and y.is_integer()
+    except (TypeError, ValueError, OverflowError):
+        return False
+
+
+def _google_aday_uyumlu(yer, puan):
+    """Kimlik, ad ve konum kanıtı ayrı kontrol edilir; sorgu noktası tek başına kanıt değildir."""
+    if not puan or puan.get("durum") != "ok" or not _puan_gecerli(puan):
+        return False
+    pid, cid, _ = google_kimlik(puan)
+    if not (pid or cid):
+        return False
+    yid = yer["id"]
+    if GOOGLE_YANLIS_ESLESMELER.get(yid) == pid:
+        return False
+    onay_pid = GOOGLE_DOGRULANMIS.get(yid)
+    onay_cid = GOOGLE_DOGRULANMIS_CID.get(yid)
+    if (onay_pid and pid != onay_pid) or (onay_cid and cid != onay_cid[0]):
+        return False
+    manual = (onay_pid and pid == onay_pid) or (onay_cid and cid == onay_cid[0])
+    url = _google_url(puan)
+    card_coords = _gmaps_koord(puan)
+    query_coords = _gmaps_sorgu_koord(puan)
+    if "/maps/place/" in url.path and ("!3d" in up.unquote(url.path) or "!4d" in up.unquote(url.path)) and card_coords[0] is None:
+        return False
+    q = (up.parse_qs(url.query).get("query") or [""])[0]
+    if re.fullmatch(r"\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*", q) and query_coords is None:
+        return False
+    for coords in (card_coords, query_coords):
+        if coords and coords[0] is not None and _dist_km(yer, {"lat": coords[0], "lon": coords[1]}) > 2:
+            return False
+    distance = puan.get("mesafe_m")
+    if distance is not None and distance != "":
+        try:
+            distance = float(distance)
+            if not math.isfinite(distance) or not 0 <= distance <= 2000:
+                return False
+        except (TypeError, ValueError, OverflowError):
+            return False
+    else:
+        distance = None
+    # Tarihî açık manuel onaylar tam kimlik eşleşmesiyle sınırlı.
+    if manual:
+        return True
+    ad = puan.get("kaynak_ad") or ""
+    return bool(isinstance(ad, str) and ad and norm_cift_ad(yer["name"])[1] == norm_cift_ad(ad)[1]
+                and (distance is not None or card_coords[0] is not None))
 
 
 def _google_kimlik_gruplari(kayitlar):
@@ -541,15 +655,11 @@ def google_eslesmelerini_denetle(yerler, puanlar, adaylar):
         if not puan or puan.get("durum") != "ok":
             continue
         pid, cid, _ = google_kimlik(puan)
-        if GOOGLE_YANLIS_ESLESMELER.get(yid) == pid:
+        if not _google_aday_uyumlu(yer, puan):
             del puanlar[yid]
             incelenen.add(yid)
             continue
-        if (onayli and pid != onayli) or (cid_kaydi and cid != cid_kaydi[0]):
-            del puanlar[yid]
-            continue
-        if pid or cid:
-            kimlik_kayitlari.append((yer, puan, pid, cid))
+        kimlik_kayitlari.append((yer, puan, pid, cid))
 
     for kimlikler, grup in _google_kimlik_gruplari(kimlik_kayitlari):
         onaylilar = {
@@ -562,20 +672,22 @@ def google_eslesmelerini_denetle(yerler, puanlar, adaylar):
         if onayli_id is not None:
             secenekler = [puan for _, puan, _ in grup if puan.get("puan") and puan.get("oy")]
             if secenekler:
-                puanlar[onayli_id] = max(secenekler, key=lambda p: (p.get("tarih") or "", p["oy"]))
+                puanlar[onayli_id] = max(secenekler, key=lambda p: (str(p.get("tarih") or ""), float(p["oy"])))
         elif not onaylilar and len(grup) == 1:
             yer, puan, place_id = grup[0]
-            lat, lon = _gmaps_koord(puan)
-            if lat is None or _dist_km(yer, {"lat": lat, "lon": lon}) <= 2:
-                if place_id and yer["id"] not in GOOGLE_DOGRULANMIS:
-                    yer["google_place_id"] = place_id
-                continue
+            if place_id and yer["id"] not in GOOGLE_DOGRULANMIS:
+                yer["google_place_id"] = place_id
+            else:
+                _, cid, _ = google_kimlik(puan)
+                if cid:
+                    yer["google_cid"] = cid
+            continue
         elif not onaylilar:
             ayni_ad = [
                 yer for yer, puan, _ in grup if puan.get("kaynak_ad")
                 and norm_cift_ad(yer["name"])[1] == norm_cift_ad(puan["kaynak_ad"])[1]
                 and yer.get("gizli") != "evet" and yer.get("onem") != "dusuk"
-                and float(puan.get("mesafe_m") or 0) <= 2000
+                and _google_aday_uyumlu(yer, puan)
             ]
             onayli_id = ayni_ad[0]["id"] if len(ayni_ad) == 1 else None
 
@@ -593,21 +705,22 @@ def google_eslesmelerini_denetle(yerler, puanlar, adaylar):
             yer.pop("google_place_id", None)
             yer.pop("google_cid", None)
 
+    yer_idleri = {y["id"]: y for y in yerler}
     for yid, pid in GOOGLE_DOGRULANMIS.items():
-        if yid in cakisan_onaylilar:
+        if yid in cakisan_onaylilar or yid not in yer_idleri:
             continue
         if yid not in puanlar or puanlar[yid].get("durum") != "ok":
             aday = next((a for a in adaylar.get(yid, {}).get("adaylar", [])
-                         if google_kimlik(a)[0] == pid and a.get("puan") and a.get("oy")), None)
+                         if google_kimlik(a)[0] == pid and _google_aday_uyumlu(yer_idleri[yid], {**a, "durum": "ok"})), None)
             if aday:
                 puanlar[yid] = {**aday, "durum": "ok"}
     for yid, (cid, ad) in GOOGLE_DOGRULANMIS_CID.items():
-        if yid in cakisan_onaylilar or puanlar.get(yid, {}).get("durum") == "ok":
+        if yid in cakisan_onaylilar or yid not in yer_idleri or puanlar.get(yid, {}).get("durum") == "ok":
             continue
         aday = next((a for a in adaylar.get(yid, {}).get("adaylar", [])
                      if google_kimlik(a)[1] == cid
                      and fold(a.get("ad")) == fold(ad) and not a.get("ticari")
-                     and a.get("puan") and a.get("oy")), None)
+                     and _google_aday_uyumlu(yer_idleri[yid], {**a, "durum": "ok"})), None)
         if aday:
             puanlar[yid] = {**aday, "durum": "ok"}
     return incelenen
@@ -621,10 +734,14 @@ def google_puanlarini_isle(yerler, puanlar, adaylar):
     islenen = 0
     for yer in yerler:
         puan = puanlar.get(yer["id"])
-        if puan and puan.get("durum") == "ok" and puan.get("puan") and puan.get("oy"):
+        if _google_aday_uyumlu(yer, puan):
             yer["google_puan"] = round(float(puan["puan"]), 1)
-            yer["google_oy"] = int(puan["oy"])
-            yer["google_skor"] = float(puan.get("skor") or yer["google_puan"])
+            yer["google_oy"] = int(float(puan["oy"]))
+            try:
+                skor = float(puan.get("skor") or yer["google_puan"])
+            except (TypeError, ValueError, OverflowError):
+                skor = yer["google_puan"]
+            yer["google_skor"] = skor if math.isfinite(skor) and 0 <= skor <= 5 else yer["google_puan"]
             islenen += 1
     return incelenen, islenen
 
@@ -650,7 +767,9 @@ def ayni_yer_mi(a, b, dist_km, gp_veri):
     # Kural 2: Ayni Google Maps kaynagi + uyumlu grup + yakin mesafe + ortak ozel ad
     ga = gp_veri.get(a["id"])
     gb = gp_veri.get(b["id"])
-    if not (ga and gb and ga.get("durum") == "ok" and gb.get("durum") == "ok"):
+    if not (_google_aday_uyumlu(a, ga) and _google_aday_uyumlu(b, gb)):
+        return False
+    if google_kimlik(ga)[2] != google_kimlik(gb)[2]:
         return False
     if int(ga.get("oy") or 0) < 5 or int(gb.get("oy") or 0) < 5:
         return False
@@ -741,25 +860,14 @@ def cift_kayitlari_birlestir(cikti, gp_veri):
             if len(grup) < 2:
                 continue
             kume_say += 1
-            glat, glon = None, None
-            for m in grup:
-                lat_g, lon_g = _gmaps_koord(gp_veri.get(m["id"]))
-                if lat_g is not None and any(_dist_km(x, {"lat": lat_g, "lon": lon_g}) <= 2.5 for x in grup):
-                    glat, glon = lat_g, lon_g
-                    break
-
             def rank(m):
                 fn = fold(m["name"])
                 is_eski = 1 if fn.startswith("eski ") else 0
                 is_en = 1 if re.search(r"\b(castle|museum|monastery|theatre|theater|city gate|trail|church|rock shelter|waterfall)\b", fn) else 0
-                dist_bucket = 0
-                if glat is not None:
-                    dg = _dist_km(m, {"lat": glat, "lon": glon})
-                    dist_bucket = 0 if dg < 0.15 else 1
                 has_mzk = 0 if m.get("muzekart") == "evet" else 1
                 meta_score = -((1 if m.get("wikipedia_tr") else 0) + (1 if m.get("image_url") else 0))
                 src_rank = 0 if m.get("kaynak") in ("ana", "ek_yer") else 1
-                return (is_eski, is_en, dist_bucket, has_mzk, meta_score, src_rank, len(m["name"]))
+                return (is_eski, is_en, has_mzk, meta_score, src_rank, len(m["name"]))
 
             grup.sort(key=rank)
             keep = grup[0]
@@ -773,11 +881,8 @@ def cift_kayitlari_birlestir(cikti, gp_veri):
                 drop["gizli_sebep"] = f"çift kayıt: {keep['name']}"
                 en_uzak += 1
 
-            if glat is not None and keep["id"] not in GOOGLE_DOGRULANMIS:
-                dg = _dist_km(keep, {"lat": glat, "lon": glon})
-                if 0.05 <= dg <= 2.0:
-                    keep["lat"] = round(glat, 6)
-                    keep["lon"] = round(glon, 6)
+            # Kaynağın özgün koordinatları her iki kimlikte de korunur.
+            # Mükerrerlik kararı tek başına koordinat taşıma yetkisi vermez.
 
     print(f"Otomatik çift kayıt tekilleştirme: {en_uzak} fazla kayıt gizlendi ({kume_say} küme).")
     return en_uzak
@@ -938,8 +1043,6 @@ def main():
             kayit["onem"] = ""
         cikti.append(kayit)
 
-    eksik_ilceleri_doldur(cikti)
-
     # Müzekart (kimlik eşleşmesi)
     if mz_idler or mz_eksik:
         for k in cikti:
@@ -994,14 +1097,13 @@ def main():
     if os.path.exists(gp_yol):
         with open(gp_yol, encoding="utf-8") as f:
             gp_veri = json.load(f)
-    cift_kayitlari_birlestir(cikti, gp_veri)
-
     aday_yol = os.path.join(kok_dizin, "veri", "puan_adaylari.json")
     adaylar = {}
     if os.path.exists(aday_yol):
         with open(aday_yol, encoding="utf-8") as f:
             adaylar = json.load(f)
     incelenen_google, gp_n = google_puanlarini_isle(cikti, gp_veri, adaylar)
+    cift_kayitlari_birlestir(cikti, gp_veri)
     kimlik_yolu = os.path.join(kok_dizin, "veri", "google_yer_kimlikleri.json")
     if os.path.isfile(kimlik_yolu):
         with open(kimlik_yolu, encoding="utf-8") as f:
@@ -1041,6 +1143,7 @@ def main():
         diger = [k for k in cikti if k.get("gizli") == "evet" or k.get("onem") == "dusuk"]
         print("Kültür Portalı:", {k: len(v) for k, v in portal_rapor.items()})
 
+    eksik_ilceleri_doldur(cikti)
     os.makedirs(os.path.dirname(CIKTI), exist_ok=True)
     with open(CIKTI, "w", encoding="utf-8") as f:
         json.dump(gorunen, f, ensure_ascii=False, separators=(",", ":"))
