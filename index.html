@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="./vendor/leaflet.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.Default.css">
-  <link rel="stylesheet" href="./style.css?v=20261226-audit-fixes">
+  <link rel="stylesheet" href="./style.css?v=20261229-filter-chips">
 <script>
 (function(){
 const key="gezi-atlasi-layout-v1", mq=matchMedia("(min-width: 768px)");
@@ -140,6 +140,8 @@ apply();
           <button type="button" class="pill" data-qgroup="Doğa">🌿 Doğa</button>
         </div>
 
+        <div id="activeFilterChips" class="active-filter-chips" role="group" aria-label="Seçili filtreler" hidden></div>
+
         <!-- İnce Durum & Aktif Küme Şeridi -->
         <div id="kumeBanner" class="kume-banner hidden">
           <span id="kumeBannerText"></span>
@@ -150,7 +152,7 @@ apply();
           <div class="list-meta-left">
             <span id="listSummary">Yükleniyor...</span>
             <span id="nearbyMsg" class="nearby-msg"></span>
-            <button id="clearFiltersInlineBtn" type="button" class="link-btn hidden">Temizle</button>
+            <button id="clearFiltersInlineBtn" type="button" class="link-btn hidden">Sıfırla</button>
           </div>
           <div class="mobile-view-switch" role="group" aria-label="Görünüm seçimi">
             <button id="viewListBtn" type="button" class="seg-btn active">📋 Liste</button>
@@ -474,7 +476,7 @@ apply();
 
   <script src="./vendor/leaflet.js"></script>
   <script src="./vendor/leaflet.markercluster.js"></script>
-  <script src="./app.js?v=20261226-audit-fixes"></script>
+  <script src="./app.js?v=20261229-filter-chips"></script>
 <footer class="layout-footer"><span>Görünüm</span><div class="layout-switch" role="group" aria-label="Ekran düzeni"><button type="button" data-layout="mobile">Mobil</button><button type="button" data-layout="desktop">Masaüstü</button></div></footer>
 </body>
 </html>

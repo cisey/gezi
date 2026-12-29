@@ -493,6 +493,41 @@
       badge.classList.add("hidden");
     }
     clearInline.classList.toggle("hidden", !hasAny);
+    clearInline.setAttribute("aria-label", state.nearby.active ? "Seçili filtreleri sıfırla; konum korunur" : "Seçili filtreleri sıfırla");
+    renderActiveFilterChips();
+  }
+
+  function renderActiveFilterChips() {
+    const box = document.getElementById("activeFilterChips"), f = state.filters;
+    const add = (label, clear, redraw = true) => {
+      const button = document.createElement("button");
+      button.type = "button"; button.className = "active-filter-chip";
+      button.textContent = label + " ×";
+      button.setAttribute("aria-label", label + " filtresini kaldır");
+      button.onclick = () => {
+        clear(); if (redraw) applyFiltersAndRender();
+        document.getElementById("toggleFiltersBtn").focus({preventScroll:true});
+      };
+      box.append(button);
+    };
+    box.replaceChildren();
+    if (f.search) add("Ara: " + f.search, () => document.getElementById("clearSearchBtn").click(), false);
+    for (const city of f.cities) add(city, () => selectCity("", true), false);
+    for (const district of f.districts) add(district === UNKNOWN_DISTRICT ? "İlçe belirsiz" : district, () => selectDistrict(""), false);
+    const statusLabels = {new:"Bakmadıklarım", g:"Beğendiklerim", b:"Belki", x:"İstemiyorum"};
+    if (statusLabels[f.status]) add(statusLabels[f.status], () => f.status = "all");
+    const durationLabels = {kisa:"Kısa (≤25 dk)", orta:"Orta (26–75 dk)", uzun:"Uzun (>75 dk)"};
+    for (const key of ["groups", "types", "durations", "periods"]) for (const value of f[key])
+      add(key === "durations" ? durationLabels[value] || value : value, () => f[key].delete(value));
+    const togetherLabels = {all_star:"Herkesin beğendiği", min2_star:"En az 2 kişi beğendi", no_x:"Kimsenin ✖ vermediği"};
+    if (f.together && state.friends.length && togetherLabels[f.together]) add(togetherLabels[f.together], () => f.together = "");
+    for (const [key,id,label] of [["minRating","minRatingSelect","Puan"],["minReviews","minReviewsSelect","Yorum"]])
+      if (f[key] > 0) add(label + " " + f[key].toLocaleString("tr-TR") + "+", () => {f[key] = 0; document.getElementById(id).value = "0";});
+    for (const [key,id,label] of [["showUnimportantMounds","showUnimportantMounds","Önemsiz höyükler"],["showHidden","showHiddenRecords","Gizli kayıtlar"],["onlyMuzekart","onlyMuzekart","Müzekart"]])
+      if (f[key]) add(label, () => { f[key] = false; document.getElementById(id).checked = false; });
+    if (state.kumeSet) add("Küme", () => kumeKapat(false));
+    if (state.nearby.active) add(state.nearby.radiusKm > 0 ? "Yakınımda " + state.nearby.radiusKm + " km" : "Yakınımda", () => document.getElementById("clearNearbyBtn").click(), false);
+    box.hidden = !box.childElementCount;
   }
 
   function syncQuickStripState() {
