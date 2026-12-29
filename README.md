@@ -11,6 +11,10 @@ Tamamen statik olarak çalışır — sunucu, veritabanı veya harita API anahta
 - 👉 **Ana Uygulama & Planlayıcı:** [https://cisey.github.io/gezi/](https://cisey.github.io/gezi/)
 - 📚 **81 İl & 769 İlçe Rehberleri:** [https://cisey.github.io/gezi/rehberler/](https://cisey.github.io/gezi/rehberler/)
 
+## 29 Aralık 2026 · Seçili filtreler
+
+Ana uygulamada etkin filtrelerin kaldırılabilir etiketleri ve mevcut sıfırlama kontrolü; il/ilçe, kategori, arama, durum, puan ve diğer süzgeçler mevcut filtreleme işlevini kullanır. Konum modu ayrı kaldırılır. Harita, kayıt ve favori/veri sözleşmesi değişmedi.
+
 ## ✨ Öne Çıkan Özellikler
 
 - 🗺️ **Etkileşimli Kümelenmiş Harita:** Leaflet + MarkerCluster + OpenStreetMap altyapısı ile kategori renkli işaretçiler ve yakınlaşmaya göre otomatik kümeleme.

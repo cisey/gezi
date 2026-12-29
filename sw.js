@@ -1,4 +1,4 @@
-const CACHE_SURUMU = "v171-audit-fixes";
+const CACHE_SURUMU = "v172-filter-chips";
 const CACHE_ADI = `cisey-gezi-pages-${CACHE_SURUMU}`;
 
 const ONBELLEK_DOSYALARI = [
@@ -6,8 +6,8 @@ const ONBELLEK_DOSYALARI = [
   "./index.html",
   "./style.css",
   "./app.js",
-  "./style.css?v=20261226-audit-fixes",
-  "./app.js?v=20261226-audit-fixes",
+  "./style.css?v=20261229-filter-chips",
+  "./app.js?v=20261229-filter-chips",
   "./manifest.webmanifest",
   "./data/yerler.json",
   "./data/kumeler.json",
