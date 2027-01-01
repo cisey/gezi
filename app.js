@@ -66,6 +66,25 @@
       .replace(/û/g, "u");
   }
 
+  // Treat data URLs as external input. Exact source hosts and paths are allowed.
+  function safePublicUrl(value, kind) {
+    if (typeof value !== "string" || /[\u0000-\u0020\u007f<>"\\]/.test(value)) return "";
+    try {
+      const u = new URL(value);
+      if (u.protocol !== "https:" || u.username || u.password || u.port) return "";
+      const rules = {
+        wiki: [u.hostname === "tr.wikipedia.org", u.pathname.startsWith("/wiki/")],
+        image: [
+          ["upload.wikimedia.org", "commons.wikimedia.org"].includes(u.hostname),
+          u.pathname.startsWith("/wikipedia/") || u.pathname.startsWith("/wiki/"),
+        ],
+        portal: [u.hostname === "www.kulturportali.gov.tr", u.pathname.startsWith("/turkiye/")],
+        maps: [u.hostname === "www.google.com", u.pathname === "/maps" || u.pathname.startsWith("/maps/")],
+      };
+      return rules[kind]?.every(Boolean) ? value : "";
+    } catch { return ""; }
+  }
+
   function escapeHtml(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
@@ -235,14 +254,29 @@
   }
 
   function decoratePlaces(raw) {
-    return raw.map((p) => ({
-      ...p,
-      _foldedName: foldTr(p.name),
-      _foldedCity: foldTr(p.city),
-      _foldedDistrict: foldTr(p.district || ""),
-      _w: 0.5 + (p.wikipedia_tr || p.wikidata_id ? 1.5 : 0) + (p.image_url ? 0.5 : 0) + (p.muzekart === "evet" ? 1.5 : 0),
-      _idHash: hashPlaceId(p.id),
-    }));
+    if (!Array.isArray(raw)) throw new Error("Geçersiz yer verisi.");
+    return raw.map((record) => {
+      if (!record || !Number.isFinite(record.lat) || Math.abs(record.lat) > 90 ||
+          !Number.isFinite(record.lon) || Math.abs(record.lon) > 180) {
+        throw new Error("Geçersiz yer koordinatı.");
+      }
+      const p = {
+        ...record,
+        wikipedia_tr: safePublicUrl(record.wikipedia_tr, "wiki"),
+        image_url: safePublicUrl(record.image_url, "image"),
+        kultur_portali_url: Array.isArray(record.kultur_portali_url)
+          ? record.kultur_portali_url.map(u => safePublicUrl(u, "portal")).filter(Boolean) : [],
+        ziyaret_dk: Number.isFinite(record.ziyaret_dk) && record.ziyaret_dk >= 0 ? record.ziyaret_dk : 30,
+      };
+      return {
+        ...p,
+        _foldedName: foldTr(p.name),
+        _foldedCity: foldTr(p.city),
+        _foldedDistrict: foldTr(p.district || ""),
+        _w: 0.5 + (p.wikipedia_tr || p.wikidata_id ? 1.5 : 0) + (p.image_url ? 0.5 : 0) + (p.muzekart === "evet" ? 1.5 : 0),
+        _idHash: hashPlaceId(p.id),
+      };
+    });
   }
 
   async function ensureExtraPlacesLoaded() {
@@ -1543,7 +1577,15 @@ ${folders}
       showToast("Dışa aktarılacak ⭐ yer yok.");
       return;
     }
-    const csvCell = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
+    // Excel/Calc may interpret even quoted strings as formulas.
+    const csvCell = (val) => {
+      let value = String(val ?? "");
+      if (typeof val !== "number" && (/^[\t\r\n]/.test(value) ||
+          /^[\s\u0000-\u001f\u007f]*[=+\-@＝＋－＠]/.test(value))) {
+        value = "'" + value;
+      }
+      return `"${value.replace(/"/g, '""')}"`;
+    };
     const rows = [["İl", "İlçe", "Ad", "Grup", "Tür", "Süre", "Dakika", "Enlem", "Boylam", "Google Haritalar"]];
     for (const cp of cityPlans) {
       for (const p of cp.ordered) {

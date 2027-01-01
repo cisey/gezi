@@ -15,6 +15,7 @@ import os
 import re
 import time
 import urllib.parse
+from public_safety import safe_public_url, script_json
 
 KOK = os.path.dirname(os.path.abspath(__file__))
 YERLER_YOL = os.path.join(KOK, "data", "yerler.json")
@@ -85,9 +86,10 @@ def kompakta_cevir(y):
         "sc": y.get("google_skor") or 0,
         "mz": 1 if y.get("muzekart") == "evet" else 0,
         "dn": y.get("donem") or "",
-        "kp": y.get("kultur_portali_url") or [],
-        "w": y.get("wikipedia_tr") or "",
-        "img": y.get("image_url") or "",
+        "kp": [u for raw in y.get("kultur_portali_url", []) if (u := safe_public_url(raw, "portal"))]
+              if isinstance(y.get("kultur_portali_url"), list) else [],
+        "w": safe_public_url(y.get("wikipedia_tr"), "wiki"),
+        "img": safe_public_url(y.get("image_url"), "image"),
         "la": round(float(y["lat"]), 5),
         "lo": round(float(y["lon"]), 5),
         "l": gmaps_link(y),
@@ -121,14 +123,14 @@ def sayfa_html_uret(
     veri_obj = {"isIl": is_il, "I": ogeler}
     if ilce_meta_listesi:
         veri_obj["D"] = ilce_meta_listesi
-    veri_json = json.dumps(veri_obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    veri_json = script_json(veri_obj, ensure_ascii=False, separators=(",", ":"))
 
     canon = f"{CANLI_KOK}/rehberler/{dosya_adi}"
     top_n = sorted(
         ogeler,
         key=lambda x: (-(1 if x.get("p") else 0), -(x.get("sc") or 0), -(x.get("y") or 0), -(x.get("wt") or 0)),
     )[:15]
-    ld_json = json.dumps(
+    ld_json = script_json(
         {
             "@context": "https://schema.org",
             "@type": "ItemList",
@@ -145,7 +147,7 @@ def sayfa_html_uret(
             ],
         },
         ensure_ascii=False,
-    ).replace("</", "<\\/")
+    )
 
     noscript_li = "".join(
         f'<li><a href="{html_esc(x["l"])}">{html_esc(x["n"])}</a> ({html_esc(x["t"])}'
@@ -253,7 +255,7 @@ def sayfa_html_uret(
 
 
 def dizin_html_uret(il_ozetleri, toplam_yer, toplam_puanli, toplam_mzk, toplam_ilce, tarih):
-    kart_verisi = json.dumps(il_ozetleri, ensure_ascii=False).replace("</", "<\\/")
+    kart_verisi = script_json(il_ozetleri, ensure_ascii=False)
     return f"""<!DOCTYPE html>
 <html lang="tr" data-tema="dark">
 <head>
