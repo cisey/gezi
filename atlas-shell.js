@@ -38,7 +38,7 @@
     const link = element("link"); link.rel = "icon"; link.type = "image/svg+xml"; link.href = new URL("favicon.svg", base).href; document.head.append(link);
   }
   if (!document.querySelector("link[data-atlas-shell-css]")) {
-    const link = element("link"); link.rel = "stylesheet"; link.href = new URL("atlas-shell.css?v=20270101-title-home", base).href; link.dataset.atlasShellCss = ""; document.head.append(link);
+    const link = element("link"); link.rel = "stylesheet"; link.href = new URL("atlas-shell.css?v=20270101-rounded-header", base).href; link.dataset.atlasShellCss = ""; document.head.append(link);
   }
   const setupInstall = () => {
     const button = get("install-app"), note = get("install-note");
