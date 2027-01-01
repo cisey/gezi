@@ -134,9 +134,8 @@ html[data-layout=desktop] .desktop-results-slot>.list-meta-bar{margin:0}
 html[data-layout=desktop] .desktop-results-slot>.list-meta-bar{margin-top:3px}
 
 /* Root footer: sources, project links and layout controls are three independent centered rows. */
-html[data-layout] .layout-footer .footer-resources{width:100%;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;gap:3px}
+html[data-layout] .layout-footer .footer-resources{width:100%;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;gap:0}
 html[data-layout] .layout-footer .footer-sources{width:100%;min-width:0;text-align:center}
-html[data-layout] .layout-footer .footer-source-label{display:block;line-height:18.944px;font-weight:600}
-html[data-layout] .layout-footer .footer-sources>div{width:100%;max-width:100%;padding:0 8px 4px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;text-align:center;overflow-wrap:anywhere}
+html[data-layout] .layout-footer .footer-sources>div{width:100%;max-width:100%;padding:0 8px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;text-align:center;overflow-wrap:anywhere}
 html[data-layout] .layout-footer .footer-project-links{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-width:0}
-html[data-layout] .layout-footer .footer-project-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+html[data-layout] .layout-footer .footer-project-links a{display:inline-flex;align-items:center;justify-content:center;min-height:24px;min-width:44px}
