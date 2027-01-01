@@ -332,6 +332,7 @@ def dizin_html_uret(il_ozetleri, toplam_yer, toplam_puanli, toplam_mzk, toplam_i
 .ilce-mini.match {{ border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }}
 </style>
 <script>try{{var _t=localStorage.getItem('tema');document.documentElement.dataset.tema=(_t==='light')?'light':'dark';}}catch(e){{document.documentElement.dataset.tema='dark';}}</script>
+<script src="../atlas-shell.js"></script>
 </head>
 <body>
 <div class="wrap">

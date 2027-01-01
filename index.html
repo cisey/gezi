@@ -11,7 +11,9 @@
   <link rel="stylesheet" href="./vendor/leaflet.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.Default.css">
-  <link rel="stylesheet" href="./style.css?v=20270101-compact-preview">
+  <link rel="stylesheet" href="./style.css?v=20270101-atlas-shell">
+  <link rel="stylesheet" href="./atlas-shell.css" data-atlas-shell-css>
+  <script src="./atlas-shell.js"></script>
 <script>
 (function(){
 const key="gezi-atlasi-layout-v1", mq=matchMedia("(min-width: 768px)");
@@ -28,7 +30,35 @@ const destination=mode==="desktop"?slot:app;
 if(map&&destination&&map.parentElement!==destination){
  const focused=map.contains(document.activeElement)?document.activeElement:null;
  destination.appendChild(map);
- if(focused){const target=mode==="desktop"||app.classList.contains("view-map")?focused:document.getElementById("viewMapBtn");if(target)target.focus({preventScroll:true})}
+ if(focused){const target=mode==="desktop"?(app.classList.contains("desktop-map-open")?focused:document.getElementById("desktopMapBtn")):(app.classList.contains("view-map")?focused:document.getElementById("viewMapBtn"));if(target)target.focus({preventScroll:true})}
+}
+// Keep one filter form: a sidebar on desktop, a sheet on mobile.
+const filter=document.getElementById("filtersModal"), filterSlot=document.getElementById("desktopFilterSlot"), filterHome=document.getElementById("filterModalHome");
+if(filter&&filterSlot&&filterHome){
+ const target=mode==="desktop"?filterSlot:filterHome;
+ if(filter.parentElement!==target){
+  const focused=filter.contains(document.activeElement)?document.activeElement:null;
+  target.appendChild(filter);
+  if(mode==="desktop"){
+   filter.classList.remove("hidden");filter.dataset.desktopFilter="true";filter.setAttribute("role","region");filter.removeAttribute("aria-modal");
+   if(focused)focused.focus({preventScroll:true});
+  }else{
+   filter.classList.add("hidden");delete filter.dataset.desktopFilter;filter.setAttribute("role","dialog");filter.setAttribute("aria-modal","true");
+   if(focused)document.getElementById("toggleFiltersBtn")?.focus({preventScroll:true});
+  }
+ }
+}
+// Each existing result/control node is reused in the desktop flow, and restored in mobile.
+const resultsSlot=document.getElementById("desktopResultsSlot"), header=document.querySelector(".app-header"), panel=document.getElementById("panel"), list=document.getElementById("placeList");
+const controls=[document.querySelector(".search-bar-row"),document.querySelector(".compact-filters"),document.getElementById("activeFilterChips"),document.getElementById("kumeBanner"),slot,document.querySelector(".list-meta-bar")];
+if(resultsSlot&&header&&panel&&list&&controls.every(Boolean)){
+ const target=mode==="desktop"?resultsSlot:header;
+ if(controls[0].parentElement!==target){
+  const focused=controls.some(node=>node.contains(document.activeElement))||list.contains(document.activeElement)?document.activeElement:null;
+  controls.forEach(node=>target.appendChild(node));
+  (mode==="desktop"?resultsSlot:panel).appendChild(list);
+  if(focused){if(focused.getClientRects().length)focused.focus({preventScroll:true});else (mode==="desktop"?document.getElementById("desktopMapBtn"):document.getElementById("viewMapBtn"))?.focus({preventScroll:true});}
+ }
 }
 document.querySelectorAll(".layout-switch button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.layout===mode)));
 window.dispatchEvent(new Event("resize"));
@@ -58,8 +88,8 @@ apply();
     <!-- Ana Panel: Arama, Hızlı Süzgeçler ve Yer Listesi -->
     <aside id="panel" class="panel" aria-label="Gezilecek yerler">
       <header class="app-header">
-        <div class="desktop-brand">
-          <button id="openNavBtn" type="button" class="btn-icon-pill btn-menu-toggle" aria-label="Menü ve rehberler" aria-controls="navDrawer" aria-expanded="false" title="Menü ve rehberler"><span aria-hidden="true">☰</span><span id="friendsBadge" class="badge hidden">0</span></button>
+        <div class="desktop-brand atlas-shared-header">
+          <button id="openNavBtn" type="button" class="btn-icon-pill btn-menu-toggle" aria-label="Menü ve rehberler" aria-controls="navDrawer" aria-expanded="false" title="Menü ve rehberler"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span id="friendsBadge" class="badge hidden">0</span></button>
           <strong>Gezi Atlası</strong>
           <select id="ilSelect" class="loc-select" aria-label="İl seç">
             <option value="">Tüm Türkiye</option>
@@ -75,6 +105,7 @@ apply();
           <button id="toggleFiltersBtn" type="button" class="btn-icon-pill compact-label" aria-label="Filtreler" title="Filtreler">
             Filtre<span id="activeFilterBadge" class="badge hidden">0</span>
           </button>
+          <button id="desktopMapBtn" type="button" class="btn-icon-pill desktop-map-button" aria-controls="desktopMapSlot" aria-expanded="false">Harita</button>
           <div class="mobile-view-switch" role="group" aria-label="Görünüm seçimi">
             <button id="viewListBtn" type="button" class="seg-btn active" aria-pressed="true">Liste</button>
             <button id="viewMapBtn" type="button" class="seg-btn" aria-pressed="false">Harita</button>
@@ -115,6 +146,9 @@ apply();
 
     </aside>
 
+    <aside id="desktopFilterSlot" class="desktop-filter-slot" aria-label="Filtreler"></aside>
+    <div id="desktopResultsSlot" class="desktop-results-slot"></div>
+
     <!-- Harita Alanı -->
     <div class="map-wrap" role="region" aria-label="Harita">
       <div id="map" class="map"></div>
@@ -123,25 +157,17 @@ apply();
   </div>
 
   <!-- Sol Gezinti & Rehber Menüsü -->
-  <div id="navDrawer" class="nav-drawer" aria-hidden="true">
-    <div class="nav-drawer-backdrop" data-close-nav="true"></div>
-    <nav class="nav-drawer-panel" aria-label="Site menüsü ve rehberler">
-      <div class="nav-drawer-head">
-        <div class="nav-brand">
-          <span aria-hidden="true">🗺️</span>
-          <strong>Gezi Atlası</strong>
-        </div>
-        <button id="closeNavBtn" type="button" class="modal-close" aria-label="Menüyü kapat">✕</button>
-      </div>
-      <div class="nav-drawer-body">
-        <section class="drawer-atlases" aria-label="Diğer atlaslar">
+  <dialog id="navDrawer" class="atlas-side-menu" aria-labelledby="gezi-drawer-title" aria-hidden="true">
+    <div class="drawer-head"><h2 id="gezi-drawer-title">Gezi Atlası</h2><button id="closeNavBtn" type="button" aria-label="Menüyü kapat" autofocus>×</button></div>
+    <div class="drawer-links">
+<section class="drawer-nav drawer-atlases" aria-label="Diğer atlaslar">
           <h3>Diğer atlaslar</h3>
           <a href="https://cisey.github.io/turkiye-atlasi/" target="_blank" rel="noopener noreferrer" style="--atlas-color:#0369a1">Türkiye Atlası <span aria-hidden="true">↗</span></a>
           <a href="https://cisey.github.io/yemek/" target="_blank" rel="noopener noreferrer" style="--atlas-color:#ea580c">Lezzet Atlası <span aria-hidden="true">↗</span></a>
           <a href="https://cisey.github.io/akaryakit-sarj/" target="_blank" rel="noopener noreferrer" style="--atlas-color:#2563eb">Yakıt ve Şarj Atlası <span aria-hidden="true">↗</span></a>
-          <a href="https://cisey.github.io/konaklama/" target="_blank" rel="noopener noreferrer" style="--atlas-color:#b45309">Konaklama Atlası <span aria-hidden="true">↗</span></a>
+          <a href="https://cisey.github.io/konaklama/" target="_blank" rel="noopener noreferrer" style="--atlas-color:var(--atlas-lodging)">Konaklama Atlası <span aria-hidden="true">↗</span></a>
         </section>
-        <a href="./rehberler/" class="nav-primary-link">
+      <div class="drawer-nav gezi-drawer-tools"><a href="./rehberler/" class="nav-primary-link">
           <span>📚 Tüm İl &amp; İlçe Rehberleri</span>
           <small id="navTotalMeta">81 İl →</small>
         </a>
@@ -158,18 +184,22 @@ apply();
           <a href="./kultur-portali.html" class="nav-quick-btn">Kültür Portalı</a>
         </div>
 
-        <div class="nav-section-label">İl &amp; İlçe Rehberleri</div>
-        <div class="nav-search-wrap">
+        </div>
+      <details class="drawer-guide-details"><summary>İl &amp; İlçe rehberlerinde ara</summary>
+      <div class="nav-search-wrap">
           <span class="nav-search-icon" aria-hidden="true">🔍</span>
           <input id="navGuideSearch" type="search" placeholder="İl veya ilçe ara (ör. Urfa, Eyyübiye)..." autocomplete="off">
           <button id="navGuideSearchClear" type="button" class="icon-clear hidden" aria-label="Aramayı temizle">✕</button>
         </div>
         <div id="navGuideList" class="nav-guide-list"></div>
-      </div>
-    </nav>
-  </div>
+      </details>
+      <button id="install-app" type="button" hidden>Ana ekrana ekle</button>
+      <p id="install-note" role="status" hidden></p>
+    </div>
+  </dialog>
 
   <!-- Süzgeç Çekmecesi Modalı -->
+  <div id="filterModalHome">
   <div id="filtersModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="filtersTitle">
     <div class="modal-backdrop" data-close="filtersModal"></div>
     <div class="modal-card sheet-modal">
@@ -286,6 +316,8 @@ apply();
         </button>
       </div>
     </div>
+  </div>
+
   </div>
 
   <!-- Yürünebilir Kümeler Modalı -->
@@ -442,7 +474,7 @@ apply();
 
   <script src="./vendor/leaflet.js"></script>
   <script src="./vendor/leaflet.markercluster.js"></script>
-  <script src="./app.js?v=20270101-compact-preview"></script>
+  <script src="./app.js?v=20270101-atlas-shell"></script>
 <footer class="layout-footer">
   <div class="footer-resources">
     <details class="footer-sources">

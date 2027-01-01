@@ -92,6 +92,8 @@ class BrowserAudit(unittest.TestCase):
         }""")
     def test_g07_map_resize(self):
         p,_=self.page(1440,1050)
+        self.assertFalse(p.locator("#map").is_visible())
+        p.locator("#desktopMapBtn").click()
         p.wait_for_timeout(500)
         self.assertEqual(self.marker_weight(p),8799)
         p.set_viewport_size({"width":390,"height":844})
@@ -100,6 +102,9 @@ class BrowserAudit(unittest.TestCase):
         self.assertEqual(self.marker_weight(p),8799)
         p.set_viewport_size({"width":1366,"height":768})
         p.wait_for_timeout(700)
+        if not p.locator("#map").is_visible():
+            p.locator("#desktopMapBtn").click()
+            p.wait_for_timeout(700)
         self.assertEqual(self.marker_weight(p),8799)
         for _ in range(3):
             p.locator(".leaflet-control-zoom-in").click()
@@ -147,9 +152,10 @@ class BrowserAudit(unittest.TestCase):
         p.wait_for_timeout(300)
         self.assertEqual(self.count(p),8799)
         p.locator(".more-btn").click()
-        p.locator("#placeList").evaluate("el=>el.scrollTop=3000")
+        p.evaluate("window.scrollTo(0,800)")
+        self.assertGreater(p.evaluate("window.scrollY"),0)
         p.locator("#ilSelect").select_option("Ankara")
-        self.assertEqual(p.locator("#placeList").evaluate("el=>el.scrollTop"),0)
+        self.assertEqual(p.evaluate("window.scrollY"),0)
         p.locator("#toggleFiltersBtn").click()
         p.locator("#showHiddenRecords").check()
         p.wait_for_function("window.__GEZI_APP__.getState().extraLoaded")

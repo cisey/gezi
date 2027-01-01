@@ -1,5 +1,10 @@
 (() => {
   "use strict";
+  // Shared Atlas chrome; existing generated guides need no data or HTML rewrite.
+  const shellScript = document.createElement("script");
+  shellScript.src = new URL("../atlas-shell.js", document.currentScript.src).href;
+  document.head.append(shellScript);
+
 
   // Already published province/district guides share this script. Future guides
   // get the same links from the generator without requiring JavaScript.

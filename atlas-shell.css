@@ -1,0 +1,134 @@
+/* Shared Atlas shell, scoped to Gezi navigation and subpage chrome. */
+:root{--atlas-lodging:#b45309}
+html[data-tema=dark]{--atlas-lodging:#fbbf24}
+.atlas-side-menu{position:fixed;inset:0 auto 0 0;margin:0;width:min(86vw,340px);max-width:100%;height:100dvh;max-height:none;box-sizing:border-box;border:0;border-right:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink);padding:16px;overflow:auto;box-shadow:8px 0 32px #0004;font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.atlas-side-menu[open]{animation:gezi-drawer-in .18s ease-out}
+.atlas-side-menu::backdrop{background:rgba(0,0,0,.48)}
+@keyframes gezi-drawer-in{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.atlas-side-menu[open]{animation:none}}
+html:has(.atlas-side-menu[open]){overflow:hidden}
+.atlas-side-menu .drawer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.atlas-side-menu .drawer-head h2{margin:0;font-size:18.4px;line-height:1.45;font-weight:700;color:var(--ink)}
+.atlas-side-menu .drawer-head button{display:block;flex:none;width:44px;min-height:44px;padding:0;border:1px solid var(--line);border-radius:11px;background:var(--card2);color:var(--accent);font:700 24px/1.45 system-ui,sans-serif;cursor:pointer}
+.atlas-side-menu .drawer-links,.atlas-side-menu .drawer-nav{display:grid;gap:8px}
+.atlas-side-menu .drawer-links{margin-top:14px}
+.atlas-side-menu .drawer-nav a,.atlas-side-menu .drawer-links>button,.atlas-side-menu .drawer-guide-details>summary{display:flex;align-items:center;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none;color:var(--ink);font:600 14.4px/1.45 system-ui,sans-serif;text-align:left;cursor:pointer}
+.atlas-side-menu .drawer-nav a{width:auto}
+.atlas-side-menu .drawer-atlases{margin:0 0 8px;padding:0 0 12px;border-bottom:1px solid var(--line);max-width:none;height:auto}
+.atlas-side-menu .drawer-atlases h3{margin:0 0 4px;font-size:12.8px;line-height:1.45;color:var(--muted);font-weight:600}
+.atlas-side-menu .drawer-atlases a{border-inline-start:4px solid var(--atlas-color);justify-content:space-between;gap:8px}
+.atlas-side-menu .drawer-atlases a span{color:var(--muted)}
+.atlas-side-menu .drawer-links p{margin:2px 0 6px;overflow-wrap:anywhere;color:var(--muted);font-size:12.8px;line-height:1.45}
+.atlas-side-menu [hidden]{display:none!important}
+.atlas-side-menu .nav-quick-grid{gap:8px}
+.atlas-side-menu .nav-quick-btn{background:var(--panel);min-height:44px;border-color:var(--line);border-radius:10px;color:var(--ink);font:600 14px/1.3 system-ui,sans-serif;overflow-wrap:anywhere}
+.atlas-side-menu .nav-primary-link{border-color:var(--line);background:var(--panel);color:var(--ink);min-width:0;gap:4px}
+.atlas-side-menu .nav-primary-link small{white-space:normal;color:var(--muted);font-size:12px}
+.atlas-side-menu .nav-guide-list{margin-top:8px}
+.atlas-side-menu .drawer-guide-details{margin:0}
+.atlas-side-menu .drawer-guide-details>summary{justify-content:space-between;gap:8px;list-style:none}
+.atlas-side-menu .drawer-guide-details>summary::-webkit-details-marker{display:none}
+.atlas-side-menu .drawer-guide-details>summary::after{content:"\25be";flex:none;color:var(--muted)}
+.atlas-side-menu .drawer-guide-details[open]>summary::after{content:"\25b4"}
+.atlas-side-menu .drawer-guide-details .nav-search-wrap{margin-top:8px}
+.atlas-side-menu :where(a,button,summary,input):focus-visible,.atlas-shared-header :where(button,a):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.atlas-side-menu #install-app{width:100%}
+.atlas-subpage-nav{display:block!important;height:auto!important;max-width:none!important;width:100%;margin:0 auto 10px;padding:0!important;color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+.atlas-subpage-nav .atlas-shared-header{display:flex;align-items:center;gap:5px;min-height:53px;box-sizing:border-box;background:var(--panel);color:var(--ink);padding:4px 9px;border:0;border-bottom:1px solid var(--line)}
+.atlas-subpage-nav .atlas-shared-header strong{flex:1;min-width:0;overflow-wrap:anywhere;font-size:17px;line-height:1.25;font-weight:700;margin:0}
+.atlas-subpage-nav .atlas-shared-header button{display:grid;place-items:center;width:44px;min-width:44px;height:44px;min-height:44px;flex:none;padding:0!important;border:0!important;border-radius:0;background:transparent!important;color:var(--ink);font:700 20px/1 system-ui,sans-serif;cursor:pointer}
+.atlas-subpage-nav .atlas-shared-header button svg{width:24px;height:24px}
+.atlas-subpage-nav .atlas-subpage-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:4px 12px 2px;font:600 13px/1.35 system-ui,sans-serif;color:var(--muted)}
+.atlas-subpage-nav .atlas-subpage-links a{color:var(--accent);text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.atlas-guide-shell>.atlas-subpage-nav{width:calc(100% + 24px);margin-inline:-12px;margin-top:-12px}
+@media(min-width:768px){
+ .atlas-subpage-nav{width:min(calc(100vw - 48px),1552px);margin:16px auto 10px}
+ .atlas-subpage-nav .atlas-shared-header{min-height:58px;padding:6px 12px;gap:10px;border:1px solid var(--line);border-radius:9px}
+ .atlas-subpage-nav .atlas-shared-header strong{font-size:21.6px}
+ .atlas-guide-shell>.atlas-subpage-nav{position:relative;left:50%;transform:translateX(-50%);width:min(calc(100vw - 48px),1552px);margin:4px 0 10px}
+}
+.atlas-source-standard{display:block!important;text-align:center!important;font:11.84px/18.944px system-ui,sans-serif!important;color:var(--muted)!important;overflow-wrap:anywhere;border-top:1px solid var(--line)}
+.atlas-source-standard p{margin:3px 0}
+.atlas-source-standard a{color:var(--muted)!important;text-decoration:underline!important;text-underline-offset:2px}
+.atlas-source-standard a[href="https://cisey.github.io/"]{color:var(--accent)!important;font-weight:600}
+
+/* The mobile root scrolls as one normal document; desktop layout is unchanged. */
+html[data-layout=mobile]:has(#app){height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
+html[data-layout=mobile]:has(#app) body{height:auto;min-height:100dvh;overflow-x:clip;overflow-y:visible}
+html[data-layout=mobile] .app-shell{height:auto;min-height:0;display:block;max-width:100%;overflow:visible}
+html[data-layout=mobile] .app-shell.view-list .panel,html[data-layout=mobile] .app-shell.view-map .panel{height:auto;min-height:0;width:100%;display:block;overflow:visible;max-width:100%}
+html[data-layout=mobile] .app-header{position:relative;max-width:100%}
+html[data-layout=mobile] .app-shell.view-list .place-list{display:flex;flex-direction:column;flex:none;height:auto;min-height:0;max-height:none;overflow:visible}
+html[data-layout=mobile] .app-shell.view-map .map-wrap{height:max(300px,calc(100dvh - 240px));min-height:300px;flex:none}
+html[data-layout=mobile] .desktop-brand.atlas-shared-header{display:flex;align-items:center;gap:5px;min-height:53px;margin:-8px -12px 0;padding:4px 9px;border-bottom:1px solid var(--line);background:var(--panel);color:var(--ink)}
+html[data-layout=mobile] .desktop-brand.atlas-shared-header strong{font-size:17px;line-height:1.25;color:var(--ink);font-weight:700}
+html[data-layout=mobile] .desktop-brand.atlas-shared-header .btn-menu-toggle,html[data-layout=mobile] .desktop-brand.atlas-shared-header .atlas-theme-toggle{width:44px;min-width:44px;min-height:44px;border:0;background:transparent;color:var(--ink);padding:0}
+html[data-layout=mobile] .layout-footer{height:auto;min-height:0;margin:22px 8px 4px;padding:14px 0 calc(4px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-top:1px solid var(--line);background:var(--bg);text-align:center;color:var(--muted);font-size:11.84px;line-height:18.944px}
+html[data-layout=mobile] .footer-resources{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;text-align:center;color:var(--muted);font-size:11.84px;line-height:18.944px}
+html[data-layout=mobile] .footer-resources a,html[data-layout=mobile] .footer-sources summary{color:var(--muted);text-underline-offset:2px}
+html[data-layout=mobile] .footer-resources a[href="https://cisey.github.io/"]{color:var(--accent);font-weight:600}
+html[data-layout=mobile] .footer-sources>div{position:static;width:auto;max-width:100%;margin:4px 0;box-shadow:none}
+html[data-layout=mobile] .layout-footer .layout-switch{justify-content:center}
+html[data-layout=mobile]:has(.atlas-side-menu[open]){overflow:hidden}
+@media(max-width:360px){
+ html[data-layout=mobile] .desktop-brand.atlas-shared-header{margin:-6px -8px 0;padding:4px 9px;gap:4px}
+ html[data-layout=mobile] .desktop-brand.atlas-shared-header strong{font-size:15px}
+}
+
+/* Desktop: Atlas family max-width, actual filter sidebar, optional map and natural page flow. */
+.desktop-filter-slot,.desktop-map-button{display:none}
+#filterModalHome{display:contents}
+html[data-layout=desktop]:has(#app){height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+html[data-layout=desktop]:has(#app) body{height:auto;min-height:100dvh;overflow-x:clip;overflow-y:visible}
+html[data-layout=desktop] .app-shell{width:min(calc(100% - 48px),1552px);height:auto;min-height:0;margin:16px auto 0;display:grid;grid-template-columns:230px minmax(0,1fr);grid-template-rows:auto auto;column-gap:16px;row-gap:0;overflow:visible;align-items:start}
+html[data-layout=desktop] .panel,html[data-layout=desktop] .app-header{display:contents}
+html[data-layout=desktop] .desktop-brand.atlas-shared-header{grid-column:1/-1;grid-row:1;min-height:58px;padding:6px 12px;gap:10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink)}
+html[data-layout=desktop] .desktop-brand.atlas-shared-header strong{font-size:21.6px;line-height:1.25;font-weight:700;color:var(--ink)}
+html[data-layout=desktop] .desktop-brand.atlas-shared-header .btn-menu-toggle,html[data-layout=desktop] .desktop-brand.atlas-shared-header .atlas-theme-toggle{width:44px;min-width:44px;min-height:44px;border:0;background:transparent;color:var(--ink);padding:0}
+html[data-layout=desktop] .search-bar-row{grid-column:2;grid-row:2;margin:16px 0 0;gap:8px}
+html[data-layout=desktop] #toggleFiltersBtn{display:none}
+html[data-layout=desktop] .desktop-map-button{display:inline-flex;min-height:44px;background:var(--card2);color:var(--accent)}
+html[data-layout=desktop] .desktop-map-button[aria-expanded=true]{background:var(--accent-soft);border-color:var(--accent)}
+html[data-layout=desktop] .compact-filters{grid-column:2;grid-row:3;display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+html[data-layout=desktop] #ilceSelect{display:none}
+html[data-layout=desktop] .active-filter-chips{grid-column:2;grid-row:4;margin:8px 0 0}
+html[data-layout=desktop] .kume-banner{grid-column:2;grid-row:5;margin:8px 0 0}
+html[data-layout=desktop] .desktop-map-slot{grid-column:2;grid-row:6;display:none;min-width:0;height:clamp(260px,40vh,420px);margin-top:8px}
+html[data-layout=desktop] .desktop-map-open .desktop-map-slot{display:block}
+html[data-layout=desktop] .list-meta-bar{grid-column:2;grid-row:7;margin:12px 0 4px;padding:0;min-height:20px}
+html[data-layout=desktop] .place-list{grid-column:2;grid-row:8;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;margin:0;gap:8px;align-content:start;overflow:visible;min-height:0;border:0}
+html[data-layout=desktop] .place-list .place-item{min-width:0;min-height:76px}
+html[data-layout=desktop] .desktop-filter-slot{display:block;grid-column:1;grid-row:2;align-self:start;min-width:0;margin-top:16px;position:sticky;top:16px}
+html[data-layout=desktop] #filtersModal[data-desktop-filter]{position:static;display:block;inset:auto;padding:0;z-index:auto}
+html[data-layout=desktop] #filtersModal[data-desktop-filter]>.modal-backdrop,
+html[data-layout=desktop] #filtersModal[data-desktop-filter] .modal-close{display:none}
+html[data-layout=desktop] #filtersModal[data-desktop-filter] .sheet-modal{width:100%;max-width:none;max-height:min(650px,calc(100dvh - 32px));min-height:0;border:1px solid var(--line);border-radius:11px;box-shadow:none;padding:0;overflow:hidden}
+html[data-layout=desktop] #filtersModal[data-desktop-filter] .sheet-top-bar{padding:10px 12px;border-bottom:1px solid var(--line)}
+html[data-layout=desktop] #filtersModal[data-desktop-filter] .sheet-top-bar h2{font-size:16px;color:var(--ink)}
+html[data-layout=desktop] #filtersModal[data-desktop-filter] .filters-body{padding:10px 12px;min-width:0;overflow:auto;gap:10px}
+html[data-layout=desktop] #filtersModal[data-desktop-filter] .filter-group{min-width:0;margin-bottom:10px}
+html[data-layout=desktop] #filtersModal[data-desktop-filter] .filter-loc-grid{grid-template-columns:minmax(0,1fr);gap:6px}
+html[data-layout=desktop] #filterCitySelect{display:none}
+html[data-layout=desktop] #filtersModal[data-desktop-filter] .chip{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:left}
+html[data-layout=desktop] #filtersModal[data-desktop-filter] .sheet-footer{display:grid;grid-template-columns:minmax(0,1fr);padding:8px 12px;gap:6px}
+html[data-layout=desktop] #filtersModal[data-desktop-filter] .sheet-footer button{width:100%;white-space:normal;min-height:44px}
+html[data-layout=desktop] .layout-footer{width:min(calc(100% - 48px),1552px);height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:22px auto 4px;padding:14px 0 4px;border-top:1px solid var(--line);background:var(--bg);font-size:11.84px;line-height:18.944px;text-align:center;color:var(--muted)}
+html[data-layout=desktop] .footer-resources{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;text-align:center;color:var(--muted);font-size:11.84px;line-height:18.944px}
+html[data-layout=desktop] .footer-resources a,html[data-layout=desktop] .footer-sources summary{color:var(--muted);text-underline-offset:2px}
+html[data-layout=desktop] .footer-resources a[href="https://cisey.github.io/"]{color:var(--accent);font-weight:600}
+html[data-layout=desktop] .footer-sources>div{position:static;width:auto;max-width:100%;margin:4px 0;box-shadow:none}
+html[data-layout=desktop]:has(.atlas-side-menu[open]){overflow:hidden}
+@media(max-width:700px){
+ html[data-layout=desktop] .app-shell{width:calc(100% - 24px);grid-template-columns:minmax(160px,28%) minmax(0,1fr);column-gap:8px}
+ html[data-layout=desktop] .place-list{grid-template-columns:minmax(0,1fr)}
+}
+
+.desktop-results-slot{display:none}
+html[data-layout=desktop] .desktop-results-slot{display:flex;flex-direction:column;gap:8px;grid-column:2;grid-row:2;min-width:0;margin-top:16px}
+html[data-layout=desktop] .desktop-results-slot>.search-bar-row,
+html[data-layout=desktop] .desktop-results-slot>.compact-filters,
+html[data-layout=desktop] .desktop-results-slot>.active-filter-chips,
+html[data-layout=desktop] .desktop-results-slot>.kume-banner,
+html[data-layout=desktop] .desktop-results-slot>.desktop-map-slot,
+html[data-layout=desktop] .desktop-results-slot>.list-meta-bar{margin:0}
+html[data-layout=desktop] .desktop-results-slot>.list-meta-bar{margin-top:3px}
