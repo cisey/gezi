@@ -297,6 +297,26 @@ class BrowserAudit(unittest.TestCase):
         self.assertEqual(p.locator("html").get_attribute("data-layout"),"mobile")
         self.assertTrue(p.evaluate("document.documentElement.scrollWidth<=innerWidth"))
 
+    def test_favorite_only_filter_preserves_marks_and_period_metadata(self):
+        for w,h in [(390,844),(1366,768)]:
+            p,_=self.page(w,h)
+            p.evaluate("""() => localStorage.setItem('gezi_votes_v1',JSON.stringify({'9016':'g','1':'b','2':'x'}))""")
+            p.reload();p.wait_for_selector(".place-item")
+            if w<1000: p.locator("#toggleFiltersBtn").click()
+            self.assertEqual(p.locator("#filterStatusPills button").count(),1)
+            favorite=p.locator("#filterStatusPills button")
+            self.assertIn("Favorilerim",favorite.inner_text())
+            self.assertEqual(p.locator("#periodChips").count(),0)
+            self.assertTrue(p.locator("#durationChips").is_visible())
+            favorite.click()
+            self.assertEqual(self.count(p),1)
+            self.assertEqual(favorite.get_attribute("aria-pressed"),"true")
+            favorite.click()
+            self.assertEqual(self.count(p),8797)
+            self.assertEqual(favorite.get_attribute("aria-pressed"),"false")
+            self.assertEqual(p.evaluate("JSON.parse(localStorage.getItem('gezi_votes_v1'))"),{'9016':'g','1':'b','2':'x'})
+            self.assertTrue(p.evaluate("window.__GEZI_APP__.getState().places.find(x=>x.id==='9016').donem === 'Osmanlı'"))
+
     def test_reviewed_exclusions_preserve_tomb_favorite(self):
         p,_=self.page()
         p.evaluate("""() => {
