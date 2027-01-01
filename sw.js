@@ -1,4 +1,4 @@
-const CACHE_SURUMU = "v173-safe-links";
+const CACHE_SURUMU = "v174-favicon";
 const CACHE_ADI = `cisey-gezi-pages-${CACHE_SURUMU}`;
 
 const ONBELLEK_DOSYALARI = [
@@ -9,6 +9,7 @@ const ONBELLEK_DOSYALARI = [
   "./style.css?v=20261229-filter-chips",
   "./app.js?v=20270101-safe-links",
   "./manifest.webmanifest",
+  "./favicon.svg",
   "./data/yerler.json",
   "./data/kumeler.json",
   "./vendor/leaflet.css",
