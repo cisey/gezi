@@ -5,6 +5,7 @@
     VOTES: "gezi_votes_v1",
     NAME: "gezi_user_name_v1",
     FRIENDS: "gezi_friends_v1",
+    LOCATION: "gezi_location_v1",
   };
 
   const GROUP_META = {
@@ -550,7 +551,6 @@
   function updateFilterBadge() {
     const f = state.filters;
     let count = 0;
-    if (f.cities.size) count++;
     if (f.districts.size) count++;
     if (f.status !== "all") count++;
     if (f.groups.size) count++;
@@ -710,10 +710,35 @@
     ilceSelect.classList.toggle("active", Boolean(selectedDist));
   }
 
+  function persistLocationPreference() {
+    const city = state.filters.cities.size === 1 ? [...state.filters.cities][0] : "";
+    const district = city && state.filters.districts.size === 1 ? [...state.filters.districts][0] : "";
+    storageSet(STORAGE_KEYS.LOCATION, {v: 1, city, district});
+  }
+
+  function restoreLocationPreference() {
+    const saved = storageGet(STORAGE_KEYS.LOCATION, null);
+    const cityExists = name => state.places.some(place => place.city === name);
+    // Older releases did not persist a city; make the new default only once.
+    const validSaved = saved && saved.v === 1 && typeof saved.city === "string" &&
+      (saved.city === "" || cityExists(saved.city));
+    const city = validSaved ? saved.city : cityExists("Gaziantep") ? "Gaziantep" : "";
+    const district = validSaved && city && typeof saved.district === "string" &&
+      state.places.some(place => place.city === city &&
+        (saved.district === UNKNOWN_DISTRICT ? !place.district : place.district === saved.district))
+      ? saved.district : "";
+    state.filters.cities.clear();
+    state.filters.districts.clear();
+    if (city) state.filters.cities.add(city);
+    if (district) state.filters.districts.add(district);
+    persistLocationPreference();
+  }
+
   function selectCity(city, zoomToCity = true) {
     state.filters.cities.clear();
     state.filters.districts.clear();
     if (city) state.filters.cities.add(city);
+    persistLocationPreference();
     if (state.kumeSet) kumeKapat(false);
     applyFiltersAndRender();
     if (zoomToCity && map) {
@@ -725,6 +750,7 @@
   function selectDistrict(dist) {
     state.filters.districts.clear();
     if (dist) state.filters.districts.add(dist);
+    persistLocationPreference();
     applyFiltersAndRender();
     if (map) fitFilteredPlaces(dist ? 13 : 12);
   }
@@ -2039,8 +2065,8 @@ ${folders}
       document.getElementById("searchInput").value = "";
       document.getElementById("clearSearchBtn").classList.add("hidden");
       state.filters.status = "all";
-      state.filters.cities.clear();
       state.filters.districts.clear();
+      persistLocationPreference();
       state.filters.groups.clear();
       state.filters.types.clear();
       state.filters.durations.clear();
@@ -2212,22 +2238,6 @@ ${folders}
     });
     state.startNearby = startNearby;
 
-    try {
-      if (navigator.permissions && navigator.permissions.query) {
-        navigator.permissions
-          .query({ name: "geolocation" })
-          .then((r) => {
-            if (r.state === "granted") {
-              state.nearbyAutoWanted = true;
-              if (state.places.length > 0) startNearby(true);
-            }
-          })
-          .catch(() => {});
-      }
-    } catch {
-      /* sessizce geç */
-    }
-
     // Sol Menü & Rehber Çekmecesi
     const openNavBtn = document.getElementById("openNavBtn");
     const closeNavBtn = document.getElementById("closeNavBtn");
@@ -2378,11 +2388,12 @@ ${folders}
       for (const p of state.places) {
         state.placesById.set(p.id, p);
       }
+      restoreLocationPreference();
       populateCitySelects();
       applyFiltersAndRender();
+      if (state.filters.cities.size) fitFilteredPlaces(state.filters.districts.size ? 13 : 12);
       initKumePromise = initKume();
       handleIncomingHash();
-      if (state.nearbyAutoWanted && state.startNearby) state.startNearby(true);
 
       const hasMissingVoteId =
         Object.keys(state.votes).some((id) => !state.placesById.has(id)) ||
