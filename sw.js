@@ -1,4 +1,4 @@
-const CACHE_SURUMU = "v180-location-default";
+const CACHE_SURUMU = "v181-navigation-freshness";
 const CACHE_ADI = `cisey-gezi-pages-${CACHE_SURUMU}`;
 
 const ONBELLEK_DOSYALARI = [
@@ -7,14 +7,14 @@ const ONBELLEK_DOSYALARI = [
   "./style.css",
   "./app.js",
   "./style.css?v=20270101-atlas-shell",
-  "./app.js?v=20270101-location-default",
+  "./app.js?v=20270101-navigation-freshness",
   "./manifest.webmanifest",
   "./favicon.svg",
   "./atlas-icon-192.png",
   "./atlas-icon-512.png",
   "./atlas-shell.js",
   "./atlas-shell.css?v=20270101-footer-rows",
-  "./data/yerler.json",
+  "./data/yerler.json?v=20270101-spa-exclusion",
   "./data/kumeler.json",
   "./vendor/leaflet.css",
   "./vendor/leaflet.js",
@@ -24,23 +24,24 @@ const ONBELLEK_DOSYALARI = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_ADI).then((cache) => cache.addAll(ONBELLEK_DOSYALARI))
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_ADI);
+    await cache.addAll(ONBELLEK_DOSYALARI.map(path => new Request(new URL(path, self.registration.scope), {cache: "reload"})));
+    // Keep the legacy unversioned path offline-compatible without a second data download.
+    const places = await cache.match("./data/yerler.json?v=20270101-spa-exclusion");
+    if (places) await cache.put("./data/yerler.json", places);
+  })());
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key.startsWith("cisey-gezi-pages-") && key !== CACHE_ADI)
-          .map((key) => caches.delete(key))
-      )
-    )
-  );
-  self.clients.claim();
+  event.waitUntil((async () => {
+    await self.clients.claim();
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter(key => key.startsWith("cisey-gezi-pages-") && key !== CACHE_ADI)
+      .map(key => caches.delete(key)));
+  })());
 });
 
 self.addEventListener("fetch", (event) => {
@@ -90,7 +91,7 @@ self.addEventListener("fetch", (event) => {
 
   const response = cache.then(async c => {
     try {
-      const res = await fetch(req);
+      const res = await fetch(req, req.mode === "navigate" ? {cache: "no-cache"} : undefined);
       if (res.ok) try { await c.put(req, res.clone()); } catch {}
       return res;
     } catch {
