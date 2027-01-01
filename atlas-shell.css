@@ -134,6 +134,7 @@ html[data-layout=desktop] .desktop-results-slot>.list-meta-bar{margin:0}
 html[data-layout=desktop] .desktop-results-slot>.list-meta-bar{margin-top:3px}
 
 /* Root footer: sources, project links and layout controls are three independent centered rows. */
+html[data-layout] .layout-footer{padding-top:8px;gap:4px}
 html[data-layout] .layout-footer .footer-resources{width:100%;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;gap:0}
 html[data-layout] .layout-footer .footer-sources{width:100%;min-width:0;text-align:center}
 html[data-layout] .layout-footer .footer-sources>div{width:100%;max-width:100%;padding:0 8px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;text-align:center;overflow-wrap:anywhere}

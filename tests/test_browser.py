@@ -325,7 +325,7 @@ class BrowserAudit(unittest.TestCase):
                 self.assertFalse(values["summary"])
                 self.assertEqual(footer.get_by_text("Kaynaklar",exact=True).count(),0)
                 self.assertLessEqual(values["p"]["y"]-(values["s"]["y"]+values["s"]["h"]),1)
-                self.assertLessEqual(values["f"]["h"],125)
+                self.assertLessEqual(values["f"]["h"],125,(w,h,mobile,forced,theme,values))
                 self.assertFalse(values["overflow"])
                 self.assertEqual(values["style"],"11.84px")
                 self.assertEqual(values["links"],["./kultur-portali.html","https://cisey.github.io/","https://github.com/cisey/gezi"])
