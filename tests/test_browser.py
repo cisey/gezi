@@ -242,6 +242,7 @@ class BrowserAudit(unittest.TestCase):
                     "https://cisey.github.io/yemek/",
                     "https://cisey.github.io/akaryakit-sarj/",
                     "https://cisey.github.io/konaklama/"])
+                links.first.wait_for(state="visible", timeout=5000)
                 self.assertTrue(links.first.is_visible())
                 self.assertEqual(links.first.evaluate("el=>getComputedStyle(el).borderInlineStartWidth"),"4px")
                 self.assertTrue(p.locator("#navDrawer .nav-primary-link").is_visible())
@@ -249,6 +250,7 @@ class BrowserAudit(unittest.TestCase):
                 self.assertEqual(p.locator("html").get_attribute("data-tema"),theme)
                 p.locator("#closeNavBtn").click()
                 self.assertEqual(p.locator("#navDrawer").get_attribute("aria-hidden"),"true")
+                p.locator("#navDrawer").wait_for(state="hidden", timeout=5000)
 
     def test_compact_home_navigation(self):
         p,ctx=self.page()
