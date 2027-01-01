@@ -2,7 +2,7 @@
   "use strict";
   // Shared Atlas chrome; existing generated guides need no data or HTML rewrite.
   const shellScript = document.createElement("script");
-  shellScript.src = new URL("../atlas-shell.js?v=20270101-guide-responsive", document.currentScript.src).href;
+  shellScript.src = new URL("../atlas-shell.js?v=20270101-title-home", document.currentScript.src).href;
   document.head.append(shellScript);
 
 
