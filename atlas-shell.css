@@ -140,3 +140,39 @@ html[data-layout] .layout-footer .footer-sources{width:100%;min-width:0;text-ali
 html[data-layout] .layout-footer .footer-sources>div{width:100%;max-width:100%;padding:0 8px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;text-align:center;overflow-wrap:anywhere}
 html[data-layout] .layout-footer .footer-project-links{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-width:0}
 html[data-layout] .layout-footer .footer-project-links a{display:inline-flex;align-items:center;justify-content:center;min-height:24px;min-width:44px}
+
+/* Shared subpages honor the root's explicit layout choice and compact footer. */
+html[data-layout=mobile] .atlas-subpage-shell .atlas-subpage-nav{width:100%;margin:0 auto 10px;position:static;left:auto;transform:none}
+html[data-layout=mobile] .atlas-guide-shell>.atlas-subpage-nav{width:calc(100% + 24px);margin-inline:-12px;margin-top:-12px}
+html[data-layout=mobile] .atlas-subpage-shell .atlas-shared-header{min-height:53px;padding:4px 9px;gap:5px;border:0;border-bottom:1px solid var(--line);border-radius:0}
+html[data-layout=mobile] .atlas-subpage-shell .atlas-shared-header strong{font-size:17px}
+html[data-layout=desktop] .atlas-guide-shell>.wrap{width:min(calc(100vw - 48px),1552px);max-width:1552px;margin-inline:auto}
+html[data-layout=mobile] .atlas-guide-shell{padding-inline:12px}
+html[data-layout=mobile] .atlas-guide-shell>.wrap{width:100%;max-width:620px}
+.atlas-guide-shell{padding-bottom:4px}
+html[data-layout=mobile] .atlas-guide-shell #list .row{
+ display:grid;grid-template-columns:44px 38px minmax(0,1fr);align-items:center;column-gap:8px;row-gap:5px
+}
+html[data-layout=mobile] .atlas-guide-shell #list .row .pt{grid-column:1;grid-row:1;width:44px}
+html[data-layout=mobile] .atlas-guide-shell #list .row .thumb{grid-column:2;grid-row:1;width:38px;height:38px}
+html[data-layout=mobile] .atlas-guide-shell #list .row .body{grid-column:3;grid-row:1;min-width:0}
+html[data-layout=mobile] .atlas-guide-shell #list .row .row-actions{grid-column:1/-1;grid-row:2;margin-left:0;justify-content:flex-end;flex-wrap:wrap}
+html[data-layout=mobile] .atlas-guide-shell #list .row .nm{overflow-wrap:break-word}
+html[data-layout=desktop] .atlas-guide-shell #list .row .body{min-width:130px}
+@media(min-width:1050px){
+ html[data-layout=desktop] .atlas-guide-shell #list .card-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+ html[data-layout=desktop] .atlas-guide-shell #list .row{border:1px solid var(--line);border-left:3px solid var(--gezi);border-radius:12px;background:var(--card);min-width:0}
+ html[data-layout=desktop] .atlas-guide-shell #list .row:last-child{border-bottom:1px solid var(--line)}
+ html[data-layout=desktop] .atlas-guide-shell .il-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}
+html[data-layout=mobile] .atlas-subpage-shell:not(.atlas-guide-shell) main{max-width:620px}
+html[data-layout=mobile] .atlas-subpage-shell:not(.atlas-guide-shell) .grid{grid-template-columns:minmax(0,1fr)}
+.atlas-subpage-footer.atlas-source-standard{display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;gap:4px;text-align:center!important;margin:22px auto 4px;padding:8px 0 4px!important;width:100%;max-width:1552px;font:11.84px/18.944px system-ui,sans-serif!important}
+.atlas-subpage-footer-source,.atlas-subpage-footer-local,.atlas-subpage-footer-projects{width:100%;text-align:center;overflow-wrap:anywhere}
+.atlas-subpage-footer-source p{margin:0!important}
+.atlas-subpage-footer-local,.atlas-subpage-footer-projects{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.atlas-subpage-footer-local a,.atlas-subpage-footer-projects a{display:inline-flex;align-items:center;justify-content:center;min-height:24px;min-width:44px}
+.atlas-subpage-footer-projects a[href="https://cisey.github.io/"]{color:var(--accent)!important;font-weight:600}
+.atlas-subpage-layout{display:flex;align-items:center;justify-content:center;gap:4px}
+.atlas-subpage-layout button{min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted);cursor:pointer;font:12px system-ui,sans-serif}
+.atlas-subpage-layout button[aria-pressed="true"]{color:var(--accent);background:var(--accent-soft);border-color:var(--accent);font-weight:700}

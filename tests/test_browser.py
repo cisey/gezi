@@ -312,6 +312,58 @@ class BrowserAudit(unittest.TestCase):
         self.assertEqual(p.locator("html").get_attribute("data-layout"),"mobile")
         self.assertTrue(p.evaluate("document.documentElement.scrollWidth<=innerWidth"))
 
+    def test_guide_responsive_text_and_shared_layout_preferences(self):
+        for w,h,mobile in [(320,720,True),(360,800,True),(390,844,True),(414,896,True),(1366,768,False)]:
+            for theme in ("light","dark"):
+                ctx=self.browser.new_context(viewport={"width":w,"height":h},screen={"width":w,"height":h},is_mobile=mobile,has_touch=mobile)
+                self.ctxs.append(ctx)
+                ctx.route(re.compile(".*"),lambda r:r.continue_() if r.request.url.startswith(self.url) else r.abort())
+                ctx.add_init_script(f"localStorage.setItem('tema','{theme}')")
+                page=ctx.new_page()
+                page.on("pageerror",lambda e:self.errors.append(str(e)))
+                page.goto(self.url+"rehberler/")
+                page.locator(".atlas-subpage-layout button").first.wait_for()
+                expect="mobile" if mobile else "desktop"
+                self.assertEqual(page.locator("html").get_attribute("data-layout"),expect)
+                page.locator('a[href="./Adiyaman.html"],a[href="Adiyaman.html"]').first.click()
+                page.locator(".atlas-subpage-layout button").first.wait_for()
+                page.wait_for_function("getComputedStyle(document.querySelector('footer.foot')).fontSize==='11.84px'")
+                page.locator("#list .row").first.wait_for()
+                self.assertEqual(page.locator("html").get_attribute("data-layout"),expect)
+                self.assertIn("Cendere Köprüsü",page.locator("#list .row").first.inner_text())
+                data=page.evaluate("""()=>({width:innerWidth,doc:document.documentElement.scrollWidth,wrap:document.querySelector('.wrap').getBoundingClientRect().width,body:document.querySelector('#list .row .body').getBoundingClientRect().width,h:document.querySelector('#list .row').getBoundingClientRect().height})""")
+                self.assertEqual(data["width"],data["doc"],data)
+                self.assertGreaterEqual(data["body"],130,data)
+                self.assertLess(data["h"],200,data)
+                self.assertGreaterEqual(data["wrap"],(w-48 if not mobile else w-24),data)
+                footer=page.locator("footer.foot")
+                href=footer.locator("a").evaluate_all("xs=>xs.map(x=>x.getAttribute('href'))")
+                for url in ("./index.html","../","https://cisey.github.io/","https://github.com/cisey/gezi"):
+                    self.assertIn(url,href)
+                self.assertEqual(footer.evaluate("e=>getComputedStyle(e).fontSize"),"11.84px")
+                self.assertEqual(footer.evaluate("e=>getComputedStyle(e).lineHeight"),"18.944px")
+                if w==390:
+                    page.locator("#tabs").get_by_text("Harita",exact=False).click()
+                    page.locator("#map").wait_for(state="visible")
+                    page.locator(".leaflet-marker-icon").first.wait_for()
+                    page.locator('#tabs button[data-a=""]').click()
+                    page.locator("#list .row").first.wait_for()
+                    page.locator('.atlas-subpage-layout button[data-layout="desktop"]').click()
+                    self.assertEqual(page.locator("html").get_attribute("data-layout"),"desktop")
+                    self.assertEqual(page.locator("meta[name=viewport]").get_attribute("content"),"width=1100")
+                    page.goto(self.url+"rehberler/Ankara-Altindag.html")
+                    page.locator(".atlas-subpage-layout button").first.wait_for()
+                    page.wait_for_function("getComputedStyle(document.querySelector('footer.foot')).fontSize==='11.84px'")
+                    self.assertEqual(page.locator("html").get_attribute("data-layout"),"desktop")
+                    self.assertGreaterEqual(page.locator(".wrap").evaluate("e=>e.getBoundingClientRect().width"),1050)
+                    page.locator('.atlas-subpage-layout button[data-layout="mobile"]').click()
+                    page.goto(self.url+"kultur-portali.html")
+                    page.locator(".atlas-subpage-layout button").first.wait_for()
+                    self.assertEqual(page.locator("html").get_attribute("data-layout"),"mobile")
+                    self.assertEqual(page.locator("footer.foot .atlas-subpage-footer-projects a").count(),2)
+                    page.goto(self.url);page.locator(".place-item").first.wait_for()
+                    self.assertEqual(page.locator("html").get_attribute("data-layout"),"mobile")
+
     def test_footer_rows_native_and_phone_desktop(self):
         for w,h,mobile,forced in [(320,720,True,False),(390,844,True,False),(390,844,True,True),(1366,768,False,False)]:
             for theme in ("light","dark"):

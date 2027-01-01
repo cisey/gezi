@@ -1,4 +1,4 @@
-const CACHE_SURUMU = "v182-footer-compact";
+const CACHE_SURUMU = "v183-guide-responsive";
 const CACHE_ADI = `cisey-gezi-pages-${CACHE_SURUMU}`;
 
 const ONBELLEK_DOSYALARI = [
@@ -12,8 +12,8 @@ const ONBELLEK_DOSYALARI = [
   "./favicon.svg",
   "./atlas-icon-192.png",
   "./atlas-icon-512.png",
-  "./atlas-shell.js",
-  "./atlas-shell.css?v=20270101-footer-compact",
+  "./atlas-shell.js?v=20270101-guide-responsive",
+  "./atlas-shell.css?v=20270101-guide-responsive",
   "./data/yerler.json?v=20270101-spa-exclusion",
   "./data/kumeler.json",
   "./vendor/leaflet.css",
@@ -30,6 +30,10 @@ self.addEventListener("install", (event) => {
     // Keep the legacy unversioned path offline-compatible without a second data download.
     const places = await cache.match("./data/yerler.json?v=20270101-spa-exclusion");
     if (places) await cache.put("./data/yerler.json", places);
+    for (const file of ["atlas-shell.js","atlas-shell.css"]) {
+      const response = await cache.match("./" + file + "?v=20270101-guide-responsive");
+      if (response) await cache.put("./" + file, response);
+    }
   })());
   self.skipWaiting();
 });
@@ -91,7 +95,8 @@ self.addEventListener("fetch", (event) => {
 
   const response = cache.then(async c => {
     try {
-      const res = await fetch(req, req.mode === "navigate" ? {cache: "no-cache"} : undefined);
+      const sharedGuideAsset = /(?:\/atlas-shell\.(?:css|js)|\/rehberler\/rehber\.(?:css|js))$/.test(path);
+      const res = await fetch(req, (req.mode === "navigate" || sharedGuideAsset) ? {cache: "no-cache"} : undefined);
       if (res.ok) try { await c.put(req, res.clone()); } catch {}
       return res;
     } catch {
