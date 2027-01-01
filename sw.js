@@ -1,4 +1,4 @@
-const CACHE_SURUMU = "v181-navigation-freshness";
+const CACHE_SURUMU = "v182-footer-compact";
 const CACHE_ADI = `cisey-gezi-pages-${CACHE_SURUMU}`;
 
 const ONBELLEK_DOSYALARI = [
@@ -13,7 +13,7 @@ const ONBELLEK_DOSYALARI = [
   "./atlas-icon-192.png",
   "./atlas-icon-512.png",
   "./atlas-shell.js",
-  "./atlas-shell.css?v=20270101-footer-rows",
+  "./atlas-shell.css?v=20270101-footer-compact",
   "./data/yerler.json?v=20270101-spa-exclusion",
   "./data/kumeler.json",
   "./vendor/leaflet.css",
