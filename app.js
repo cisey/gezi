@@ -17,16 +17,7 @@
     "Diğer": { color: "#6B7280", icon: "📍" },
   };
 
-  const PERIOD_ORDER = [
-    "Neolitik / Kalkolitik",
-    "Tunç Çağı",
-    "Demir Çağı / Hitit-Asur",
-    "Helenistik / Roma",
-    "Bizans / Erken İslam",
-    "Selçuklu / Beylikler",
-    "Osmanlı",
-    "Cumhuriyet",
-  ];
+
 
   // Bellek içi yedek depo (localStorage erişimi engellenirse çökmeyi önler)
   const memoryStore = {};
@@ -432,7 +423,6 @@
     if (ignoreKey !== "durations" && f.durations.size > 0 && !f.durations.has(getDurationBucket(place.ziyaret_dk))) {
       return false;
     }
-    if (ignoreKey !== "periods" && f.periods.size > 0 && !f.periods.has(place.donem)) return false;
 
     if (f.together && state.friends.length > 0) {
       const stats = getPlaceVoteStats(place.id);
@@ -453,6 +443,8 @@
   }
 
   function applyFiltersAndRender(resetPaging = true) {
+    if (!["all", "g"].includes(state.filters.status)) state.filters.status = "all";
+    state.filters.periods.clear();
     const filtered = state.places.filter((p) => matchesBaseFilters(p));
     const sortMode = state.filters.sort;
 
@@ -503,18 +495,12 @@
 
   function renderStatusCounts() {
     let g = 0;
-    let b = 0;
-    let x = 0;
     for (const p of state.places) {
       const v = state.votes[p.id];
       if (v === "g") g++;
-      else if (v === "b") b++;
-      else if (v === "x") x++;
     }
     document.getElementById("cntG").textContent = g;
     document.getElementById("cntGModal").textContent = g;
-    document.getElementById("cntB").textContent = b;
-    document.getElementById("cntX").textContent = x;
     document.getElementById("filterResultCount").textContent = state.filteredPlaces.length;
   }
 
@@ -570,7 +556,6 @@
     if (f.groups.size) count++;
     if (f.types.size) count++;
     if (f.durations.size) count++;
-    if (f.periods.size) count++;
     if (f.together) count++;
     if (f.minRating > 0) count++;
     if (f.minReviews > 0) count++;
@@ -610,10 +595,10 @@
     if (f.search) add("Ara: " + f.search, () => document.getElementById("clearSearchBtn").click(), false);
     for (const city of f.cities) add(city, () => selectCity("", true), false);
     for (const district of f.districts) add(district === UNKNOWN_DISTRICT ? "İlçe belirsiz" : district, () => selectDistrict(""), false);
-    const statusLabels = {new:"Bakmadıklarım", g:"Beğendiklerim", b:"Belki", x:"İstemiyorum"};
+    const statusLabels = {g:"Favorilerim"};
     if (statusLabels[f.status]) add(statusLabels[f.status], () => f.status = "all");
     const durationLabels = {kisa:"Kısa (≤25 dk)", orta:"Orta (26–75 dk)", uzun:"Uzun (>75 dk)"};
-    for (const key of ["groups", "types", "durations", "periods"]) for (const value of f[key])
+    for (const key of ["groups", "types", "durations"]) for (const value of f[key])
       add(key === "durations" ? durationLabels[value] || value : value, () => f[key].delete(value));
     const togetherLabels = {all_star:"Herkesin beğendiği", min2_star:"En az 2 kişi beğendi", no_x:"Kimsenin ✖ vermediği"};
     if (f.together && state.friends.length && togetherLabels[f.together]) add(togetherLabels[f.together], () => f.together = "");
@@ -638,6 +623,7 @@
 
     document.querySelectorAll("#filterStatusPills [data-status]").forEach((btn) => {
       btn.classList.toggle("active", state.filters.status === btn.dataset.status);
+      btn.setAttribute("aria-pressed", String(state.filters.status === btn.dataset.status));
     });
   }
 
@@ -801,26 +787,6 @@
       const key = btn.dataset.dur;
       btn.classList.toggle("active", state.filters.durations.has(key));
       btn.querySelector("[data-dur-cnt]").textContent = durCounts[key] || 0;
-    });
-
-    // Dönemler
-    const periodCounts = new Map();
-    for (const p of state.places) {
-      if (!p.donem) continue;
-      if (matchesBaseFilters(p, "periods")) {
-        periodCounts.set(p.donem, (periodCounts.get(p.donem) || 0) + 1);
-      }
-    }
-    const sortedPeriods = new Map(
-      PERIOD_ORDER.filter((d) => periodCounts.has(d) || state.filters.periods.has(d)).map((d) => [
-        d,
-        periodCounts.get(d) || 0,
-      ])
-    );
-    renderChipGroup("periodChips", sortedPeriods, state.filters.periods, (per) => {
-      if (state.filters.periods.has(per)) state.filters.periods.delete(per);
-      else state.filters.periods.add(per);
-      applyFiltersAndRender();
     });
 
     // Birlikte süzgeç görünürlüğü
@@ -2101,7 +2067,7 @@ ${folders}
     // Çekmece içi durum, süre, birlikte ve anahtarlar
     document.querySelectorAll("#filterStatusPills [data-status]").forEach((pill) => {
       pill.addEventListener("click", () => {
-        state.filters.status = pill.dataset.status;
+        state.filters.status = state.filters.status === "g" ? "all" : "g";
         applyFiltersAndRender();
       });
     });

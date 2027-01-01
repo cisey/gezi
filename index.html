@@ -222,13 +222,8 @@ apply();
         </div>
 
         <div class="filter-group">
-          <label class="filter-label">İşaret Durumu</label>
-          <div id="filterStatusPills" class="chip-grid" role="group" aria-label="Durum süzgeci">
-            <button type="button" class="chip active" data-status="all">Hepsi</button>
-            <button type="button" class="chip" data-status="new">Bakmadıklarım</button>
-            <button type="button" class="chip" data-status="g">⭐ Beğendiklerim <span class="chip-cnt" id="cntGModal">0</span></button>
-            <button type="button" class="chip" data-status="b">🤔 Belki <span class="chip-cnt" id="cntB">0</span></button>
-            <button type="button" class="chip" data-status="x">✖ İstemiyorum <span class="chip-cnt" id="cntX">0</span></button>
+          <div id="filterStatusPills" class="chip-grid" role="group" aria-label="Favoriler">
+            <button type="button" class="chip" data-status="g" aria-pressed="false">Favorilerim <span class="chip-cnt" id="cntGModal">0</span></button>
           </div>
         </div>
 
@@ -251,10 +246,7 @@ apply();
           <div id="typeChips" class="chip-grid chip-grid-scroll" style="margin-top:8px;"></div>
         </details>
 
-        <details class="filter-details">
-          <summary>Dönem <span class="muted-hint">(çoğu tahmini)</span></summary>
-          <div id="periodChips" class="chip-grid" style="margin-top:8px;"></div>
-        </details>
+
 
         <div id="togetherFiltersGroup" class="filter-group hidden">
           <label class="filter-label">Birlikte Süzgeci</label>
@@ -474,7 +466,7 @@ apply();
 
   <script src="./vendor/leaflet.js"></script>
   <script src="./vendor/leaflet.markercluster.js"></script>
-  <script src="./app.js?v=20270101-reviewed-records"></script>
+  <script src="./app.js?v=20270101-favorite-filter"></script>
 <footer class="layout-footer">
   <div class="footer-resources">
     <details class="footer-sources">
