@@ -1,4 +1,4 @@
-const CACHE_SURUMU = "v184-title-home";
+const CACHE_SURUMU = "v185-rounded-header";
 const CACHE_ADI = `cisey-gezi-pages-${CACHE_SURUMU}`;
 
 const ONBELLEK_DOSYALARI = [
@@ -12,8 +12,8 @@ const ONBELLEK_DOSYALARI = [
   "./favicon.svg",
   "./atlas-icon-192.png",
   "./atlas-icon-512.png",
-  "./atlas-shell.js?v=20270101-title-home",
-  "./atlas-shell.css?v=20270101-title-home",
+  "./atlas-shell.js?v=20270101-rounded-header",
+  "./atlas-shell.css?v=20270101-rounded-header",
   "./data/yerler.json?v=20270101-spa-exclusion",
   "./data/kumeler.json",
   "./vendor/leaflet.css",
@@ -31,10 +31,11 @@ self.addEventListener("install", (event) => {
     const places = await cache.match("./data/yerler.json?v=20270101-spa-exclusion");
     if (places) await cache.put("./data/yerler.json", places);
     for (const file of ["atlas-shell.js","atlas-shell.css"]) {
-      const response = await cache.match("./" + file + "?v=20270101-title-home");
+      const response = await cache.match("./" + file + "?v=20270101-rounded-header");
       if (response) {
         await cache.put("./" + file, response.clone());
-        await cache.put("./" + file + "?v=20270101-guide-responsive", response);
+        await cache.put("./" + file + "?v=20270101-guide-responsive", response.clone());
+        await cache.put("./" + file + "?v=20270101-title-home", response);
       }
     }
   })());

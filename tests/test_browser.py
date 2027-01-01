@@ -285,6 +285,8 @@ class BrowserAudit(unittest.TestCase):
                         p.evaluate("theme=>{localStorage.setItem('tema',theme);localStorage.setItem('gezi_location_v1',JSON.stringify({v:1,city:'Ankara',district:''}));localStorage.setItem('gezi-atlasi-layout-v1',innerWidth<768?'mobile':'desktop');document.documentElement.dataset.tema=theme}",theme)
                         link=p.locator('.atlas-shared-header .atlas-home-link')
                         self.assertEqual(link.count(),1)
+                        self.assertEqual(link.evaluate("el=>getComputedStyle(el.closest('.atlas-shared-header')).borderRadius"),"12px")
+                        self.assertEqual(link.evaluate("el=>getComputedStyle(el.closest('.atlas-shared-header')).borderTopWidth"),"1px")
                         self.assertEqual(link.inner_text(),"Gezi Atlas\u0131")
                         self.assertEqual(link.evaluate("el=>el.href"),self.url)
                         self.assertIsNone(link.get_attribute('target'))
