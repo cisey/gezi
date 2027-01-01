@@ -1,6 +1,7 @@
 (() => {
   "use strict";
 
+  const PLACES_DATA_URL = "./data/yerler.json?v=20270101-spa-exclusion";
   const STORAGE_KEYS = {
     VOTES: "gezi_votes_v1",
     NAME: "gezi_user_name_v1",
@@ -2381,7 +2382,7 @@ ${folders}
     updateFriendsUI();
 
     try {
-      const res = await fetch("./data/yerler.json");
+      const res = await fetch(PLACES_DATA_URL);
       if (!res.ok) throw new Error("Veri yüklenemedi");
       const raw = await res.json();
       state.places = decoratePlaces(raw);
@@ -2412,7 +2413,7 @@ ${folders}
     }
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js", {updateViaCache: "none"}).then(reg => reg.update()).catch(() => {});
     }
   }
 
@@ -2444,7 +2445,7 @@ ${folders}
         let loadExtra = state.extraLoaded || state.filters.showHidden || state.filters.showUnimportantMounds ||
           Object.keys(state.votes).some(id => !state.placesById.has(id));
         let [main, extra, clusters] = await Promise.all([
-          fetchFreshArray("./data/yerler.json"),
+          fetchFreshArray(PLACES_DATA_URL),
           loadExtra ? fetchFreshArray("./data/yerler_diger.json") : Promise.resolve([]),
           fetchFreshArray("./data/kumeler.json")
         ]);

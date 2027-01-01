@@ -1105,9 +1105,9 @@ def main():
     if os.path.exists(aday_yol):
         with open(aday_yol, encoding="utf-8") as f:
             adaylar = json.load(f)
-    # User-reviewed exclusions: one duplicate tomb, one misclassified bridal shop.
+    # User-reviewed exclusions: one duplicate tomb, one misclassified bridal shop and a commercial customer-only spa.
     # Remove before automated duplicate merging so the canonical tomb cannot be hidden.
-    cikti = [k for k in cikti if k["id"] not in {"osm-way-331191334", "osm-node-11641266927"}]
+    cikti = [k for k in cikti if k["id"] not in {"osm-way-331191334", "osm-node-11641266927", "osm-way-429315897"}]
     incelenen_google, gp_n = google_puanlarini_isle(cikti, gp_veri, adaylar)
     cift_kayitlari_birlestir(cikti, gp_veri)
     kimlik_yolu = os.path.join(kok_dizin, "veri", "google_yer_kimlikleri.json")

@@ -12,6 +12,8 @@ BASE = Path(__file__).resolve().parents[1]
 class Handler(http.server.SimpleHTTPRequestHandler):
     changed = None
     fail = False
+    shell_marker = None
+    shell_requests = []
     def __init__(self,*args,**kwargs):
         super().__init__(*args,directory=str(BASE),**kwargs)
     def log_message(self,*args): pass
@@ -19,6 +21,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if not self.path.startswith("/gezi/"):
             self.send_error(404); return
         self.path = self.path[len("/gezi"):]
+        if self.path in ("/","/index.html") and Handler.shell_marker is not None:
+            body=(BASE/"index.html").read_bytes().replace(b"<title>", b'<meta name="test-shell" content="'+Handler.shell_marker.encode()+b'"><title>',1)
+            tag='"'+Handler.shell_marker+'"'
+            Handler.shell_requests.append((Handler.shell_marker,self.headers.get("Cache-Control")))
+            if self.headers.get("If-None-Match")==tag:
+                self.send_response(304); self.send_header("ETag",tag);self.send_header("Cache-Control","max-age=600");self.end_headers();return
+            self.send_response(200);self.send_header("Content-Type","text/html; charset=utf-8");self.send_header("Content-Length",str(len(body)));self.send_header("Cache-Control","max-age=600");self.send_header("ETag",tag);self.end_headers();self.wfile.write(body);return
         if self.path.split("?")[0] == "/data/yerler.json":
             if Handler.fail:
                 self.send_error(503); return
@@ -44,7 +53,7 @@ class BrowserAudit(unittest.TestCase):
     def tearDownClass(cls):
         cls.browser.close(); cls.p.stop(); cls.server.shutdown(); cls.server.server_close()
     def setUp(self):
-        Handler.changed = None; Handler.fail = False
+        Handler.changed = None; Handler.fail = False; Handler.shell_marker = None; Handler.shell_requests = []
         self.errors=[]; self.ctxs=[]
     def tearDown(self):
         for c in self.ctxs: c.close()
@@ -96,26 +105,26 @@ class BrowserAudit(unittest.TestCase):
         self.assertFalse(p.locator("#map").is_visible())
         p.locator("#desktopMapBtn").click()
         p.wait_for_timeout(500)
-        self.assertEqual(self.marker_weight(p),8797)
+        self.assertEqual(self.marker_weight(p),8796)
         p.set_viewport_size({"width":390,"height":844})
         p.locator("#viewMapBtn").click()
         p.wait_for_timeout(700)
-        self.assertEqual(self.marker_weight(p),8797)
+        self.assertEqual(self.marker_weight(p),8796)
         p.set_viewport_size({"width":1366,"height":768})
         p.wait_for_timeout(700)
         if not p.locator("#map").is_visible():
             p.locator("#desktopMapBtn").click()
             p.wait_for_timeout(700)
-        self.assertEqual(self.marker_weight(p),8797)
+        self.assertEqual(self.marker_weight(p),8796)
         for _ in range(3):
             p.locator(".leaflet-control-zoom-in").click()
             p.wait_for_timeout(750)
         p.wait_for_timeout(800)
         zoomed = self.marker_weight(p)
-        self.assertLess(zoomed,8797)
+        self.assertLess(zoomed,8796)
         p.set_viewport_size({"width":1300,"height":740})
         p.wait_for_timeout(1000)
-        self.assertLess(self.marker_weight(p),8797)
+        self.assertLess(self.marker_weight(p),8796)
     def test_g08_guide_category_remains(self):
         p,_=self.page()
         p.goto(self.url+"rehberler/Ankara.html")
@@ -157,7 +166,7 @@ class BrowserAudit(unittest.TestCase):
         self.assertEqual(self.count(p),323)
         p.locator("#ilSelect").select_option("")
         self.assertFalse(p.locator("#activeFilterChips").is_visible())
-        self.assertEqual(self.count(p),8797)
+        self.assertEqual(self.count(p),8796)
         p.locator(".more-btn").click()
         p.evaluate("window.scrollTo(0,800)")
         self.assertGreater(p.evaluate("window.scrollY"),0)
@@ -323,6 +332,27 @@ class BrowserAudit(unittest.TestCase):
                     self.assertAlmostEqual(values[name]["x"]+values[name]["w"]/2,values["f"]["x"]+values["f"]["w"]/2,delta=2)
                 self.assertEqual(values["layout"],"desktop" if forced or not mobile else "mobile")
 
+    def test_navigation_revalidates_warm_http_cache_after_reopen(self):
+        # No Playwright routing here: routing disables the actual browser HTTP cache.
+        Handler.shell_marker="old"
+        ctx=self.browser.new_context(viewport={"width":390,"height":844},has_touch=True,is_mobile=True)
+        self.ctxs.append(ctx)
+        p=ctx.new_page()
+        cdp=ctx.new_cdp_session(p);cdp.send("Network.enable");cdp.send("Network.setBlockedURLs",{"urls":["https://*"]})
+        p.goto(self.url);p.locator(".place-item").first.wait_for()
+        p.wait_for_function("!!navigator.serviceWorker.controller")
+        self.assertEqual(p.locator('meta[name="test-shell"]').get_attribute("content"),"old")
+        Handler.shell_marker="new";Handler.shell_requests=[]
+        other=ctx.new_page();p.close()
+        cdp=ctx.new_cdp_session(other);cdp.send("Network.enable");cdp.send("Network.setBlockedURLs",{"urls":["https://*"]})
+        other.goto(self.url);other.locator(".place-item").first.wait_for()
+        self.assertEqual(other.locator('meta[name="test-shell"]').get_attribute("content"),"new")
+        self.assertTrue(any(v=="new" and cc in ("no-cache","max-age=0") for v,cc in Handler.shell_requests),Handler.shell_requests)
+        self.assertEqual(other.locator("#ilSelect").input_value(),"Gaziantep")
+        ctx.set_offline(True)
+        other.reload();other.locator(".place-item").first.wait_for()
+        self.assertEqual(other.locator('meta[name="test-shell"]').get_attribute("content"),"new")
+
     def test_gaziantep_default_and_explicit_location_persistence(self):
         p,ctx=self.page(seed_all=False)
         self.assertEqual(p.locator("#ilSelect").input_value(),"Gaziantep")
@@ -341,7 +371,7 @@ class BrowserAudit(unittest.TestCase):
         p.locator("#ilSelect").select_option("")
         p.reload();p.wait_for_selector(".place-item")
         self.assertEqual(p.locator("#ilSelect").input_value(),"")
-        self.assertEqual(self.count(p),8797)
+        self.assertEqual(self.count(p),8796)
         ctx.grant_permissions(["geolocation"])
         ctx.set_geolocation({"latitude":39.9334,"longitude":32.8597})
         p.reload();p.wait_for_selector(".place-item");p.wait_for_timeout(300)
@@ -365,7 +395,7 @@ class BrowserAudit(unittest.TestCase):
             self.assertEqual(self.count(p),1)
             self.assertEqual(favorite.get_attribute("aria-pressed"),"true")
             favorite.click()
-            self.assertEqual(self.count(p),8797)
+            self.assertEqual(self.count(p),8796)
             self.assertEqual(favorite.get_attribute("aria-pressed"),"false")
             self.assertEqual(p.evaluate("JSON.parse(localStorage.getItem('gezi_votes_v1'))"),{'9016':'g','1':'b','2':'x'})
             self.assertTrue(p.evaluate("window.__GEZI_APP__.getState().places.find(x=>x.id==='9016').donem === 'Osmanlı'"))
@@ -378,7 +408,7 @@ class BrowserAudit(unittest.TestCase):
         }""")
         p.reload()
         p.wait_for_selector(".place-item")
-        p.wait_for_function("window.__GEZI_APP__.getState().places.length===8797")
+        p.wait_for_function("window.__GEZI_APP__.getState().places.length===8796")
         self.assertEqual(p.evaluate("JSON.parse(localStorage.getItem('gezi_votes_v1'))"),{'9016':'g','1':'b'})
         self.assertEqual(p.evaluate("JSON.parse(localStorage.getItem('gezi_friends_v1'))[0].g"),['9016'])
         p.locator("#searchInput").fill("Fatih Sultan Mehmet Türbesi")
@@ -386,6 +416,9 @@ class BrowserAudit(unittest.TestCase):
         self.assertEqual(self.count(p),1)
         self.assertIn("681",p.locator(".place-item").first.inner_text())
         p.locator("#searchInput").fill("gelinlik")
+        p.wait_for_timeout(400)
+        self.assertEqual(self.count(p),0)
+        p.locator("#searchInput").fill("SPA & Wellness")
         p.wait_for_timeout(400)
         self.assertEqual(self.count(p),0)
         p.locator("#searchInput").fill("")
@@ -399,7 +432,7 @@ class BrowserAudit(unittest.TestCase):
         ctx.set_offline(True)
         p.reload()
         p.wait_for_selector(".place-item",timeout=15000)
-        self.assertEqual(self.count(p),8797)
+        self.assertEqual(self.count(p),8796)
         res=p.goto(self.url+"rehberler/Ankara.html")
         self.assertEqual(res.status,503)
         self.assertEqual(p.title(),"Çevrimdışı")
