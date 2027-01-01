@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="./vendor/leaflet.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.Default.css">
-  <link rel="stylesheet" href="./style.css?v=20270101-atlas-drawer">
+  <link rel="stylesheet" href="./style.css?v=20270101-compact-preview">
 <script>
 (function(){
 const key="gezi-atlasi-layout-v1", mq=matchMedia("(min-width: 768px)");
@@ -59,67 +59,33 @@ apply();
     <aside id="panel" class="panel" aria-label="Gezilecek yerler">
       <header class="app-header">
         <div class="desktop-brand">
-          <span aria-hidden="true">🗺️</span>
+          <button id="openNavBtn" type="button" class="btn-icon-pill btn-menu-toggle" aria-label="Menü ve rehberler" aria-controls="navDrawer" aria-expanded="false" title="Menü ve rehberler"><span aria-hidden="true">☰</span><span id="friendsBadge" class="badge hidden">0</span></button>
           <strong>Gezi Atlası</strong>
+          <select id="ilSelect" class="loc-select" aria-label="İl seç">
+            <option value="">Tüm Türkiye</option>
+          </select>
           <button id="atlasThemeToggle" type="button" class="atlas-theme-toggle" aria-label="Koyu temaya geç" aria-pressed="false">&#9789;</button>
         </div>
-
-        <!-- 1. Satır: Menü + Arama + Süz + ⋯ Menü -->
         <div class="search-bar-row">
-          <button id="openNavBtn" type="button" class="btn-icon-pill btn-menu-toggle" aria-label="Menü ve rehberler" aria-controls="navDrawer" aria-expanded="false" title="Menü ve Rehberler">
-            <span aria-hidden="true">☰</span>
-          </button>
           <div class="search-input-wrap">
             <span class="search-icon" aria-hidden="true">🔍</span>
             <input id="searchInput" type="search" placeholder="Yer veya şehir ara..." autocomplete="off" enterkeyhint="search">
             <button id="clearSearchBtn" type="button" class="icon-clear hidden" aria-label="Aramayı temizle">✕</button>
           </div>
-          <button id="toggleFiltersBtn" type="button" class="btn-icon-pill" aria-label="Süzgeçler" title="Süzgeçler">
-            <span aria-hidden="true">🎛️</span>
-            <span class="btn-icon-label">Süz</span>
-            <span id="activeFilterBadge" class="badge hidden">0</span>
+          <button id="toggleFiltersBtn" type="button" class="btn-icon-pill compact-label" aria-label="Filtreler" title="Filtreler">
+            Filtre<span id="activeFilterBadge" class="badge hidden">0</span>
           </button>
-          <div class="header-actions">
-            <button id="moreBtn" type="button" class="btn-icon-pill" aria-label="Diğer araçlar" aria-expanded="false" title="Plan, Birlikte, Paylaş">
-              <span>⋯</span>
-              <span id="friendsBadge" class="badge hidden">0</span>
-            </button>
-            <div id="moreMenu" class="more-menu hidden" role="menu">
-              <button id="openPlanBtn" type="button" class="menu-item" role="menuitem">🗓️ Günlük Plan &amp; Aktar</button>
-              <button id="openOrtakBtn" type="button" class="menu-item" role="menuitem">
-                👥 Birlikte <span id="friendsMenuBadge" class="badge hidden">0</span>
-              </button>
-              <a href="./rehberler/" class="menu-item" role="menuitem" style="text-decoration:none">📚 İl &amp; İlçe Rehberleri</a>
-              <hr class="menu-sep">
-              <button id="shareBtn" type="button" class="menu-item" role="menuitem">📤 Seçimlerimi Paylaş</button>
-              <button id="importBtn" type="button" class="menu-item" role="menuitem">➕ Arkadaş Kodu Ekle</button>
-              <button id="editNameBtn" type="button" class="menu-item" role="menuitem">
-                👤 Adım: <span id="userNameDisplay">Gezgin</span>
-              </button>
-            </div>
+          <div class="mobile-view-switch" role="group" aria-label="Görünüm seçimi">
+            <button id="viewListBtn" type="button" class="seg-btn active" aria-pressed="true">Liste</button>
+            <button id="viewMapBtn" type="button" class="seg-btn" aria-pressed="false">Harita</button>
           </div>
         </div>
-
-        <!-- 2. Satır: Sabit İl & İlçe Seçici -->
-        <div class="loc-row">
-          <select id="ilSelect" class="loc-select" aria-label="İl seç">
-            <option value="">🗺️ Tüm Türkiye</option>
-          </select>
+        <div class="compact-filters" role="region" aria-label="Hızlı filtreler">
           <select id="ilceSelect" class="loc-select" aria-label="İlçe seç" disabled>
-            <option value="">İlçe (önce il seç)</option>
+            <option value="">İlçe</option>
           </select>
-        </div>
-
-        <div id="desktopMapSlot" class="desktop-map-slot"></div>
-
-        <!-- 3. Satır: Yatay Kaydırılabilir Tek Şerit Hızlı Kontroller -->
-        <div class="quick-strip" role="region" aria-label="Hızlı süzgeçler">
-          <select id="sortSelect" class="pill-select" aria-label="Sıralama">
-            <option value="puan">⭐ En Yüksek Puan</option>
-            <option value="oy">💬 En Çok Yorum</option>
-            <option value="yakin">📍 En Yakın</option>
-          </select>
-          <button id="nearbyBtn" type="button" class="pill">📍 Yakınımda</button>
+          <button id="nearbyBtn" type="button" class="pill">Yakınımda</button>
+          <button id="favQuickBtn" type="button" class="pill">Favoriler (<span id="cntG">0</span>)</button>
           <select id="radiusSelect" class="pill-select hidden" aria-label="Mesafe sınırı">
             <option value="5">5 km</option>
             <option value="15">15 km</option>
@@ -128,45 +94,25 @@ apply();
             <option value="0">Tümü</option>
           </select>
           <button id="clearNearbyBtn" type="button" class="pill pill-clear hidden" aria-label="Konum sıralamasını kapat">Konum ✕</button>
-          <button id="favQuickBtn" type="button" class="pill">⭐ Beğendiklerim (<span id="cntG">0</span>)</button>
-          <button id="muzekartQuickBtn" type="button" class="pill">🎫 Müzekart</button>
-          <button id="kumeBtn" type="button" class="pill">🚶 Kümeler</button>
-          <a href="./rehberler/" class="pill" style="text-decoration:none">📚 Rehberler</a>
-          <span class="strip-sep" aria-hidden="true"></span>
-          <button type="button" class="pill" data-qgroup="Arkeoloji">🏛️ Arkeoloji</button>
-          <button type="button" class="pill" data-qgroup="Müze">🏺 Müze</button>
-          <button type="button" class="pill" data-qgroup="Kale ve Savunma">🏰 Kale</button>
-          <button type="button" class="pill" data-qgroup="Dini ve Mezar">🕌 Dini</button>
-          <button type="button" class="pill" data-qgroup="Tarihi Yapı ve Çarşı">🏪 Tarihi Yapı</button>
-          <button type="button" class="pill" data-qgroup="Doğa">🌿 Doğa</button>
         </div>
-
         <div id="activeFilterChips" class="active-filter-chips" role="group" aria-label="Seçili filtreler" hidden></div>
-
-        <!-- İnce Durum & Aktif Küme Şeridi -->
         <div id="kumeBanner" class="kume-banner hidden">
           <span id="kumeBannerText"></span>
-          <button id="kumeClearBtn" type="button" class="link-btn">✕ Kapat</button>
+          <button id="kumeClearBtn" type="button" class="link-btn">Kapat</button>
         </div>
-
+        <div id="desktopMapSlot" class="desktop-map-slot"></div>
         <div class="list-meta-bar">
           <div class="list-meta-left">
             <span id="listSummary">Yükleniyor...</span>
+            <span id="sortHint">· Puana göre</span>
             <span id="nearbyMsg" class="nearby-msg"></span>
             <button id="clearFiltersInlineBtn" type="button" class="link-btn hidden">Sıfırla</button>
-          </div>
-          <div class="mobile-view-switch" role="group" aria-label="Görünüm seçimi">
-            <button id="viewListBtn" type="button" class="seg-btn active">📋 Liste</button>
-            <button id="viewMapBtn" type="button" class="seg-btn">🗺️ Harita</button>
           </div>
         </div>
       </header>
 
       <div id="pull-refresh-status" class="pull-refresh-status" role="status" aria-live="polite" hidden></div><ul id="placeList" class="place-list"></ul>
 
-      <footer class="app-footer">
-        Veri: Wikidata, Vikipedi, OpenStreetMap, <a href="./kultur-portali.html">Kültür Portalı</a>. · <span class="project-footer-links"><a href="https://cisey.github.io/">Projeler</a> · <a href="https://github.com/cisey/gezi">GitHub</a></span>
-      </footer>
     </aside>
 
     <!-- Harita Alanı -->
@@ -203,10 +149,13 @@ apply();
 
         <div class="nav-section-label">Araçlar</div>
         <div class="nav-quick-grid">
-          <button type="button" class="nav-quick-btn" data-nav-action="plan">🗓️ Günlük Plan</button>
-          <button type="button" class="nav-quick-btn" data-nav-action="ortak">👥 Birlikte</button>
-          <button type="button" class="nav-quick-btn" data-nav-action="kume">🚶 Kümeler</button>
-          <button type="button" class="nav-quick-btn" data-nav-action="share">📤 Paylaş</button>
+          <button id="openPlanBtn" type="button" class="nav-quick-btn" data-nav-action="plan">Günlük Plan / Aktar</button>
+          <button id="openOrtakBtn" type="button" class="nav-quick-btn" data-nav-action="ortak">Birlikte <span id="friendsMenuBadge" class="badge hidden">0</span></button>
+          <button id="kumeBtn" type="button" class="nav-quick-btn" data-nav-action="kume">Kümeler</button>
+          <button id="shareBtn" type="button" class="nav-quick-btn" data-nav-action="share">Paylaş</button>
+          <button id="importBtn" type="button" class="nav-quick-btn" data-nav-action="import">Arkadaş kodu ekle</button>
+          <button id="editNameBtn" type="button" class="nav-quick-btn" data-nav-action="name">Adım: <span id="userNameDisplay">Gezgin</span></button>
+          <a href="./kultur-portali.html" class="nav-quick-btn">Kültür Portalı</a>
         </div>
 
         <div class="nav-section-label">İl &amp; İlçe Rehberleri</div>
@@ -284,6 +233,15 @@ apply();
             <button type="button" class="chip" data-together="min2_star">En az 2 kişi ⭐</button>
             <button type="button" class="chip" data-together="no_x">Kimsenin ✖ vermediği</button>
           </div>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="sortSelect">Sıralama</label>
+          <select id="sortSelect" class="select-md" aria-label="Sıralama">
+            <option value="puan">⭐ En Yüksek Puan</option>
+            <option value="oy">💬 En Çok Yorum</option>
+            <option value="yakin">📍 En Yakın</option>
+          </select>
         </div>
 
         <div class="filter-group">
@@ -484,7 +442,16 @@ apply();
 
   <script src="./vendor/leaflet.js"></script>
   <script src="./vendor/leaflet.markercluster.js"></script>
-  <script src="./app.js?v=20270101-safe-links"></script>
-<footer class="layout-footer"><span>Görünüm</span><div class="layout-switch" role="group" aria-label="Ekran düzeni"><button type="button" data-layout="mobile">Mobil</button><button type="button" data-layout="desktop">Masaüstü</button></div></footer>
+  <script src="./app.js?v=20270101-compact-preview"></script>
+<footer class="layout-footer">
+  <div class="footer-resources">
+    <details class="footer-sources">
+      <summary>Kaynaklar</summary>
+      <div>Veri: Wikidata, Vikipedi, OpenStreetMap, <a href="./kultur-portali.html">Kültür Portalı</a>.</div>
+    </details>
+    <a href="https://cisey.github.io/">Projeler</a><a href="https://github.com/cisey/gezi">GitHub</a>
+  </div>
+  <div class="layout-switch" role="group" aria-label="Ekran düzeni"><button type="button" data-layout="mobile">Mobil</button><button type="button" data-layout="desktop">Masaüstü</button></div>
+</footer>
 </body>
 </html>

@@ -488,8 +488,14 @@
     shell.classList.toggle("view-list", state.mobileView !== "map");
     const listBtn = document.getElementById("viewListBtn");
     const mapBtn = document.getElementById("viewMapBtn");
-    if (listBtn) listBtn.classList.toggle("active", state.mobileView !== "map");
-    if (mapBtn) mapBtn.classList.toggle("active", state.mobileView === "map");
+    if (listBtn) {
+      listBtn.classList.toggle("active", state.mobileView !== "map");
+      listBtn.setAttribute("aria-pressed", String(state.mobileView !== "map"));
+    }
+    if (mapBtn) {
+      mapBtn.classList.toggle("active", state.mobileView === "map");
+      mapBtn.setAttribute("aria-pressed", String(state.mobileView === "map"));
+    }
     if (state.mobileView === "map" && map) {
       setTimeout(() => {
         if (state.mobileView !== "map") return;
@@ -566,17 +572,14 @@
 
   function syncQuickStripState() {
     document.getElementById("favQuickBtn").classList.toggle("active", state.filters.status === "g");
-    document.getElementById("muzekartQuickBtn").classList.toggle("active", state.filters.onlyMuzekart);
     document.getElementById("onlyMuzekart").checked = state.filters.onlyMuzekart;
     document.getElementById("nearbyBtn").classList.toggle("active", state.nearby.active);
     document.getElementById("kumeBtn").classList.toggle("active", Boolean(state.kumeSet));
     const sortSel = document.getElementById("sortSelect");
     if (sortSel.value !== state.filters.sort) sortSel.value = state.filters.sort;
     sortSel.classList.toggle("active", state.filters.sort !== "puan");
+    document.getElementById("sortHint").textContent = "· " + ({puan:"Puana göre",oy:"Yoruma göre",yakin:"En yakın"}[state.filters.sort] || "Puana göre");
 
-    document.querySelectorAll(".quick-strip [data-qgroup]").forEach((btn) => {
-      btn.classList.toggle("active", state.filters.groups.has(btn.dataset.qgroup));
-    });
     document.querySelectorAll("#filterStatusPills [data-status]").forEach((btn) => {
       btn.classList.toggle("active", state.filters.status === btn.dataset.status);
     });
@@ -595,7 +598,9 @@
       '<option value="">🗺️ Tüm Türkiye</option>' +
       iller.map(([il, n]) => `<option value="${escapeHtml(il)}">${escapeHtml(il)} (${n})</option>`).join("");
 
-    document.getElementById("ilSelect").innerHTML = optsHtml;
+    // The header needs a compact label; detailed province counts remain in Filters.
+    document.getElementById("ilSelect").innerHTML = '<option value="">Tüm Türkiye</option>' +
+      iller.map(([il]) => `<option value="${escapeHtml(il)}">${escapeHtml(il)}</option>`).join("");
     document.getElementById("filterCitySelect").innerHTML = optsHtml;
   }
 
@@ -607,9 +612,9 @@
     const quickDist = document.getElementById("ilceSelect");
     const modalDist = document.getElementById("filterDistrictSelect");
     if (!city) {
-      quickDist.innerHTML = '<option value="">İlçe (önce il seç)</option>';
+      quickDist.innerHTML = '<option value="">İlçe</option>';
       quickDist.disabled = true;
-      modalDist.innerHTML = '<option value="">İlçe (önce il seç)</option>';
+      modalDist.innerHTML = '<option value="">İlçe</option>';
       modalDist.disabled = true;
       return;
     }
@@ -645,6 +650,7 @@
     const ilSelect = document.getElementById("ilSelect");
     const filterCity = document.getElementById("filterCitySelect");
     if (ilSelect.value !== selectedCity) ilSelect.value = selectedCity;
+    ilSelect.title = selectedCity || "Tüm Türkiye";
     if (filterCity.value !== selectedCity) filterCity.value = selectedCity;
     ilSelect.classList.toggle("active", Boolean(selectedCity));
 
@@ -1968,18 +1974,6 @@ ${folders}
       state.filters.status = state.filters.status === "g" ? "all" : "g";
       applyFiltersAndRender();
     });
-    document.getElementById("muzekartQuickBtn").addEventListener("click", () => {
-      state.filters.onlyMuzekart = !state.filters.onlyMuzekart;
-      applyFiltersAndRender();
-    });
-    document.querySelectorAll(".quick-strip [data-qgroup]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const g = btn.dataset.qgroup;
-        if (state.filters.groups.has(g)) state.filters.groups.delete(g);
-        else state.filters.groups.add(g);
-        applyFiltersAndRender();
-      });
-    });
 
     // Süzgeç çekmecesi modalı
     const filtersModal = document.getElementById("filtersModal");
@@ -2251,38 +2245,7 @@ ${folders}
         renderNavGuideList(navGuideSearch ? navGuideSearch.value : "");
       });
     }
-    document.querySelectorAll("[data-nav-action]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const act = btn.dataset.navAction;
-        closeNavDrawer();
-        const triggerMap = {
-          plan: "openPlanBtn",
-          ortak: "openOrtakBtn",
-          kume: "kumeBtn",
-          share: "shareBtn",
-        };
-        const targetBtn = document.getElementById(triggerMap[act]);
-        if (targetBtn) targetBtn.click();
-      });
-    });
-
-    // ⋯ Taşma Menüsü ve İkincil Modallar
-    const moreBtn = document.getElementById("moreBtn");
-    const moreMenu = document.getElementById("moreMenu");
-    moreBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const willShow = moreMenu.classList.contains("hidden");
-      moreMenu.classList.toggle("hidden", !willShow);
-      moreBtn.setAttribute("aria-expanded", willShow ? "true" : "false");
-    });
-    moreMenu.addEventListener("click", () => {
-      moreMenu.classList.add("hidden");
-      moreBtn.setAttribute("aria-expanded", "false");
-    });
-    document.addEventListener("click", () => {
-      moreMenu.classList.add("hidden");
-      moreBtn.setAttribute("aria-expanded", "false");
-    });
+    document.querySelectorAll("[data-nav-action]").forEach((btn) => btn.addEventListener("click", closeNavDrawer));
 
     document.getElementById("openPlanBtn").addEventListener("click", () => {
       renderPlanTab();
