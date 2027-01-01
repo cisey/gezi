@@ -12,8 +12,8 @@
   <link rel="stylesheet" href="./vendor/MarkerCluster.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.Default.css">
   <link rel="stylesheet" href="./style.css?v=20270101-atlas-shell">
-  <link rel="stylesheet" href="./atlas-shell.css?v=20270101-rounded-header" data-atlas-shell-css>
-  <script src="./atlas-shell.js?v=20270101-rounded-header"></script>
+  <link rel="stylesheet" href="./atlas-shell.css?v=20270101-compact-rating" data-atlas-shell-css>
+  <script src="./atlas-shell.js?v=20270101-compact-rating"></script>
 <script>
 (function(){
 const key="gezi-atlasi-layout-v1", mq=matchMedia("(min-width: 768px)");
@@ -137,6 +137,7 @@ apply();
             <span id="listSummary">Yükleniyor...</span>
             <span id="sortHint">· Puana göre</span>
             <span id="nearbyMsg" class="nearby-msg"></span>
+            <span class="archive-rating-note">· Puan/oy: Google Haritalar arşivi (tarih belirsiz).</span>
             <button id="clearFiltersInlineBtn" type="button" class="link-btn hidden">Sıfırla</button>
           </div>
         </div>
@@ -466,11 +467,11 @@ apply();
 
   <script src="./vendor/leaflet.js"></script>
   <script src="./vendor/leaflet.markercluster.js"></script>
-  <script src="./app.js?v=20270101-navigation-freshness"></script>
+  <script src="./app.js?v=20270101-compact-rating"></script>
 <footer class="layout-footer">
   <div class="footer-resources">
     <div class="footer-sources">
-      <div>Veri: Wikidata, Vikipedi, OpenStreetMap, <a href="./kultur-portali.html">Kültür Portalı</a>.</div>
+      <div>Veri: Wikidata, Vikipedi, OpenStreetMap, <a href="./kultur-portali.html">Kültür Portalı</a>. <span title="Google Haritalar puanı ve yorum sayısı arşivi; edinim tarihi doğrulanmadı.">Puan/oy: Google Haritalar arşivi.</span></div>
     </div>
     <div class="footer-project-links"><a href="https://cisey.github.io/">Projeler</a><span aria-hidden="true">·</span><a href="https://github.com/cisey/gezi">GitHub</a></div>
   </div>

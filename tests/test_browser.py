@@ -84,7 +84,8 @@ class BrowserAudit(unittest.TestCase):
             with self.subTest(w=w,h=h):
                 p,_=self.page(w,h)
                 self.assertTrue(p.locator(".place-item").first.is_visible())
-                self.assertIn("Arşiv ★",p.locator(".place-item").first.inner_text())
+                self.assertRegex(p.locator(".place-item .g-rating-tag").first.inner_text(),r"^★ [0-9],[0-9] \([0-9.]+ oy\)$")
+                self.assertEqual(p.locator(".archive-rating-note").count(),1)
                 p.locator(".place-item").first.scroll_into_view_if_needed()
                 self.assertTrue(p.locator(".place-item").first.evaluate("""el=>{let r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}"""))
                 self.assertTrue(p.evaluate("document.documentElement.scrollWidth<=innerWidth"))
@@ -273,6 +274,29 @@ class BrowserAudit(unittest.TestCase):
                 p.locator("#closeNavBtn").click()
                 self.assertEqual(p.locator("#navDrawer").get_attribute("aria-hidden"),"true")
                 p.locator("#navDrawer").wait_for(state="hidden", timeout=5000)
+
+    def test_archive_rating_compact_exact_count(self):
+        for w,h in [(320,720),(390,844),(1366,768)]:
+            p,_=self.page(w,h)
+            for theme in ("light","dark"):
+                if theme=="dark": p.locator('.atlas-theme-toggle').first.click()
+                p.locator('#ilSelect').select_option('Ankara')
+                p.locator('.place-item .g-rating-tag').first.wait_for()
+                card=p.locator('.place-item').filter(has=p.locator('.g-rating-tag')).first
+                badge=card.locator('.g-rating-tag');label=badge.inner_text()
+                self.assertRegex(label,r"^★ [0-9],[0-9] \([0-9.]+ oy\)$")
+                self.assertIn('Arşiv',badge.get_attribute('title'))
+                self.assertEqual(p.locator('.archive-rating-note').count(),1)
+                card.locator('.place-item-title').click()
+                chip=p.locator('.g-rating-chip');chip.wait_for();self.assertEqual(chip.inner_text(),label)
+                self.assertIn('Arşiv',chip.get_attribute('title'))
+                p.goto(self.url+'rehberler/Ankara-Altindag.html')
+                p.locator('.atlas-guide-shell #list .pt b').first.wait_for()
+                self.assertEqual(p.locator('.archive-guide-note').count(),1)
+                self.assertRegex(p.locator('#list .pt b[title]').first.inner_text(),r"^★ [0-9],[0-9]$")
+                self.assertRegex(p.locator('#list .pt small[title]').first.inner_text(),r"^\([0-9.]+ oy\)$")
+                self.assertFalse(p.evaluate('document.documentElement.scrollWidth>innerWidth'))
+                p.goto(self.url);p.locator('.place-item').first.wait_for()
 
     def test_atlas_title_links_to_canonical_home(self):
         for w,h in [(390,844),(1366,768)]:
