@@ -208,9 +208,7 @@
   }
 
   function formatReviewCount(n) {
-    const num = Number(n || 0);
-    if (num >= 1000) return `${(num / 1000).toFixed(1).replace(".", ",")} B`;
-    return String(num);
+    return Number.isSafeInteger(n) && n > 0 ? n.toLocaleString("tr-TR") + " oy" : "";
   }
 
   // Uygulama Durumu
@@ -855,7 +853,7 @@
     const mzTag = place.muzekart === "evet" ? `<span class="mzk-tag" title="Müzekart geçerli">🎫</span>` : "";
 
     const gRatingTag = place.google_puan
-      ? `<span class="g-rating-tag" title="Arşiv Google Haritalar puanı; edinim tarihi doğrulanmadı">Arşiv ★ ${place.google_puan.toFixed(1).replace(".", ",")} (${formatReviewCount(place.google_oy)})</span>`
+      ? `<span class="g-rating-tag" title="Arşiv Google Haritalar puanı; edinim tarihi doğrulanmadı">★ ${place.google_puan.toFixed(1).replace(".", ",")}${formatReviewCount(place.google_oy) ? ` (${formatReviewCount(place.google_oy)})` : ""}</span>`
       : "";
 
     const distTag =
@@ -1182,7 +1180,7 @@
 
     const body = document.getElementById("detailBody");
     const gRatingChip = place.google_puan
-      ? `<span class="meta-chip g-rating-chip">★ ${place.google_puan.toFixed(1).replace(".", ",")} · ${Number(place.google_oy || 0).toLocaleString("tr-TR")} Google yorumu</span>`
+      ? `<span class="meta-chip g-rating-chip" title="Arşiv Google Haritalar puanı; edinim tarihi doğrulanmadı">★ ${place.google_puan.toFixed(1).replace(".", ",")}${formatReviewCount(place.google_oy) ? ` (${formatReviewCount(place.google_oy)})` : ""}</span>`
       : "";
     body.innerHTML = `
       ${hatayWarn}

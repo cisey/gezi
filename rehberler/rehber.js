@@ -2,13 +2,14 @@
   "use strict";
   // Shared Atlas chrome; existing generated guides need no data or HTML rewrite.
   const shellScript = document.createElement("script");
-  shellScript.src = new URL("../atlas-shell.js?v=20270101-rounded-header", document.currentScript.src).href;
+  shellScript.src = new URL("../atlas-shell.js?v=20270101-compact-rating", document.currentScript.src).href;
   document.head.append(shellScript);
 
 
   // Already published province/district guides share this script. Future guides
   // get the same links from the generator without requiring JavaScript.
   const footer = document.querySelector("footer.foot");
+  if(footer){const archiveSource=document.createElement("p");archiveSource.textContent="Google Haritalar puanları ve yorum sayıları arşivdir; edinim tarihi doğrulanmadı.";footer.append(archiveSource);}
   if (footer && !footer.querySelector(".project-footer-links")) {
     const links = document.createElement("span");
     links.className = "project-footer-links";
@@ -47,6 +48,7 @@
   const tabs = $("tabs");
   const chips = $("chips");
   const list = $("list");
+  const archiveNote=document.createElement("p");archiveNote.className="archive-guide-note";archiveNote.textContent="Puan ve oylar arşiv verisidir.";list.before(archiveNote);
   const mapEl = $("map");
   const yerSayisi = $("yerSayisi");
   const q = $("q");
@@ -127,10 +129,7 @@
   }
 
   function formatOy(n) {
-    const num = Number(n || 0);
-    if (num >= 10000) return `${Math.round(num / 100) / 10} B oy`.replace(".", ",");
-    if (num >= 1000) return `${(num / 1000).toFixed(1).replace(".", ",")} B oy`;
-    return `${num} oy`;
+    return Number.isSafeInteger(n) && n > 0 ? n.toLocaleString("tr-TR") + " oy" : "";
   }
 
   function formatPuan(p) {
@@ -251,7 +250,7 @@
   function satir(x) {
     const meta = GRUP_META[x.g] || GRUP_META["Diğer"];
     const puanHtml = x.p
-      ? `<b title="Arşiv Google puanı; edinim tarihi doğrulanmadı">Arşiv ★ ${formatPuan(x.p)}</b><small>${esc(formatOy(x.y))}</small>`
+      ? `<b title="Arşiv Google Haritalar puanı; edinim tarihi doğrulanmadı">★ ${formatPuan(x.p)}</b>${formatOy(x.y)?`<small title="Arşiv Google Haritalar yorum sayısı">(${esc(formatOy(x.y))})</small>`:""}`
       : `<b class="bos">—</b><small>puansız</small>`;
 
     const imgHtml = x.img
@@ -343,7 +342,7 @@
 
     const isaretler = pts.map((x) => {
       const meta = GRUP_META[x.g] || GRUP_META["Diğer"];
-      const puanStr = x.p ? `⭐ ${formatPuan(x.p)} · ${formatOy(x.y)}` : "Puan yok";
+      const puanStr = x.p ? `★ ${formatPuan(x.p)}${formatOy(x.y)?` (${formatOy(x.y)})`:""} — arşiv` : "Puan yok";
       const wikiStr = x.w ? ` · <a href="${esc(x.w)}" target="_blank" rel="noopener noreferrer">Vikipedi</a>` : "";
       return L.circleMarker([x.la, x.lo], {
         radius: 7,
@@ -519,7 +518,7 @@
       (secilen.length
         ? secilen
             .map((x) => {
-              const pMetin = x.p ? ` · ⭐ ${formatPuan(x.p)} · ${formatOy(x.y)}` : "";
+              const pMetin = x.p ? ` · ★ ${formatPuan(x.p)}${formatOy(x.y)?` (${formatOy(x.y)})`:""}` : "";
               const label = `${esc(x.n)}${x.mz ? " 🎫" : ""}<small>${esc(x.t)}${x.d ? " · " + esc(x.d) : ""}${esc(pMetin)}</small>`;
               return x.l ? `<a class="ny" href="${esc(x.l)}" target="_blank" rel="noopener noreferrer">${label}</a>` : `<span class="ny">${label}</span>`;
             })

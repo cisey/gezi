@@ -1,4 +1,4 @@
-const CACHE_SURUMU = "v185-rounded-header";
+const CACHE_SURUMU = "v186-compact-rating";
 const CACHE_ADI = `cisey-gezi-pages-${CACHE_SURUMU}`;
 
 const ONBELLEK_DOSYALARI = [
@@ -7,13 +7,13 @@ const ONBELLEK_DOSYALARI = [
   "./style.css",
   "./app.js",
   "./style.css?v=20270101-atlas-shell",
-  "./app.js?v=20270101-navigation-freshness",
+  "./app.js?v=20270101-compact-rating",
   "./manifest.webmanifest",
   "./favicon.svg",
   "./atlas-icon-192.png",
   "./atlas-icon-512.png",
-  "./atlas-shell.js?v=20270101-rounded-header",
-  "./atlas-shell.css?v=20270101-rounded-header",
+  "./atlas-shell.js?v=20270101-compact-rating",
+  "./atlas-shell.css?v=20270101-compact-rating",
   "./data/yerler.json?v=20270101-spa-exclusion",
   "./data/kumeler.json",
   "./vendor/leaflet.css",
@@ -31,11 +31,12 @@ self.addEventListener("install", (event) => {
     const places = await cache.match("./data/yerler.json?v=20270101-spa-exclusion");
     if (places) await cache.put("./data/yerler.json", places);
     for (const file of ["atlas-shell.js","atlas-shell.css"]) {
-      const response = await cache.match("./" + file + "?v=20270101-rounded-header");
+      const response = await cache.match("./" + file + "?v=20270101-compact-rating");
       if (response) {
         await cache.put("./" + file, response.clone());
         await cache.put("./" + file + "?v=20270101-guide-responsive", response.clone());
-        await cache.put("./" + file + "?v=20270101-title-home", response);
+        await cache.put("./" + file + "?v=20270101-title-home", response.clone());
+        await cache.put("./" + file + "?v=20270101-rounded-header", response);
       }
     }
   })());
