@@ -1,4 +1,6 @@
 {
+  "id": "./",
+  "scope": "./",
   "name": "Gezi Atlası",
   "short_name": "Gezi Atlası",
   "description": "Türkiye'deki gezilecek yerleri süzün, yakınınızdakileri bulun, arkadaşlarınızla ortak seçim yapın ve rota planlayın.",
@@ -8,6 +10,18 @@
   "theme_color": "#f4f6f9",
   "lang": "tr",
   "icons": [
+    {
+      "src": "./atlas-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./atlas-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "./favicon.svg",
       "sizes": "any",

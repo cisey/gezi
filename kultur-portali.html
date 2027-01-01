@@ -31,6 +31,7 @@ body{font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto
 
 </style>
 <script>(function(){let theme="light";try{const saved=localStorage.getItem("tema");if(saved==="dark"||saved==="light")theme=saved}catch{}function render(save=false){const dark=theme==="dark";document.documentElement.dataset.tema=theme;const b=document.getElementById("atlasThemeToggle");if(b){b.textContent=dark?"\u2600":"\u263e";b.setAttribute("aria-label",dark?"A\u00e7\u0131k temaya ge\u00e7":"Koyu temaya ge\u00e7");b.setAttribute("aria-pressed",String(dark))}if(save)try{localStorage.setItem("tema",theme)}catch{}}render();document.addEventListener("DOMContentLoaded",()=>{render();document.getElementById("atlasThemeToggle").addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";render(true)})});})();</script>
+<script src="./atlas-shell.js"></script>
 </head>
 <body>
 <header><nav><a class="brand" href="./">Gezi Atlası<span aria-hidden="true"> ↗</span></a><span class="portal-nav-tools"><a class="back" href="./">← Haritaya dön</a><button id="atlasThemeToggle" type="button" class="atlas-theme-toggle" aria-label="Koyu temaya geç" aria-pressed="false">&#9789;</button></span></nav></header>

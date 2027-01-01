@@ -481,11 +481,30 @@
     document.getElementById("filterResultCount").textContent = state.filteredPlaces.length;
   }
 
+  function setDesktopMapOpen(open, reveal = false) {
+    const shell = document.getElementById("app");
+    const button = document.getElementById("desktopMapBtn");
+    const slot = document.getElementById("desktopMapSlot");
+    shell.classList.toggle("desktop-map-open", open);
+    button.setAttribute("aria-expanded", String(open));
+    button.textContent = open ? "Haritayı kapat" : "Harita";
+    if (open && map) requestAnimationFrame(() => {
+      if (!shell.classList.contains("desktop-map-open")) return;
+      refreshMapViewport();
+      if (mapDirty) renderMapMarkers(false);
+      if (reveal) slot.scrollIntoView({block:"nearest"});
+    });
+  }
   function setMobileView(mode) {
+    if (document.documentElement.dataset.layout === "desktop") {
+      if (mode === "map") setDesktopMapOpen(true, true);
+      return;
+    }
     state.mobileView = mode === "map" ? "map" : "list";
     const shell = document.getElementById("app");
     shell.classList.toggle("view-map", state.mobileView === "map");
     shell.classList.toggle("view-list", state.mobileView !== "map");
+    if (document.documentElement.dataset.layout === "mobile") window.scrollTo(0, 0);
     const listBtn = document.getElementById("viewListBtn");
     const mapBtn = document.getElementById("viewMapBtn");
     if (listBtn) {
@@ -862,12 +881,17 @@
   function renderPlaceList(resetPaging = true) {
     if (resetPaging) listShown = LIST_PAGE_SIZE;
     const listEl = document.getElementById("placeList");
-    const previousScroll = listEl.scrollTop;
+    const documentScroll = true;
+    const previousScroll = documentScroll ? window.scrollY : listEl.scrollTop;
+    const setResultScroll = top => {
+      if (documentScroll) window.scrollTo(0, top);
+      else listEl.scrollTop = top;
+    };
     const summaryEl = document.getElementById("listSummary");
     const total = state.filteredPlaces.length;
     summaryEl.textContent = `${total} yer` + (total > listShown ? ` (ilk ${listShown})` : "");
     listEl.innerHTML = "";
-    if (resetPaging) listEl.scrollTop = 0;
+    if (resetPaging) setResultScroll(0);
 
     if (total === 0) {
       listEl.innerHTML = `<li class="empty-hint" style="padding:18px;text-align:center;">Seçili süzgeçlere uyan yer bulunamadı.</li>`;
@@ -890,7 +914,7 @@
       frag.appendChild(li);
     }
     listEl.appendChild(frag);
-    if (!resetPaging) listEl.scrollTop = previousScroll;
+    if (!resetPaging) setResultScroll(previousScroll);
   }
 
   // ---------- Harita ----------
@@ -946,7 +970,7 @@
   }
 
   function isMapVisible() {
-    return document.documentElement.dataset.layout === "desktop" || state.mobileView === "map";
+    return document.documentElement.dataset.layout === "desktop" ? document.getElementById("app").classList.contains("desktop-map-open") : state.mobileView === "map";
   }
 
   function computeMarkerVisual(place, hasFriends) {
@@ -1918,8 +1942,8 @@ ${folders}
   function openNavDrawer() {
     const drawer = document.getElementById("navDrawer");
     const openBtn = document.getElementById("openNavBtn");
-    if (!drawer) return;
-    drawer.classList.add("open");
+    if (!drawer || drawer.open) return;
+    drawer.showModal();
     drawer.setAttribute("aria-hidden", "false");
     if (openBtn) openBtn.setAttribute("aria-expanded", "true");
     renderNavContextLink();
@@ -1931,7 +1955,7 @@ ${folders}
     const drawer = document.getElementById("navDrawer");
     const openBtn = document.getElementById("openNavBtn");
     if (!drawer) return;
-    drawer.classList.remove("open");
+    if (drawer.open) drawer.close();
     drawer.setAttribute("aria-hidden", "true");
     if (openBtn) openBtn.setAttribute("aria-expanded", "false");
   }
@@ -1941,6 +1965,7 @@ ${folders}
     // Mobil Liste <-> Harita geçişi (üst çubuk)
     document.getElementById("viewListBtn").addEventListener("click", () => setMobileView("list"));
     document.getElementById("viewMapBtn").addEventListener("click", () => setMobileView("map"));
+    document.getElementById("desktopMapBtn").addEventListener("click", () => setDesktopMapOpen(!document.getElementById("app").classList.contains("desktop-map-open")));
 
     // Arama (220 ms debounce)
     const searchInput = document.getElementById("searchInput");
@@ -1985,13 +2010,19 @@ ${folders}
       }
     });
     document.getElementById("applyFiltersBtn").addEventListener("click", () => {
-      filtersModal.classList.add("hidden");
+      if (document.documentElement.dataset.layout === "desktop") {
+        document.getElementById("placeList").scrollIntoView({block:"start"});
+      } else filtersModal.classList.add("hidden");
     });
 
     let resizeTimer = null;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
+        if (document.documentElement.dataset.layout === "desktop" && filterDrawerDirty && state.places.length) {
+          renderFilterDrawerOptions();
+          filterDrawerDirty = false;
+        }
         if (map && isMapVisible()) {
           refreshMapViewport();
           if (mapDirty) renderMapMarkers(false);
@@ -2209,14 +2240,18 @@ ${folders}
     if (closeNavBtn) {
       closeNavBtn.addEventListener("click", closeNavDrawer);
     }
-    document.querySelectorAll("[data-close-nav]").forEach((el) => {
-      el.addEventListener("click", closeNavDrawer);
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && navDrawer && navDrawer.classList.contains("open")) {
-        closeNavDrawer();
-      }
-    });
+    if (navDrawer) {
+      navDrawer.addEventListener("cancel", (event) => { event.preventDefault(); closeNavDrawer(); });
+      navDrawer.addEventListener("close", () => {
+        navDrawer.setAttribute("aria-hidden", "true");
+        if (openNavBtn) openNavBtn.setAttribute("aria-expanded", "false");
+      });
+      navDrawer.addEventListener("click", (event) => {
+        if (event.target !== navDrawer) return;
+        const rect = navDrawer.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeNavDrawer();
+      });
+    }
     if (navGuideSearch) {
       navGuideSearch.addEventListener("input", () => {
         const val = navGuideSearch.value;
@@ -2443,31 +2478,42 @@ ${folders}
     return refreshPromise;
   }
 
-  // The result list scrolls inside a fixed app shell, so it needs its own pull gesture.
+  // Mobile uses document scrolling; desktop keeps the result-list scroller.
+  // One pull gesture refreshes data without losing active filters or votes.
   function setupPullRefresh() {
     const list = document.getElementById("placeList");
     const status = document.getElementById("pull-refresh-status");
+    const mobile = () => document.documentElement.dataset.layout === "mobile";
+    const scrollTop = () => window.scrollY;
+    const modalOpen = () => document.querySelector(".modal:not(.hidden):not([data-desktop-filter]),#navDrawer[open]");
     let start = null, distance = 0;
-    list.addEventListener("touchstart", (event) => {
-      if (refreshPromise || event.touches.length !== 1 || list.scrollTop > 0 || document.querySelector(".modal:not(.hidden), .nav-drawer.open")) { start = null; return; }
+    document.addEventListener("touchstart", (event) => {
+      if (refreshPromise || event.touches.length !== 1 || scrollTop() > 0 || modalOpen() ||
+          !(event.target instanceof Element) || !event.target.closest("#app") ||
+          event.target.closest(".map-wrap,button,input,select,a") ||
+          (!mobile() && !list.contains(event.target))) { start = null; return; }
       start = { x: event.touches[0].clientX, y: event.touches[0].clientY };
       distance = 0;
     }, { passive: true });
-    list.addEventListener("touchmove", (event) => {
-      if (!start || event.touches.length !== 1 || list.scrollTop > 0) { start = null; status.hidden = true; return; }
+    document.addEventListener("touchmove", (event) => {
+      if (!start) return;
+      if (event.touches.length !== 1 || scrollTop() > 0 || modalOpen()) { start = null; status.hidden = true; return; }
       const dy = event.touches[0].clientY - start.y, dx = event.touches[0].clientX - start.x;
       if (Math.abs(dx) > Math.abs(dy)) { start = null; status.hidden = true; return; }
       distance = dy;
       status.hidden = dy < 30;
       if (dy >= 30) status.textContent = dy >= 100 ? "Yenilemek için bırak" : "Yenilemek için aşağı çek";
     }, { passive: true });
-    list.addEventListener("touchend", () => {
-      if (start && distance >= 100 && list.scrollTop <= 0) {
-        refreshPlaces();
-      } else status.hidden = true;
+    document.addEventListener("touchend", () => {
+      if (!start) return;
+      if (distance >= 100 && scrollTop() <= 0 && !modalOpen()) refreshPlaces();
+      else status.hidden = true;
       start = null; distance = 0;
     }, { passive: true });
-    list.addEventListener("touchcancel", () => { start = null; distance = 0; status.hidden = true; }, { passive: true });
+    document.addEventListener("touchcancel", () => {
+      if (!start) return;
+      start = null; distance = 0; status.hidden = true;
+    }, { passive: true });
   }
   document.addEventListener("DOMContentLoaded", () => { setupPullRefresh(); init(); });
 })();
