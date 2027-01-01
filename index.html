@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="./vendor/leaflet.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.Default.css">
-  <link rel="stylesheet" href="./style.css?v=20261229-filter-chips">
+  <link rel="stylesheet" href="./style.css?v=20270101-atlas-drawer">
 <script>
 (function(){
 const key="gezi-atlasi-layout-v1", mq=matchMedia("(min-width: 768px)");
@@ -188,6 +188,13 @@ apply();
         <button id="closeNavBtn" type="button" class="modal-close" aria-label="Menüyü kapat">✕</button>
       </div>
       <div class="nav-drawer-body">
+        <section class="drawer-atlases" aria-label="Diğer atlaslar">
+          <h3>Diğer atlaslar</h3>
+          <a href="https://cisey.github.io/turkiye-atlasi/" target="_blank" rel="noopener noreferrer" style="--atlas-color:#0369a1">Türkiye Atlası <span aria-hidden="true">↗</span></a>
+          <a href="https://cisey.github.io/yemek/" target="_blank" rel="noopener noreferrer" style="--atlas-color:#ea580c">Lezzet Atlası <span aria-hidden="true">↗</span></a>
+          <a href="https://cisey.github.io/akaryakit-sarj/" target="_blank" rel="noopener noreferrer" style="--atlas-color:#2563eb">Yakıt ve Şarj Atlası <span aria-hidden="true">↗</span></a>
+          <a href="https://cisey.github.io/konaklama/" target="_blank" rel="noopener noreferrer" style="--atlas-color:#b45309">Konaklama Atlası <span aria-hidden="true">↗</span></a>
+        </section>
         <a href="./rehberler/" class="nav-primary-link">
           <span>📚 Tüm İl &amp; İlçe Rehberleri</span>
           <small id="navTotalMeta">81 İl →</small>

@@ -1,4 +1,4 @@
-const CACHE_SURUMU = "v174-favicon";
+const CACHE_SURUMU = "v175-atlas-drawer";
 const CACHE_ADI = `cisey-gezi-pages-${CACHE_SURUMU}`;
 
 const ONBELLEK_DOSYALARI = [
@@ -6,7 +6,7 @@ const ONBELLEK_DOSYALARI = [
   "./index.html",
   "./style.css",
   "./app.js",
-  "./style.css?v=20261229-filter-chips",
+  "./style.css?v=20270101-atlas-drawer",
   "./app.js?v=20270101-safe-links",
   "./manifest.webmanifest",
   "./favicon.svg",

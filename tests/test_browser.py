@@ -225,6 +225,28 @@ class BrowserAudit(unittest.TestCase):
         self.assertTrue(any(row[2] == "'" + bad["name"] for row in rows[1:]))
         print("PASS actual browser detail links + text + CSV")
 
+    def test_shared_atlas_drawer(self):
+        for w,h in [(390,844),(1366,768)]:
+            p,_ = self.page(w,h)
+            for theme in ("light","dark"):
+                if theme == "dark":
+                    p.locator(".atlas-theme-toggle").first.click()
+                p.locator("#openNavBtn").click()
+                links = p.locator("#navDrawer .drawer-atlases a")
+                self.assertEqual(links.count(),4)
+                self.assertEqual(links.evaluate_all("els=>els.map(e=>e.getAttribute('href'))"),[
+                    "https://cisey.github.io/turkiye-atlasi/",
+                    "https://cisey.github.io/yemek/",
+                    "https://cisey.github.io/akaryakit-sarj/",
+                    "https://cisey.github.io/konaklama/"])
+                self.assertTrue(links.first.is_visible())
+                self.assertEqual(links.first.evaluate("el=>getComputedStyle(el).borderInlineStartWidth"),"4px")
+                self.assertTrue(p.locator("#navDrawer .nav-primary-link").is_visible())
+                self.assertEqual(p.locator("#navDrawer [data-nav-action=share]").count(),1)
+                self.assertEqual(p.locator("html").get_attribute("data-tema"),theme)
+                p.locator("#closeNavBtn").click()
+                self.assertEqual(p.locator("#navDrawer").get_attribute("aria-hidden"),"true")
+
     def test_g16_cold_offline_and_missing_guide(self):
         p,ctx=self.page()
         ctx.set_offline(True)
