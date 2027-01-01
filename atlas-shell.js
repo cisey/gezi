@@ -38,7 +38,7 @@
     const link = element("link"); link.rel = "icon"; link.type = "image/svg+xml"; link.href = new URL("favicon.svg", base).href; document.head.append(link);
   }
   if (!document.querySelector("link[data-atlas-shell-css]")) {
-    const link = element("link"); link.rel = "stylesheet"; link.href = new URL("atlas-shell.css", base).href; link.dataset.atlasShellCss = ""; document.head.append(link);
+    const link = element("link"); link.rel = "stylesheet"; link.href = new URL("atlas-shell.css?v=20270101-guide-responsive", base).href; link.dataset.atlasShellCss = ""; document.head.append(link);
   }
   const setupInstall = () => {
     const button = get("install-app"), note = get("install-note");
@@ -68,6 +68,63 @@
     ["Yakıt ve Şarj Atlası","https://cisey.github.io/akaryakit-sarj/","#2563eb"],
     ["Konaklama Atlası","https://cisey.github.io/konaklama/","var(--atlas-lodging)"]
   ];
+  const layoutKey = "gezi-atlasi-layout-v1";
+  const layoutMedia = matchMedia("(min-width: 768px)");
+  let layoutChoice = "auto";
+  function readLayoutChoice() {
+    try { const saved = localStorage.getItem(layoutKey); if (["mobile","desktop","auto"].includes(saved)) layoutChoice = saved; } catch {}
+  }
+  function applySubpageLayout() {
+    const mode = layoutChoice === "auto" ? (layoutMedia.matches ? "desktop" : "mobile") : layoutChoice;
+    const phoneDesktop = mode === "desktop" && layoutChoice === "desktop" && screen.width < 768;
+    const html = document.documentElement;
+    html.dataset.layout = mode;
+    html.toggleAttribute("data-desktop-phone", phoneDesktop);
+    const viewport = document.querySelector('meta[name="viewport"]');
+    if (viewport) viewport.content = phoneDesktop ? "width=1100" : "width=device-width, initial-scale=1.0, viewport-fit=cover";
+    for (const button of document.querySelectorAll(".atlas-subpage-layout button")) button.setAttribute("aria-pressed", String(button.dataset.layout === mode));
+    window.dispatchEvent(new Event("resize"));
+  }
+  const pagePath = new URL(location.href).pathname;
+  const isSubpage = pagePath !== base.pathname && pagePath !== new URL("index.html",base).pathname;
+  if (isSubpage) { readLayoutChoice(); applySubpageLayout(); layoutMedia.addEventListener("change", () => { if (layoutChoice === "auto") applySubpageLayout(); }); }
+
+  function setupSubpageFooter() {
+    const footer = document.querySelector("footer.foot");
+    if (!footer || footer.classList.contains("atlas-subpage-footer")) return;
+    const source = element("div","atlas-subpage-footer-source");
+    const localLinks = element("div","atlas-subpage-footer-local");
+    const projects = element("div","atlas-subpage-footer-projects");
+    const projectURLs = ["https://cisey.github.io/","https://github.com/cisey/gezi"];
+    const originals = [...footer.querySelectorAll("a")];
+    const projectMap = new Map();
+    for (const a of originals) {
+      if (projectURLs.includes(a.href)) projectMap.set(a.href,a);
+      else { if (localLinks.childNodes.length) localLinks.append(element("span",null," · ")); localLinks.append(a); }
+    }
+    // Keep existing source descriptions; remove only separators left by moving anchors.
+    for (const child of [...footer.childNodes]) {
+      if (child.nodeType === Node.TEXT_NODE) {
+        const value = child.textContent.trim().replace(/[·\s]+$/,"");
+        if (value) source.append(document.createTextNode(value));
+      } else if (child.nodeType === Node.ELEMENT_NODE && child.tagName === "P") source.append(child);
+    }
+    for (const [i,url] of projectURLs.entries()) {
+      if (i) projects.append(element("span",null,"·"));
+      const a = projectMap.get(url) || element("a",null,i===0?"Projeler":"GitHub");
+      a.href=url;projects.append(a);
+    }
+    const layout = element("div","atlas-subpage-layout");layout.setAttribute("role","group");layout.setAttribute("aria-label","Ekran düzeni");
+    for (const [mode,label] of [["mobile","Mobil"],["desktop","Masaüstü"]]) {
+      const button=element("button",null,label);button.type="button";button.dataset.layout=mode;
+      button.addEventListener("click",()=>{layoutChoice=mode;try{localStorage.setItem(layoutKey,mode)}catch{}applySubpageLayout();});layout.append(button);
+    }
+    footer.classList.add("atlas-source-standard","atlas-subpage-footer");
+    footer.replaceChildren(source);
+    if(localLinks.childNodes.length) footer.append(localLinks);
+    footer.append(projects,layout);
+    applySubpageLayout();
+  }
   const subpage = () => {
     const nav = document.querySelector(".top-nav") || document.querySelector("header > nav");
     if (!nav || get("atlas-subpage-menu-open")) return;
@@ -110,7 +167,8 @@
     close.addEventListener("click",()=>drawer.close());
     drawer.addEventListener("close",()=>open.setAttribute("aria-expanded","false"));
     drawer.addEventListener("click",event=>{if(event.target!==drawer)return;const r=drawer.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)drawer.close();});
-    document.querySelector("footer.foot")?.classList.add("atlas-source-standard");
+    document.body.classList.add("atlas-subpage-shell");
+    setupSubpageFooter();
   };
   const mount=()=>{if(!get("navDrawer"))subpage();setupInstall();};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
