@@ -189,6 +189,42 @@ class BrowserAudit(unittest.TestCase):
         p.locator("#detailModal .modal-close").click()
         p.locator(".place-item .star-btn").first.click()
         self.assertEqual(p.locator(".place-item").first.locator(".vote-tag.x").count(),0)
+    def test_security_links_and_csv(self):
+        import csv
+        # Synthetic marker and formula-like text; no actual attack or remote browsing.
+        base = json.loads((BASE / "data" / "yerler.json").read_text(encoding="utf-8"))[0]
+        bad = dict(base, id="security-test-a", name='=1+1 <mark data-security-marker="true">literal</mark>',
+                   lat=39.0, lon=32.0, ziyaret_suresi='<mark data-security-marker="duration">literal</mark>',
+                   ziyaret_dk='<mark data-security-marker="minutes">literal</mark>',
+                   wikipedia_tr="javascript:/*/wiki/fake*/0", image_url="https://upload.wikimedia.org.evil.invalid/wiki/fake",
+                   kultur_portali_url=["https://www.kulturportali.gov.tr@evil.invalid/turkiye/fake"])
+        bad.pop("google_cid", None)
+        bad.pop("google_place_id", None)
+        good = dict(base, id="security-test-b", name="Güvenli Deneme", lat=39.01, lon=32.01,
+                    wikipedia_tr="https://tr.wikipedia.org/wiki/Ankara",
+                    image_url="", kultur_portali_url=["https://www.kulturportali.gov.tr/turkiye/ankara/gezilecekyer/ankara-kalesi"])
+        Handler.changed = json.dumps([bad, good], ensure_ascii=False).encode("utf-8")
+        p, _ = self.page()
+        card = p.locator(".place-item").filter(has_text="=1+1")
+        card.click()
+        body = p.locator("#detailBody")
+        self.assertIn("literal", body.inner_text())
+        self.assertEqual(p.locator("[data-security-marker]").count(), 0)
+        self.assertFalse(body.locator('a[href^="javascript:"], a[href*="evil.invalid"]').count())
+        self.assertIn("query=39%2C32", body.locator('a[href*="google.com/maps"]').first.get_attribute("href"))
+        p.locator("#detailModal .modal-close").click()
+        card.locator(".star-btn").click()
+        p.locator(".place-item").filter(has_text="Güvenli Deneme").click()
+        self.assertEqual(body.locator('a[href="https://tr.wikipedia.org/wiki/Ankara"]').count(), 1)
+        self.assertEqual(body.locator('a[href="https://www.kulturportali.gov.tr/turkiye/ankara/gezilecekyer/ankara-kalesi"]').count(), 1)
+        p.locator("#detailModal .modal-close").click()
+        p.locator("#openPlanBtn").evaluate("el=>el.click()")
+        with p.expect_download() as d:
+            p.locator("#exportCsvBtn").click()
+        rows = list(csv.reader(d.value.path().read_text(encoding="utf-8-sig").splitlines()))
+        self.assertTrue(any(row[2] == "'" + bad["name"] for row in rows[1:]))
+        print("PASS actual browser detail links + text + CSV")
+
     def test_g16_cold_offline_and_missing_guide(self):
         p,ctx=self.page()
         ctx.set_offline(True)

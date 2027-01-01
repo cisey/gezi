@@ -20,7 +20,7 @@
   const dataEl = document.getElementById("veri");
   if (!dataEl) return;
   const V = JSON.parse(dataEl.textContent);
-  const I = V.I || [];
+  const I = (Array.isArray(V.I) ? V.I : []).filter(x => x && typeof x.n === "string").map(cleanPlace);
   const IS_IL = Boolean(V.isIl);
   const ILCELER = V.D || [];
 
@@ -61,6 +61,39 @@
   let ekstra = {};
   let sonImza = "";
   let qt = null;
+
+  // Treat data URLs as external input. Exact source hosts and paths are allowed.
+  function safePublicUrl(value, kind) {
+    if (typeof value !== "string" || /[\u0000-\u0020\u007f<>"\\]/.test(value)) return "";
+    try {
+      const u = new URL(value);
+      if (u.protocol !== "https:" || u.username || u.password || u.port) return "";
+      const rules = {
+        wiki: [u.hostname === "tr.wikipedia.org", u.pathname.startsWith("/wiki/")],
+        image: [
+          ["upload.wikimedia.org", "commons.wikimedia.org"].includes(u.hostname),
+          u.pathname.startsWith("/wikipedia/") || u.pathname.startsWith("/wiki/"),
+        ],
+        portal: [u.hostname === "www.kulturportali.gov.tr", u.pathname.startsWith("/turkiye/")],
+        maps: [u.hostname === "www.google.com", u.pathname === "/maps" || u.pathname.startsWith("/maps/")],
+      };
+      return rules[kind]?.every(Boolean) ? value : "";
+    } catch { return ""; }
+  }
+
+  function cleanPlace(record) {
+    const safeMap = safePublicUrl(record.l, "maps");
+    const validCoords = Number.isFinite(record.la) && Math.abs(record.la) <= 90 &&
+      Number.isFinite(record.lo) && Math.abs(record.lo) <= 180;
+    return {
+      ...record,
+      w: safePublicUrl(record.w, "wiki"),
+      img: safePublicUrl(record.img, "image"),
+      kp: Array.isArray(record.kp) ? record.kp.map(u => safePublicUrl(u, "portal")).filter(Boolean) : [],
+      l: safeMap || (validCoords ? "https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent(record.la + "," + record.lo) : ""),
+    };
+  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
@@ -242,7 +275,7 @@
       <div class="row-actions">
         ${wikiBtn}
         ${(x.kp || []).map(url => `<a class="wiki-btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Kültür Portalı</a>`).join("")}
-        <a class="map-btn" href="${esc(x.l)}" target="_blank" rel="noopener noreferrer">${/[?&](query_place_id|cid)=/.test(x.l) ? "🗺️ Harita" : "📍 Konumu aç"}</a>
+        ${x.l ? `<a class="map-btn" href="${esc(x.l)}" target="_blank" rel="noopener noreferrer">${/[?&](query_place_id|cid)=/.test(x.l) ? "🗺️ Harita" : "📍 Konumu aç"}</a>` : ""}
       </div>
     </div>`;
   }
@@ -314,7 +347,7 @@
         fillColor: meta.color,
         fillOpacity: 0.92,
       }).bindPopup(
-        `<b>${esc(x.n)}</b>${x.mz ? " 🎫" : ""}<br>${esc(puanStr)}<br><small>${esc(x.t)}${x.d ? " · " + esc(x.d) : ""}</small><br><a href="${esc(x.l)}" target="_blank" rel="noopener noreferrer">Google Haritalar'da aç</a>${wikiStr}`
+        `<b>${esc(x.n)}</b>${x.mz ? " 🎫" : ""}<br>${esc(puanStr)}<br><small>${esc(x.t)}${x.d ? " · " + esc(x.d) : ""}</small>${x.l ? `<br><a href="${esc(x.l)}" target="_blank" rel="noopener noreferrer">Google Haritalar'da aç</a>` : ""}${wikiStr}`
       );
     });
 
@@ -482,7 +515,8 @@
         ? secilen
             .map((x) => {
               const pMetin = x.p ? ` · ⭐ ${formatPuan(x.p)} · ${formatOy(x.y)}` : "";
-              return `<a class="ny" href="${esc(x.l)}" target="_blank" rel="noopener noreferrer">${esc(x.n)}${x.mz ? " 🎫" : ""}<small>${esc(x.t)}${x.d ? " · " + esc(x.d) : ""}${esc(pMetin)}</small></a>`;
+              const label = `${esc(x.n)}${x.mz ? " 🎫" : ""}<small>${esc(x.t)}${x.d ? " · " + esc(x.d) : ""}${esc(pMetin)}</small>`;
+              return x.l ? `<a class="ny" href="${esc(x.l)}" target="_blank" rel="noopener noreferrer">${label}</a>` : `<span class="ny">${label}</span>`;
             })
             .join("")
         : `<div style="font-size:13px;color:var(--muted)">Bu filtreyle uygun yer bulunamadı.</div>`) +

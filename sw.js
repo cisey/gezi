@@ -1,4 +1,4 @@
-const CACHE_SURUMU = "v172-filter-chips";
+const CACHE_SURUMU = "v173-safe-links";
 const CACHE_ADI = `cisey-gezi-pages-${CACHE_SURUMU}`;
 
 const ONBELLEK_DOSYALARI = [
@@ -7,7 +7,7 @@ const ONBELLEK_DOSYALARI = [
   "./style.css",
   "./app.js",
   "./style.css?v=20261229-filter-chips",
-  "./app.js?v=20261229-filter-chips",
+  "./app.js?v=20270101-safe-links",
   "./manifest.webmanifest",
   "./data/yerler.json",
   "./data/kumeler.json",

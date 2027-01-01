@@ -10,13 +10,14 @@ Girdi : ../gezi_veri_turkiye.json   (gezi_veri_hazirla.py üretir)
 """
 import hashlib, json, math, os, re, sys, urllib.parse as up
 from collections import Counter
+from public_safety import safe_public_url
 
 KLASOR = os.path.dirname(os.path.abspath(__file__))
 GIRDI = sys.argv[1] if len(sys.argv) > 1 else os.path.join(KLASOR, "..", "gezi_veri_turkiye.json")
 CIKTI = os.path.join(KLASOR, "data", "yerler.json")
 CIKTI_DIGER = os.path.join(KLASOR, "data", "yerler_diger.json")
 
-GORSEL_HEPSINI_GOSTER = False  # False: sadece Wikimedia görselleri tutulur (telif/hotlink riski)
+# Görseller yalnızca doğrulanmış HTTPS Wikimedia kaynaklarından alınır (telif/hotlink riski).
 
 ILLER = ["Adana", "Adıyaman", "Afyonkarahisar", "Ağrı", "Aksaray", "Amasya", "Ankara", "Antalya", "Ardahan",
          "Artvin", "Aydın", "Balıkesir", "Bartın", "Batman", "Bayburt", "Bilecik", "Bingöl", "Bitlis", "Bolu",
@@ -205,22 +206,24 @@ def eksik_ilceleri_doldur(cikti, adm2_yol=None):
 
 
 def gorsel_temizle(url):
-    if not url:
+    if not isinstance(url, str) or not url:
         return ""
-    if "/api/wm-image?" in url:
-        q = up.parse_qs(up.urlparse(url).query)
-        if q.get("url"):
-            url = q["url"][0]
-    host = up.urlparse(url).netloc.lower()
-    if GORSEL_HEPSINI_GOSTER:
-        return url
-    return url if host in ("upload.wikimedia.org", "commons.wikimedia.org") else ""
+    try:
+        if "/api/wm-image?" in url:
+            q = up.parse_qs(up.urlparse(url).query)
+            if q.get("url"):
+                url = q["url"][0]
+    except (TypeError, ValueError):
+        return ""
+    return safe_public_url(url, "image")
 
 
 def wiki_duzelt(u):
+    if not isinstance(u, str):
+        return ""
     if u and u.count("(") > u.count(")"):
         u += ")" * (u.count("(") - u.count(")"))
-    return u or ""
+    return safe_public_url(u, "wiki")
 
 
 # ---------- Elle yapılan düzeltmeler ----------
@@ -1143,6 +1146,14 @@ def main():
         diger = [k for k in cikti if k.get("gizli") == "evet" or k.get("onem") == "dusuk"]
         print("Kültür Portalı:", {k: len(v) for k, v in portal_rapor.items()})
 
+    for record in cikti:
+        record["wikipedia_tr"] = safe_public_url(record.get("wikipedia_tr"), "wiki")
+        record["image_url"] = safe_public_url(record.get("image_url"), "image")
+        urls = record.get("kultur_portali_url")
+        if isinstance(urls, list):
+            record["kultur_portali_url"] = [u for raw in urls if (u := safe_public_url(raw, "portal"))]
+        elif urls is not None:
+            record["kultur_portali_url"] = []
     eksik_ilceleri_doldur(cikti)
     os.makedirs(os.path.dirname(CIKTI), exist_ok=True)
     with open(CIKTI, "w", encoding="utf-8") as f:
