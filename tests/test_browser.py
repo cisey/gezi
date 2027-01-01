@@ -274,6 +274,29 @@ class BrowserAudit(unittest.TestCase):
                 self.assertEqual(p.locator("#navDrawer").get_attribute("aria-hidden"),"true")
                 p.locator("#navDrawer").wait_for(state="hidden", timeout=5000)
 
+    def test_atlas_title_links_to_canonical_home(self):
+        for w,h in [(390,844),(1366,768)]:
+            p,ctx=self.page(w,h)
+            for theme in ("light","dark"):
+                for path in ("", "kultur-portali.html", "rehberler/", "rehberler/Adiyaman.html", "rehberler/Ankara-Altindag.html"):
+                    with self.subTest(w=w,theme=theme,path=path):
+                        p.goto(self.url+path)
+                        p.locator('.atlas-shared-header .atlas-home-link').wait_for()
+                        p.evaluate("theme=>{localStorage.setItem('tema',theme);localStorage.setItem('gezi_location_v1',JSON.stringify({v:1,city:'Ankara',district:''}));localStorage.setItem('gezi-atlasi-layout-v1',innerWidth<768?'mobile':'desktop');document.documentElement.dataset.tema=theme}",theme)
+                        link=p.locator('.atlas-shared-header .atlas-home-link')
+                        self.assertEqual(link.count(),1)
+                        self.assertEqual(link.inner_text(),"Gezi Atlas\u0131")
+                        self.assertEqual(link.evaluate("el=>el.href"),self.url)
+                        self.assertIsNone(link.get_attribute('target'))
+                        self.assertEqual(link.evaluate("el=>getComputedStyle(el).color"),link.evaluate("el=>getComputedStyle(el.parentElement).color"))
+                        link.focus()
+                        self.assertTrue(link.evaluate("el=>el===document.activeElement"))
+                        link.press('Enter') if path else link.click()
+                        p.wait_for_url(self.url)
+                        p.wait_for_selector('.place-item')
+                        self.assertEqual(p.locator('#ilSelect').input_value(),'Ankara')
+                        self.assertEqual(p.locator('html').get_attribute('data-tema'),theme)
+
     def test_compact_home_navigation(self):
         p,ctx=self.page()
         self.assertTrue(p.locator("#viewMapBtn").is_visible())

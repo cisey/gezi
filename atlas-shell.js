@@ -38,7 +38,7 @@
     const link = element("link"); link.rel = "icon"; link.type = "image/svg+xml"; link.href = new URL("favicon.svg", base).href; document.head.append(link);
   }
   if (!document.querySelector("link[data-atlas-shell-css]")) {
-    const link = element("link"); link.rel = "stylesheet"; link.href = new URL("atlas-shell.css?v=20270101-guide-responsive", base).href; link.dataset.atlasShellCss = ""; document.head.append(link);
+    const link = element("link"); link.rel = "stylesheet"; link.href = new URL("atlas-shell.css?v=20270101-title-home", base).href; link.dataset.atlasShellCss = ""; document.head.append(link);
   }
   const setupInstall = () => {
     const button = get("install-app"), note = get("install-note");
@@ -140,7 +140,8 @@
     const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
     for (const [key,value] of Object.entries({viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-width":"2","stroke-linecap":"round","aria-hidden":"true"})) svg.setAttribute(key,value);
     const path=document.createElementNS("http://www.w3.org/2000/svg","path");path.setAttribute("d","M4 6h16M4 12h16M4 18h16");svg.append(path);open.replaceChildren(svg);
-    primary.append(open,element("strong",null,"Gezi Atlası"),theme);
+    const brand=element("strong"),home=element("a","atlas-home-link","Gezi Atlası");home.href=base.href;brand.append(home);
+    primary.append(open,brand,theme);
     nav.classList.add("atlas-subpage-nav");nav.replaceChildren(primary,crumbs);
     if (nav.classList.contains("top-nav")) {
       const wrap=nav.closest(".wrap");
