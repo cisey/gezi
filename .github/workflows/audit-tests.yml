@@ -24,6 +24,13 @@ jobs:
           node --check rehberler/rehber.js
       - name: Builder and guide metadata regression tests
         run: python -B -m unittest discover -s tests -p test_audit_builder.py -v
+      - name: District assignment regression and generated preview
+        run: |
+          python -B -m unittest discover -s tests -p test_district_assignment.py -v
+          cp data/yerler.json "$RUNNER_TEMP/gezi-before-district.json"
+          python district_assignment.py --apply
+          python rehber_uret.py
+          GEZI_BEFORE_DISTRICT_JSON="$RUNNER_TEMP/gezi-before-district.json" python -B -m unittest discover -s tests -p test_district_guides.py -v
       - name: Install browser test dependencies
         run: |
           python -m pip install playwright==1.64.0

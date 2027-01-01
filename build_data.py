@@ -1157,7 +1157,8 @@ def main():
             record["kultur_portali_url"] = [u for raw in urls if (u := safe_public_url(raw, "portal"))]
         elif urls is not None:
             record["kultur_portali_url"] = []
-    eksik_ilceleri_doldur(cikti)
+    from district_assignment import apply_approved
+    apply_approved(cikti, portal if os.path.isfile(portal_yolu) else {}, os.path.join(KLASOR, "data", "district_assignments.json"))
     os.makedirs(os.path.dirname(CIKTI), exist_ok=True)
     with open(CIKTI, "w", encoding="utf-8") as f:
         json.dump(gorunen, f, ensure_ascii=False, separators=(",", ":"))

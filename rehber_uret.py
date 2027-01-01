@@ -239,7 +239,7 @@ def sayfa_html_uret(
   <noscript><ul>{noscript_li}</ul></noscript>
 
   <footer class="foot">
-    📍 Türkiye Gezi Planlayıcı · Google Haritalar puanları · Harita: © OpenStreetMap<br>
+    📍 Türkiye Gezi Planlayıcı · Google Haritalar puanları · Harita: © OpenStreetMap · <a href="https://github.com/topografya/veri/tree/v2026.10.0/sinirlar">İlçe sınırları</a> (© OpenStreetMap katkıcıları, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>)<br>
     <a href="./index.html">Tüm 81 İl ve İlçe Rehberleri</a> · <a href="../">Etkileşimli Ana Uygulama</a><br>
     <span class="project-footer-links"><a href="https://cisey.github.io/">Projeler</a> · <a href="https://github.com/cisey/gezi">GitHub</a></span>
   </footer>

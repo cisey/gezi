@@ -126,6 +126,22 @@ class BrowserAudit(unittest.TestCase):
         p.set_viewport_size({"width":1300,"height":740})
         p.wait_for_timeout(1000)
         self.assertLess(self.marker_weight(p),8796)
+    def test_verified_giresun_district_filter_and_guide(self):
+        dataset=json.loads((BASE/"data/yerler.json").read_text(encoding="utf-8"))
+        assigned=[x for x in dataset if x["city"]=="Giresun" and x.get("district")=="Yağlıdere"]
+        self.assertGreaterEqual(len(assigned),4)
+        for w,h in [(390,844),(1366,768)]:
+            p,_=self.page(w,h)
+            p.locator("#ilSelect").select_option("Giresun")
+            p.locator("#ilceSelect").select_option("Yağlıdere")
+            p.wait_for_function("window.__GEZI_APP__.getState().filteredPlaces.length === "+str(len(assigned)))
+            self.assertEqual(set(p.evaluate("window.__GEZI_APP__.getState().filteredPlaces.map(x=>x.id)")),{x["id"] for x in assigned})
+            p.locator("#searchInput").fill("Gölyanı")
+            p.wait_for_function("window.__GEZI_APP__.getState().filteredPlaces.length === 1")
+            p.goto(self.url+"rehberler/Giresun-Yaglidere.html")
+            p.wait_for_selector("#list")
+            self.assertGreater(p.locator("#list").get_by_text("Gölyanı Obası Yaylası",exact=True).count(),0)
+
     def test_g08_guide_category_remains(self):
         p,_=self.page()
         p.goto(self.url+"rehberler/Ankara.html")
