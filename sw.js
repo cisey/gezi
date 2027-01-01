@@ -1,4 +1,4 @@
-const CACHE_SURUMU = "v179-favorite-filter";
+const CACHE_SURUMU = "v180-location-default";
 const CACHE_ADI = `cisey-gezi-pages-${CACHE_SURUMU}`;
 
 const ONBELLEK_DOSYALARI = [
@@ -7,13 +7,13 @@ const ONBELLEK_DOSYALARI = [
   "./style.css",
   "./app.js",
   "./style.css?v=20270101-atlas-shell",
-  "./app.js?v=20270101-favorite-filter",
+  "./app.js?v=20270101-location-default",
   "./manifest.webmanifest",
   "./favicon.svg",
   "./atlas-icon-192.png",
   "./atlas-icon-512.png",
   "./atlas-shell.js",
-  "./atlas-shell.css",
+  "./atlas-shell.css?v=20270101-footer-rows",
   "./data/yerler.json",
   "./data/kumeler.json",
   "./vendor/leaflet.css",
