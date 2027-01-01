@@ -50,6 +50,43 @@
     }
   }
 
+  // The verified tomb duplicate was removed; preserve existing local/share votes.
+  const TOMB_ALIAS = "osm-way-331191334";
+  const TOMB_ID = "9016";
+  function normalizeTombVotes(votes) {
+    if (!votes || typeof votes !== "object" || !Object.prototype.hasOwnProperty.call(votes, TOMB_ALIAS)) return votes;
+    const next = {...votes};
+    if (!Object.prototype.hasOwnProperty.call(next, TOMB_ID)) next[TOMB_ID] = next[TOMB_ALIAS];
+    delete next[TOMB_ALIAS];
+    return next;
+  }
+  function normalizeTombFriend(friend) {
+    if (!friend || !["g", "b", "x"].some(key => Array.isArray(friend[key]) && friend[key].includes(TOMB_ALIAS))) return friend;
+    const next = {...friend};
+    const existing = ["g","b","x"].some(key => Array.isArray(friend[key]) && friend[key].includes(TOMB_ID));
+    let mapped = existing;
+    for (const key of ["g","b","x"]) {
+      const values = Array.isArray(friend[key]) ? friend[key] : [];
+      const alias = values.includes(TOMB_ALIAS);
+      next[key] = values.filter(id => id !== TOMB_ALIAS);
+      if (alias && !mapped) { next[key].push(TOMB_ID); mapped = true; }
+    }
+    return next;
+  }
+  function migratedVotes() {
+    const original = storageGet(STORAGE_KEYS.VOTES, {});
+    const next = normalizeTombVotes(original);
+    if (next !== original) storageSet(STORAGE_KEYS.VOTES, next);
+    return next;
+  }
+  function migratedFriends() {
+    const original = storageGet(STORAGE_KEYS.FRIENDS, []);
+    if (!Array.isArray(original)) return original;
+    const next = original.map(normalizeTombFriend);
+    if (next.some((value, i) => value !== original[i])) storageSet(STORAGE_KEYS.FRIENDS, next);
+    return next;
+  }
+
   function foldTr(text) {
     return String(text || "")
       .replace(/İ/g, "i")
@@ -137,12 +174,12 @@
     if (!obj || obj.v !== 1 || typeof obj.n !== "string") {
       throw new Error("Geçersiz paylaşım kodu biçimi");
     }
-    return {
+    return normalizeTombFriend({
       n: obj.n.trim() || "Arkadaş",
       g: Array.isArray(obj.g) ? obj.g.map(String) : [],
       b: Array.isArray(obj.b) ? obj.b.map(String) : [],
       x: Array.isArray(obj.x) ? obj.x.map(String) : [],
-    };
+    });
   }
 
   function haversineKm(lat1, lon1, lat2, lon2) {
@@ -188,9 +225,9 @@
     places: [],
     placesById: new Map(),
     extraLoaded: false,
-    votes: storageGet(STORAGE_KEYS.VOTES, {}),
+    votes: migratedVotes(),
     userName: storageGet(STORAGE_KEYS.NAME, ""),
-    friends: storageGet(STORAGE_KEYS.FRIENDS, []),
+    friends: migratedFriends(),
     filters: {
       search: "",
       sort: "puan",
