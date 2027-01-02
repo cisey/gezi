@@ -10,14 +10,14 @@
 
 **Kod lisansı:** [MIT](LICENSE), yalnızca `cisey` tarafından yazılan özgün kodu kapsar. Mekân verileri, puan ve yorum sayıları, harita, görseller ve üçüncü taraf kütüphaneler kendi kaynak koşullarına tabidir.
 
-**Türkiye genelinde 81 il ve 769 ilçeyi kapsayan, etkileşimli harita tabanlı gezi rehberi, puanlı keşif aracı ve günlük rota planlayıcısı.**
+**Türkiye genelinde 81 il ve 842 ilçeyi kapsayan, etkileşimli harita tabanlı gezi rehberi, puanlı keşif aracı ve günlük rota planlayıcısı.**
 
 Tamamen statik olarak çalışır — sunucu, veritabanı veya harita API anahtarı gerektirmez. Masaüstü ve mobil cihazlarda çevrimdışı PWA desteğiyle kullanılabilir.
 
 ### 🌐 Canlı Site
 
 - 👉 **Ana Uygulama & Planlayıcı:** [https://cisey.github.io/gezi/](https://cisey.github.io/gezi/)
-- 📚 **81 İl & 769 İlçe Rehberleri:** [https://cisey.github.io/gezi/rehberler/](https://cisey.github.io/gezi/rehberler/)
+- 📚 **81 İl & 842 İlçe Rehberleri:** [https://cisey.github.io/gezi/rehberler/](https://cisey.github.io/gezi/rehberler/)
 
 ### 29 Aralık 2026 · Seçili filtreler
 
@@ -26,13 +26,13 @@ Ana uygulamada etkin filtrelerin kaldırılabilir etiketleri ve mevcut sıfırla
 ### ✨ Öne Çıkan Özellikler
 
 - 🗺️ **Etkileşimli Kümelenmiş Harita:** Leaflet + MarkerCluster + OpenStreetMap altyapısı ile kategori renkli işaretçiler ve yakınlaşmaya göre otomatik kümeleme.
-- ☰ **Sol Rehber Menüsü:** Ana sayfanın solundan açılan menü ile 81 il ve 769 ilçe rehberine anlık arama, bağlamsal kısayol ve hızlı araçlarla tek tıkla erişim.
+- ☰ **Sol Rehber Menüsü:** Ana sayfanın solundan açılan menü ile 81 il ve 842 ilçe rehberine anlık arama, bağlamsal kısayol ve hızlı araçlarla tek tıkla erişim.
 - ⭐ **Google Haritalar puanı ve yorum sayısı** ile yerleri en yüksek puana veya en çok yoruma göre sıralama.
 - 🎛️ **Kapsamlı Süzgeçler:** İl/ilçe, kategori, alt tür, ziyaret süresi, dönem, minimum puan/yorum sayısı, **🎫 Müzekart**, **📍 Yakınımda** mesafe süzgeci ve oylama durumu (⭐ / 🤔 / ✖).
 - 🚶 **471 Yürünebilir Gezi Kümesi:** Birbirine yaklaşık 10 dakikalık yürüme mesafesindeki tarihi ve kültürel yoğunluk bölgelerini tek dokunuşla listeleme.
 - 🗓️ **Günlük Rota Planlayıcı & Dışa Aktarım:** Seçili yerleri gün sayısına ve günlük gezi süresine göre en yakın komşu rotasına bölme; **KML**, **CSV** ve metin olarak dışa aktarma.
 - 👥 **Sunucusuz Arkadaş Paylaşımı:** Beğenileri URL hash (`#k=...`) üzerinden kodlayarak arkadaşlarla birleştirme ve ortak liste planlama.
-- 📚 **851 Bağımsız İl & İlçe Rehberi:** Koyu/açık tema destekli, `En İyi` öneri kutulu, rastgele durak (`🎲 Nereye gitsem?`) ve harita sekmeli statik rehber sayfaları.
+- 📚 **924 Bağımsız İl & İlçe Rehberi:** Koyu/açık tema destekli, `En İyi` öneri kutulu, rastgele durak (`🎲 Nereye gitsem?`) ve harita sekmeli statik rehber sayfaları.
 - 📱 **Mobil Odaklı & Çevrimdışı PWA:** Service Worker önbelleği (`sw.js`) ve ayrıştırılmış veri yüklemesiyle hızlı açılış.
 
 - **Kültür Portalı** ile 3.534 resmî yer sayfasının aranabilir dizini. Haritada 2.324 yeni durak ve mevcut kayıtlarla 640 eşleşme bulunur. 535 eşleşme inceleme bekler, daha önce kaldırılan 35 kayıt dizinden açılabilir. [Kültür Portalı dizini](https://cisey.github.io/gezi/kultur-portali.html)
@@ -46,7 +46,7 @@ Ana uygulamada etkin filtrelerin kaldırılabilir etiketleri ve mevcut sıfırla
 | Google puanlı görünen yer | **4.866 (%55,3)** |
 | Doğrudan Google mekân kartı olan görünen yer | **1.622** |
 | Müzekartlı yerler (puanlı / toplam) | **377 / 414** |
-| Statik HTML rehberleri (`81 il + 769 ilçe + 1 dizin`) | **851** |
+| Statik HTML rehberleri (`81 il + 842 ilçe + 1 dizin`) | **924** |
 | Yürünebilir gezi kümesi ([kumeler.json](data/kumeler.json)) | **471** |
 
 Ana uygulama ve il/ilçe rehberleri Google bağlantısı için aynı veriyi kullanır. Sabit mekân kimliği bulunmadığında bağlantı yerin koordinatını açar. Birden çok durak aynı Google kartına bağlandığında puan yalnızca kartın hangi durağa ait olduğu belirlenebiliyorsa yayımlanır. Kalan eski puanlar derleme girdisindeki anlık görüntülerdir.
@@ -65,9 +65,9 @@ gezi-planlayici/
 │   ├── yerler_diger.json  # Tembel yüklenen gizli / düşük önemli 6.981 kayıt
 │   └── kumeler.json       # 471 yürünebilir küme
 ├── rehberler/
-│   ├── index.html         # 81 il & 769 ilçe dizin sayfası
+│   ├── index.html         # 81 il & 842 ilçe dizin sayfası
 │   ├── <Il>.html          # 81 il rehber sayfası
-│   ├── <Il>-<Ilce>.html   # 769 ilçe rehber sayfası
+│   ├── <Il>-<Ilce>.html   # 842 ilçe rehber sayfası
 │   ├── rehber.css         # Rehber sayfaları koyu/açık tema stili
 │   └── rehber.js          # Rehber filtreleme, sıralama ve Leaflet harita mantığı
 ├── vendor/                # Leaflet ve MarkerCluster yerel kütüphaneleri
@@ -126,14 +126,14 @@ python google_places_eslestir.py --il Ankara --limit 20
 
 **Code license:** [MIT](LICENSE), covering only original code written by `cisey`. Place data, ratings and review counts, maps, images and third-party libraries remain subject to their respective source terms.
 
-**An interactive map-based travel guide, rated discovery tool and daily route planner covering 81 provinces and 769 districts across Türkiye.**
+**An interactive map-based travel guide, rated discovery tool and daily route planner covering 81 provinces and 842 districts across Türkiye.**
 
 Works entirely as a static application — no server, database or map API key is required. Can be used on desktop and mobile devices with offline PWA support.
 
 ### 🌐 Live site
 
 - 👉 **Main application & planner:** [https://cisey.github.io/gezi/](https://cisey.github.io/gezi/)
-- 📚 **81 province & 769 district guides:** [https://cisey.github.io/gezi/rehberler/](https://cisey.github.io/gezi/rehberler/)
+- 📚 **81 province & 842 district guides:** [https://cisey.github.io/gezi/rehberler/](https://cisey.github.io/gezi/rehberler/)
 
 ### 29 December 2026 · Selected filters
 
@@ -142,13 +142,13 @@ The main application shows removable tags for active filters and the existing re
 ### ✨ Highlights
 
 - 🗺️ **Interactive clustered map:** Category-colored markers and automatic clustering according to zoom level using Leaflet + MarkerCluster + OpenStreetMap.
-- ☰ **Left guide menu:** Instant search, contextual shortcuts and quick tools in a menu opening from the left side of the homepage, giving one-click access to 81 province and 769 district guides.
+- ☰ **Left guide menu:** Instant search, contextual shortcuts and quick tools in a menu opening from the left side of the homepage, giving one-click access to 81 province and 842 district guides.
 - ⭐ Sort places by highest rating or most reviews with **Google Maps rating and review count**.
 - 🎛️ **Comprehensive filters:** Province/district, category, subtype, visit duration, period, minimum rating/review count, **🎫 Müzekart**, **📍 Nearby** distance filter and voting status (⭐ / 🤔 / ✖).
 - 🚶 **471 walkable travel clusters:** List historical and cultural concentration areas that are about a 10-minute walk from one another with a single tap.
 - 🗓️ **Daily route planner & export:** Divide selected places into nearest-neighbor routes according to the number of days and daily sightseeing duration; export as **KML**, **CSV** and text.
 - 👥 **Serverless sharing with friends:** Encode likes in the URL hash (`#k=...`) to combine them with friends' preferences and plan a shared list.
-- 📚 **851 independent province & district guides:** Static guide pages supporting dark/light themes, with a `Best` recommendations box, random stop (`🎲 Where should I go?`) and map tab.
+- 📚 **924 independent province & district guides:** Static guide pages supporting dark/light themes, with a `Best` recommendations box, random stop (`🎲 Where should I go?`) and map tab.
 - 📱 **Mobile-first & offline PWA:** Fast opening with the Service Worker cache (`sw.js`) and split data loading.
 
 - Searchable directory of 3,534 official place pages through the **Culture Portal**. There are 2,324 new stops on the map and 640 matches with existing records. 535 matches await review; 35 previously removed records can be opened from the directory. [Culture Portal directory](https://cisey.github.io/gezi/kultur-portali.html)
@@ -162,7 +162,7 @@ The main application shows removable tags for active filters and the existing re
 | Visible places with Google ratings | **4,866 (55.3%)** |
 | Visible places with a direct Google place card | **1,622** |
 | Places accepting Müzekart (rated / total) | **377 / 414** |
-| Static HTML guides (`81 provinces + 769 districts + 1 directory`) | **851** |
+| Static HTML guides (`81 provinces + 842 districts + 1 directory`) | **924** |
 | Walkable travel clusters ([kumeler.json](data/kumeler.json)) | **471** |
 
 The main application and province/district guides use the same data for Google links. When a stable place ID is unavailable, the link opens the location's coordinates. When multiple stops link to the same Google card, the rating is published only if it is possible to determine which stop the card belongs to. The remaining old ratings are snapshots from the compilation input.
@@ -181,9 +181,9 @@ gezi-planlayici/
 │   ├── yerler_diger.json  # 6,981 lazily loaded hidden / lower-priority records
 │   └── kumeler.json       # 471 walkable clusters
 ├── rehberler/
-│   ├── index.html         # 81 province & 769 district directory page
+│   ├── index.html         # 81 province & 842 district directory page
 │   ├── <Il>.html          # 81 province guide pages
-│   ├── <Il>-<Ilce>.html   # 769 district guide pages
+│   ├── <Il>-<Ilce>.html   # 842 district guide pages
 │   ├── rehber.css         # Guide page dark/light theme styling
 │   └── rehber.js          # Guide filtering, sorting and Leaflet map logic
 ├── vendor/                # Local Leaflet and MarkerCluster libraries
