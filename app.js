@@ -226,7 +226,6 @@
       cities: new Set(),
       districts: new Set(),
       groups: new Set(),
-      types: new Set(),
       durations: new Set(),
       periods: new Set(),
       together: "",
@@ -419,7 +418,6 @@
     if (ignoreKey !== "cities" && f.cities.size > 0 && !f.cities.has(place.city)) return false;
     if (ignoreKey !== "districts" && f.districts.size > 0 && !f.districts.has(place.district || UNKNOWN_DISTRICT)) return false;
     if (ignoreKey !== "groups" && f.groups.size > 0 && !f.groups.has(place.grup)) return false;
-    if (ignoreKey !== "types" && f.types.size > 0 && !f.types.has(place.tur)) return false;
     if (ignoreKey !== "durations" && f.durations.size > 0 && !f.durations.has(getDurationBucket(place.ziyaret_dk))) {
       return false;
     }
@@ -552,7 +550,6 @@
     if (f.districts.size) count++;
     if (f.status !== "all") count++;
     if (f.groups.size) count++;
-    if (f.types.size) count++;
     if (f.durations.size) count++;
     if (f.together) count++;
     if (f.minRating > 0) count++;
@@ -597,7 +594,7 @@
     const statusLabels = {g:"Favorilerim"};
     if (statusLabels[f.status]) add(statusLabels[f.status], () => f.status = "all");
     const durationLabels = {kisa:"Kısa (≤25 dk)", orta:"Orta (26–75 dk)", uzun:"Uzun (>75 dk)"};
-    for (const key of ["groups", "types", "durations"]) for (const value of f[key])
+    for (const key of ["groups", "durations"]) for (const value of f[key])
       add(key === "durations" ? durationLabels[value] || value : value, () => f[key].delete(value));
     const togetherLabels = {all_star:"Herkesin beğendiği", min2_star:"En az 2 kişi beğendi", no_x:"Kimsenin ✖ vermediği"};
     if (f.together && state.friends.length && togetherLabels[f.together]) add(togetherLabels[f.together], () => f.together = "");
@@ -784,21 +781,6 @@
     renderChipGroup("groupChips", sortedGroups, state.filters.groups, (grup) => {
       if (state.filters.groups.has(grup)) state.filters.groups.delete(grup);
       else state.filters.groups.add(grup);
-      applyFiltersAndRender();
-    });
-
-    // Türler
-    const typeCounts = new Map();
-    for (const p of state.places) {
-      if (state.filters.groups.size > 0 && !state.filters.groups.has(p.grup)) continue;
-      if (matchesBaseFilters(p, "types")) {
-        typeCounts.set(p.tur, (typeCounts.get(p.tur) || 0) + 1);
-      }
-    }
-    const sortedTypes = new Map([...typeCounts.entries()].sort((a, b) => a[0].localeCompare(b[0], "tr")));
-    renderChipGroup("typeChips", sortedTypes, state.filters.types, (tur) => {
-      if (state.filters.types.has(tur)) state.filters.types.delete(tur);
-      else state.filters.types.add(tur);
       applyFiltersAndRender();
     });
 
@@ -2075,7 +2057,6 @@ ${folders}
       state.filters.districts.clear();
       persistLocationPreference();
       state.filters.groups.clear();
-      state.filters.types.clear();
       state.filters.durations.clear();
       state.filters.periods.clear();
       state.filters.together = "";
