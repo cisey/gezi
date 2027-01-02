@@ -3,13 +3,14 @@
 import json
 from pathlib import Path
 
-from kultur_portali_birlestir import anahtar, portal_konumlarini_duzelt
+from kultur_portali_birlestir import anahtar, portal_konumlarini_duzelt, selimaga_yazim_duzelt
 
 
 KOK = Path(__file__).resolve().parent
 
 
 def sayfa_uret(portal, yerler):
+    portal = selimaga_yazim_duzelt(portal, yerler)
     portal_konumlarini_duzelt(yerler, portal)
     iller = {anahtar(y["city"]): y["city"] for y in yerler}
     baglantilar = {u: y for y in yerler for u in y.get("kultur_portali_url", [])}

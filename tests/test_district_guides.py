@@ -33,7 +33,12 @@ class DistrictGuideTests(unittest.TestCase):
         new=json.loads((ROOT/'data/yerler.json').read_text(encoding="utf-8"))
         self.assertEqual([r["id"] for r in old],[r["id"] for r in new])
         for a,b in zip(old,new):
-            self.assertEqual({k:v for k,v in a.items() if k!="district"},{k:v for k,v in b.items() if k!="district"})
+            if a["id"]=="kultur-d588866d8fbd90a0":
+                self.assertEqual((a["lat"],a["lon"]),(40.0064,38.8137))
+                self.assertEqual((b["lat"],b["lon"],b["district"]),(41.0064,38.8137,"Tirebolu"))
+                self.assertEqual({k:v for k,v in a.items() if k not in ("district","lat")},{k:v for k,v in b.items() if k not in ("district","lat")})
+            else:
+                self.assertEqual({k:v for k,v in a.items() if k!="district"},{k:v for k,v in b.items() if k!="district"})
             if a.get("district"):self.assertEqual(a["district"],b["district"])
         for r in new:
             if r["id"] in {"kultur-9d29d0b52a916b99","kultur-b43ee2fa23357867"}:self.assertFalse(r.get("district"))

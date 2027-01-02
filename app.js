@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const PLACES_DATA_URL = "./data/yerler.json?v=20270102-district-match";
+  const PLACES_DATA_URL = "./data/yerler.json?v=20270102-selimaga-pin";
   const STORAGE_KEYS = {
     VOTES: "gezi_votes_v1",
     NAME: "gezi_user_name_v1",

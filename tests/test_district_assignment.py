@@ -688,8 +688,29 @@ class ConflictScopeFollowupTests(unittest.TestCase):
             self.assertFalse(by[ident]["district"]);self.assertNotIn(ident,assignments)
 
 
+class SelimagaPinCorrectionTests(unittest.TestCase):
+    def test_correction_and_fingerprint(self):
+        ident="kultur-d588866d8fbd90a0"
+        rows=json.loads((ROOT/"data/yerler.json").read_text(encoding="utf-8"))
+        p=json.loads((ROOT/"data/kultur_portali.json").read_text(encoding="utf-8"))
+        mapping=ROOT/"data/district_assignments.json"
+        assignments=json.loads(mapping.read_text(encoding="utf-8"))["assignments"]
+        rr=[r for r in rows if r["id"]==ident]
+        self.assertEqual(len(rr),1)
+        row=rr[0];a=assignments[ident]
+        self.assertEqual((row["lat"],row["lon"],row["district"],row["city"]),(41.0064,38.8137,"Tirebolu","Giresun"))
+        source=p[row["kultur_portali_url"][0]]
+        self.assertEqual((source["lat"],source["lon"]),(40.0064,38.8137))
+        self.assertTrue(a["evidence"]["coordinates_changed"])
+        self.assertEqual(d.source_fingerprint(row,p),a["fingerprint"])
+        self.assertEqual(d.apply_approved([dict(row,district="",lat=40.0064)],p,mapping),0)
+        raw=[dict(row,district="")]
+        self.assertEqual(d.apply_approved(raw,p,mapping),1)
+        self.assertEqual(raw,rr)
+
+
 class MuseHeldFinalReviewTests(unittest.TestCase):
-    def test_eleven_new_verified_labels_and_eighty_six_held(self):
+    def test_eleven_new_verified_labels_and_remaining_held(self):
         rows=json.loads((ROOT/"data/yerler.json").read_text(encoding="utf-8"))
         portal=json.loads((ROOT/"data/kultur_portali.json").read_text(encoding="utf-8"))
         mapping=ROOT/"data/district_assignments.json"
@@ -722,7 +743,7 @@ class MuseHeldFinalReviewTests(unittest.TestCase):
             self.assertEqual(d.apply_approved([dict(raw[-1],lat=raw[-1]["lat"]+.001)],portal,mapping),0)
         self.assertEqual(d.apply_approved(raw,portal,mapping),len(expected))
         self.assertEqual(raw,[by[k] for k in expected])
-        for ident in ('kultur-9ec7271963a1ca6b', 'kultur-6aeb8483edd12e75', 'kultur-0e9380ed4eb0b1a5', 'kultur-3bb6dd105aee4161', 'kultur-33a98d9c128ae1bf', 'kultur-85119e650cdb9160', 'kultur-b0f0ba7cc9172701', 'kultur-b4dc548b9048e80b', 'kultur-a95dbb47bbcc6d97', 'kultur-e2e99b0e7849ab77', 'kultur-67420b869513fb5a', '1309', '1584', '2185', '270', '2974', '3235', '4817', '5074', '5089', '5138', '5296', '5298', '5309', '5311', '5340', '5377', '5601', '570', '571', 'kultur-0c175caa3e49287e', 'kultur-133e7a236c8f2b09', 'kultur-141e69fe88d25668', 'kultur-14aacaf58d18afab', 'kultur-1c6134c56085f103', 'kultur-1e515b6124ed451c', 'kultur-21311e37ae9583f8', 'kultur-aa7e25b0944b075f', 'kultur-adc48600ba486e28', 'kultur-af55c41c937da1a3', 'kultur-bdb548682375b542', 'kultur-c41214d7930ba7c2', 'kultur-c6cee915d7c4e83b', 'kultur-c6f879b8c5fe6cfc', 'kultur-cbdf4ba0f6193023', 'kultur-d2e2dcbb7045591e', 'kultur-d588866d8fbd90a0', 'kultur-d63de2a6ea4c2c64', 'kultur-d76a91dabb3a8907', 'kultur-db472dfdb9b7bbb9', 'kultur-e26eb53e892a275b', 'kultur-eded1105595f7732', 'kultur-f1619702e6177173', 'kultur-f7d9d1f082f93ee6', 'kultur-f8fe2845df06c963', 'kultur-f97e8e0690f3b0ba', 'kultur-ff78eb16a4105358', 'osm-node-3423637764', 'osm-relation-4297528', 'osm-way-1124859191', 'kultur-213420773218ce94', 'kultur-217387f4e573bca7', 'kultur-22919f88cef00254', 'kultur-2524cb51d3c6646d', 'kultur-3ebb26eb510e281f', 'kultur-419d89ec403e0c60', 'kultur-464cf0b32c33fec5', 'kultur-46679be3df6c696b', 'kultur-472565a002563fda', 'kultur-4cb68d2f057d0262', 'kultur-515c78ec0a129de3', 'kultur-574f4fa53968cbd7', 'kultur-61b5a08b10a821b0', 'kultur-61d64e2f7adc1e51', 'kultur-637f654e5ef3b18e', 'kultur-7251007cd7a0eb0a', 'kultur-76841da71b635f44', 'kultur-7c3fb0147ef92716', 'kultur-7efd78eea345a5da', 'kultur-7f183f06fdf7b543', 'kultur-80c57e7476c29948', 'kultur-8a0c546e3bae67d7', 'kultur-9853a49e4b3972e5', 'kultur-9b41cc63be3dc693', 'kultur-9d44c04aafe16962', 'kultur-a56f43fccd10182b'):
+        for ident in ('kultur-9ec7271963a1ca6b', 'kultur-6aeb8483edd12e75', 'kultur-0e9380ed4eb0b1a5', 'kultur-3bb6dd105aee4161', 'kultur-33a98d9c128ae1bf', 'kultur-85119e650cdb9160', 'kultur-b0f0ba7cc9172701', 'kultur-b4dc548b9048e80b', 'kultur-a95dbb47bbcc6d97', 'kultur-e2e99b0e7849ab77', 'kultur-67420b869513fb5a', '1309', '1584', '2185', '270', '2974', '3235', '4817', '5074', '5089', '5138', '5296', '5298', '5309', '5311', '5340', '5377', '5601', '570', '571', 'kultur-0c175caa3e49287e', 'kultur-133e7a236c8f2b09', 'kultur-141e69fe88d25668', 'kultur-14aacaf58d18afab', 'kultur-1c6134c56085f103', 'kultur-1e515b6124ed451c', 'kultur-21311e37ae9583f8', 'kultur-aa7e25b0944b075f', 'kultur-adc48600ba486e28', 'kultur-af55c41c937da1a3', 'kultur-bdb548682375b542', 'kultur-c41214d7930ba7c2', 'kultur-c6cee915d7c4e83b', 'kultur-c6f879b8c5fe6cfc', 'kultur-cbdf4ba0f6193023', 'kultur-d2e2dcbb7045591e', 'kultur-d63de2a6ea4c2c64', 'kultur-d76a91dabb3a8907', 'kultur-db472dfdb9b7bbb9', 'kultur-e26eb53e892a275b', 'kultur-eded1105595f7732', 'kultur-f1619702e6177173', 'kultur-f7d9d1f082f93ee6', 'kultur-f8fe2845df06c963', 'kultur-f97e8e0690f3b0ba', 'kultur-ff78eb16a4105358', 'osm-node-3423637764', 'osm-relation-4297528', 'osm-way-1124859191', 'kultur-213420773218ce94', 'kultur-217387f4e573bca7', 'kultur-22919f88cef00254', 'kultur-2524cb51d3c6646d', 'kultur-3ebb26eb510e281f', 'kultur-419d89ec403e0c60', 'kultur-464cf0b32c33fec5', 'kultur-46679be3df6c696b', 'kultur-472565a002563fda', 'kultur-4cb68d2f057d0262', 'kultur-515c78ec0a129de3', 'kultur-574f4fa53968cbd7', 'kultur-61b5a08b10a821b0', 'kultur-61d64e2f7adc1e51', 'kultur-637f654e5ef3b18e', 'kultur-7251007cd7a0eb0a', 'kultur-76841da71b635f44', 'kultur-7c3fb0147ef92716', 'kultur-7efd78eea345a5da', 'kultur-7f183f06fdf7b543', 'kultur-80c57e7476c29948', 'kultur-8a0c546e3bae67d7', 'kultur-9853a49e4b3972e5', 'kultur-9b41cc63be3dc693', 'kultur-9d44c04aafe16962', 'kultur-a56f43fccd10182b'):
             self.assertFalse(by[ident]["district"]);self.assertNotIn(ident,assignments)
         for ident,district in {'kultur-9050a3661c6997ff': 'Altındağ', 'kultur-7b6abf91a8e1c7cb': 'Merkez', 'kultur-882eedc6c6cf5e77': 'Süleymanpaşa'}.items():
             self.assertEqual(by[ident]["district"],district)
