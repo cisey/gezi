@@ -81,7 +81,8 @@ class KocaeliSakaryaDistrictPassTests(unittest.TestCase):
         mapping=ROOT/'data/district_assignments.json'
         assignments=json.loads(mapping.read_text(encoding='utf-8'))['assignments']
         selected=["kultur-2cf1ea3060436049","kultur-c4e61d471b1d0117","kultur-08989874776f8d2a","kultur-eb8fd6091ee0efeb","kultur-5e928a96929b9cda","kultur-93b7740f2d5ec9b9","kultur-eaf7ef74ba693caf","kultur-00092121b28e8c68","kultur-f7b832e1e07530fa","kultur-779d7f50939b114a","kultur-fd8615b65bb0bddf","kultur-91db7aaf5a60a315","kultur-46bec77b3318d848","kultur-db08d3270ec2893e","kultur-108a4f093250b149","kultur-1ad46eb89cb96b74","kultur-e629140f30540ae9","kultur-604b7300588280b8","kultur-ea383fd71a7e0322","kultur-46d07ef0c4ead99b","kultur-feac8cfba5f91279","kultur-520c89837aa3ca30","kultur-af6247f68018f94a","kultur-56de528a4f43aee0","kultur-1708faccca5825ab"]
-        held=["kultur-34f6c98a71edcbd5","kultur-649450b246dcd3b2","kultur-028e568977586745"]
+        held=["kultur-649450b246dcd3b2","kultur-028e568977586745"]
+        resolved="kultur-34f6c98a71edcbd5"
         index={r['id']:r for r in rows}
         self.assertEqual(len(selected),25)
         prior=[]
@@ -97,6 +98,18 @@ class KocaeliSakaryaDistrictPassTests(unittest.TestCase):
             prior.append(dict(r,district=''))
         self.assertEqual(d.apply_approved(prior,portal,mapping),25)
         self.assertEqual(prior,[index[k] for k in selected])
+        # Later independent Ministry evidence resolved the former Kuzuyayla hold.
+        r=index[resolved];a=assignments[resolved];ev=a['evidence']
+        self.assertEqual(r['district'],'Kartepe')
+        self.assertEqual(a['district'],r['district'])
+        self.assertEqual(a['fingerprint'],d.source_fingerprint(r,portal))
+        self.assertEqual(ev['independent_url'],'https://ekotaban.tarimorman.gov.tr/alan/250')
+        self.assertEqual(ev['boundary_candidate'],'Kartepe')
+        self.assertGreater(ev['boundary_distance_m'],d.MIN_MARGIN_M)
+        self.assertEqual(ev['official_source_kind'],'named_district')
+        raw=dict(r,district='')
+        self.assertEqual(d.apply_approved([raw],portal,mapping),1)
+        self.assertEqual(raw,r)
         for k in held:
             self.assertFalse(index[k]['district'])
             self.assertNotIn(k,assignments)
