@@ -180,4 +180,29 @@ class OfficialDistrictPass5Tests(unittest.TestCase):
         self.assertEqual(raw,[by_id[k] for k in selected])
         self.assertEqual(by_id["kultur-a4b815834c64a8fe"]["district"],"Kahta")
 
+class MerkezDistrictPass6Tests(unittest.TestCase):
+    def test_30_live_administrative_merkez_addresses(self):
+        rows=json.loads((ROOT/"data/yerler.json").read_text(encoding="utf-8"))
+        portal=json.loads((ROOT/"data/kultur_portali.json").read_text(encoding="utf-8"))
+        mapping=ROOT/"data/district_assignments.json"
+        assignments=json.loads(mapping.read_text(encoding="utf-8"))["assignments"]
+        selected=['kultur-59ed80a0761489dc', 'kultur-e5540d8db4e74013', 'kultur-a455bf7cb7a8472c', 'kultur-b17fe8f22771b1c6', 'kultur-cbdc30b235c22fc9', 'kultur-8689f13f5e99a3c9', 'kultur-d86503b575ad2577', 'kultur-586922a26e864384', 'kultur-c7ef7a8d534e60db', 'kultur-a6cc958f217b3b9b', 'kultur-e105496a8cfd001d', 'kultur-bc9c718c590e3d7a', 'kultur-0c673c929511054e', 'kultur-a8883c95ed2b8b44', 'kultur-2ef450534ae75371', 'kultur-c423d576913592cf', 'kultur-57e5e734d4135eff', 'kultur-8742b2254713ed42', 'kultur-98186ab934ee0a7e', 'kultur-6e96aaeb37ff4096', 'kultur-549700aa64e9b5b6', 'kultur-d574b494458f32f4', 'kultur-72f2f9bb16364937', 'kultur-2ca6e8bc448c0b5f', 'kultur-11a01ed0faa4046f', 'kultur-77945b84babdda4c', 'kultur-05c509981fa55021', 'kultur-e2dd247d70ea0e54', 'kultur-5cacb06d24d18f2e', 'kultur-3c73a8e3c081cafe']
+        self.assertEqual(len(set(selected)),30)
+        by_id={r["id"]:r for r in rows}
+        raw=[]
+        for ident in selected:
+            r=by_id[ident]; a=assignments[ident]; ev=a["evidence"]
+            self.assertEqual((a["district"],r["district"],ev["boundary_candidate"]),("Merkez",)*3)
+            self.assertEqual(a["city"],r["city"])
+            self.assertGreater(ev["boundary_distance_m"],d.MIN_MARGIN_M)
+            self.assertEqual(ev["portal_record"],r["kultur_portali_url"][0])
+            self.assertEqual(ev["live_review_url"],ev["portal_record"].replace("www.","beta."))
+            self.assertEqual(" ".join(ev["address_reviewed"].split())," ".join(portal[ev["portal_record"]]["adres"].split()))
+            self.assertIn("merkez",d.fold(ev["address_reviewed"]))
+            self.assertEqual(a["fingerprint"],d.source_fingerprint(r,portal))
+            raw.append(dict(r,district=""))
+            self.assertEqual(d.apply_approved([dict(raw[-1],lat=raw[-1]["lat"]+.001)],portal,mapping),0)
+        self.assertEqual(d.apply_approved(raw,portal,mapping),30)
+        self.assertEqual(raw,[by_id[k] for k in selected])
+
 if __name__=="__main__":unittest.main()
