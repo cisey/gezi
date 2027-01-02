@@ -274,4 +274,49 @@ class NearBoundaryOfficialDistrictTests(unittest.TestCase):
         self.assertEqual(d.apply_approved(raw,portal,mapping),73)
         self.assertEqual(raw,[by[k] for k in selected])
 
+
+class FinalFirstPassDistrictTests(unittest.TestCase):
+    def test_official_resolved_conflicts_and_coast_labels_not_pin_confirmation(self):
+        rows=json.loads((ROOT/"data/yerler.json").read_text(encoding="utf-8"))
+        portal=json.loads((ROOT/"data/kultur_portali.json").read_text(encoding="utf-8"))
+        mapping=ROOT/"data/district_assignments.json"
+        a=json.loads(mapping.read_text(encoding="utf-8"))["assignments"]
+        selected=['kultur-1cd469c0fd99a422', 'kultur-48174d8897cf0587', 'kultur-7eab616644aab23e', 'kultur-120f1db79f6adf14', 'kultur-aa0c63336030d13b', 'kultur-e811f3432615ccde', 'kultur-9d3f5dbae973d19f', 'kultur-9b870b265d9cd742', 'kultur-8ffda4b4386b86b6', 'kultur-8cb946079233e5f1', 'kultur-ec48c8ff43bba624', 'kultur-c9901188a4c37e26', 'kultur-53fad4785c8d82ba', 'kultur-1191a6fbc5501a8b', 'kultur-1cbb2006c108894f', 'kultur-c4f9e12f12632acf', 'kultur-c961127b2f48d03a', 'kultur-0838bd2032850381', 'kultur-ea1533434b371ffb', '4835', 'kultur-cf6eb6c6a2608b11', '4204', 'kultur-eb7b2037700a6e47', 'kultur-f3cb255bb7ee241c', '4777', 'osm-way-103821246']
+        by={r["id"]:r for r in rows}
+        self.assertEqual(len(set(selected)),26)
+        raw=[]; counts={}
+        for ident in selected:
+            r=by[ident]; x=a[ident]; ev=x["evidence"]
+            status=ev["geometry_status"]
+            counts[status]=counts.get(status,0)+1
+            self.assertEqual(x["district"],r["district"])
+            self.assertEqual(x["city"],r["city"])
+            if status=="address_conflict":
+                self.assertEqual(ev["method"],"manual_exact_official_resolved_address_conflict_pin_not_verified")
+                self.assertEqual(d.fold(ev["boundary_candidate"]),d.fold(r["district"]))
+                self.assertGreater(ev["boundary_distance_m"],d.MIN_MARGIN_M)
+                self.assertTrue(ev["archive_district_evidence"])
+            else:
+                self.assertEqual(status,"no_polygon")
+                self.assertEqual(ev["method"],"manual_exact_official_coast_island_no_polygon_pin_not_verified")
+                self.assertIsNone(ev["boundary_candidate"])
+                self.assertIsNone(ev["boundary_distance_m"])
+                self.assertEqual(ev["nearest_boundary"]["city"],r["city"])
+                self.assertEqual(d.fold(ev["nearest_boundary"]["district"]),d.fold(r["district"]))
+                self.assertGreaterEqual(ev["nearest_boundary"]["distance_m"],0)
+            self.assertEqual(d.MIN_MARGIN_M,150)
+            self.assertEqual(ev["portal_record"],r["kultur_portali_url"][0])
+            self.assertEqual(ev["archive_address"],portal[ev["portal_record"]]["adres"])
+            self.assertTrue(ev["independent_url"].startswith("https://"))
+            self.assertTrue(ev["independent_summary"])
+            self.assertEqual(x["fingerprint"],d.source_fingerprint(r,portal))
+            raw.append(dict(r,district=""))
+            self.assertEqual(d.apply_approved([dict(raw[-1],lat=raw[-1]["lat"]+.001)],portal,mapping),0)
+        self.assertEqual(counts,{"address_conflict":12,"no_polygon":14})
+        self.assertEqual(d.apply_approved(raw,portal,mapping),26)
+        self.assertEqual(raw,[by[k] for k in selected])
+        for ident in d.HOLD:
+            self.assertFalse(by[ident].get("district"))
+            self.assertNotIn(ident,a)
+
 if __name__=="__main__":unittest.main()
