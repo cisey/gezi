@@ -195,3 +195,7 @@ html[data-layout=mobile] .atlas-guide-shell #list .row .pt{width:72px}
 
 /* Keep the required district attribution compact on narrow phones. */
 @media(max-width:360px){html[data-layout=mobile] .layout-footer .footer-sources>div{line-height:13px}}
+
+/* Header is a neutral location control, not a category or active filter chip. */
+html[data-layout] .desktop-brand #ilSelect{background:var(--card2);border-color:var(--line);color:var(--ink)}
+html[data-layout] .desktop-brand #ilSelect:focus-visible{outline:3px solid var(--accent);outline-offset:2px}

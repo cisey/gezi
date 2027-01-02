@@ -93,6 +93,36 @@ class BrowserAudit(unittest.TestCase):
                 self.assertEqual(p.locator("html").get_attribute("data-tema"),"dark")
                 p.locator(".place-item").first.scroll_into_view_if_needed()
                 self.assertTrue(p.evaluate("document.documentElement.scrollWidth<=innerWidth"))
+    def test_header_city_selector_neutral_theme(self):
+        for w,h in [(320,800),(390,844),(1366,768)]:
+            with self.subTest(w=w,h=h):
+                p,_=self.page(w,h,seed_all=False)
+                select=p.locator("#ilSelect")
+                def verify():
+                    layout=select.evaluate("""el=>{
+                      const probe=document.createElement('span');
+                      probe.style.cssText='background:var(--card2);border:1px solid var(--line);color:var(--ink)';
+                      el.parentElement.append(probe);
+                      const a=getComputedStyle(el),b=getComputedStyle(probe),r=el.getBoundingClientRect();
+                      const result={actual:[a.backgroundColor,a.borderTopColor,a.color],expected:[b.backgroundColor,b.borderTopColor,b.color],width:r.width,height:r.height,inside:r.left>=0&&r.right<=innerWidth,theme:document.documentElement.dataset.tema};
+                      probe.remove();return result
+                    }""")
+                    self.assertEqual(layout["actual"],layout["expected"],layout)
+                    self.assertGreaterEqual(layout["height"],44)
+                    self.assertTrue(layout["inside"],layout)
+                self.assertEqual(select.input_value(),"Gaziantep")
+                verify()
+                select.select_option("")
+                verify()
+                select.select_option("Ankara")
+                verify()
+                p.locator(".atlas-theme-toggle").first.click()
+                self.assertEqual(p.locator("html").get_attribute("data-tema"),"dark")
+                verify()
+                select.select_option("")
+                verify()
+                select.select_option("Ankara")
+                verify()
     def marker_weight(self,p):
         return p.evaluate("""() => {
           const b=document.querySelector('#map').getBoundingClientRect();
