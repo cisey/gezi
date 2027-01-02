@@ -9,7 +9,7 @@
   --primary:var(--accent); --primary-dark:var(--accent); --primary-soft:var(--accent-soft);
   --warn-bg:#fef3c7; --warn-border:#f59e0b; --warn-text:#92400e;
   --danger:#b91c1c; --danger-bg:#fee2e2; --danger-text:#991b1b;
-  --star:#b45309; --star-bg:#fef3c7; --maybe:#1d4ed8; --maybe-bg:#dbeafe;
+  --rating:#92400e; --star:#b45309; --star-bg:#fef3c7; --maybe:#1d4ed8; --maybe-bg:#dbeafe;
   --no:#475569; --no-bg:#e2e8f0; --radius:12px; --shadow:0 6px 20px rgba(15,23,42,.12);
 }
 html[data-tema="dark"] {
@@ -20,7 +20,7 @@ html[data-tema="dark"] {
   --accent-soft:#183449; --gezi-soft:#173e35;
   --warn-bg:#412e17; --warn-border:#c88c24; --warn-text:#fde68a;
   --danger:#fda4af; --danger-bg:#49252c; --danger-text:#fecaca;
-  --star:#fbbf24; --star-bg:#412e17; --maybe:#bfdbfe; --maybe-bg:#263b59;
+  --rating:#fbbf24; --star:#fbbf24; --star-bg:#412e17; --maybe:#bfdbfe; --maybe-bg:#263b59;
   --no:#b6c0cd; --no-bg:#344153; --shadow:0 6px 20px rgba(0,0,0,.3);
 }
 
@@ -512,13 +512,13 @@ html, body {
   font-weight: 700;
   padding: 1px 6px;
   border-radius: 999px;
-  background: #fef9c3;
-  color: #854d0e;
+  background: transparent;
+  color: var(--rating);
 }
 
 .g-rating-chip {
-  background: #fef9c3;
-  color: #854d0e;
+  background: transparent;
+  color: var(--rating);
 }
 
 .place-item-sub {
@@ -1824,7 +1824,8 @@ html,body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Robo
 .place-item:hover{border-color:var(--line);border-left-color:var(--gezi);background:var(--card2)}
 .place-item-title{font-size:15px;line-height:1.32;font-weight:650}.place-item-sub{font-size:12px;line-height:1.35;gap:5px}
 .place-kind-label{color:var(--gezi);font-weight:600}.star-btn{color:var(--muted);min-width:44px;min-height:44px}
-.mzk-tag,.g-rating-tag,.g-rating-chip,.shared-tag{background:var(--warn-bg);color:var(--warn-text)}
+.mzk-tag,.shared-tag{background:var(--warn-bg);color:var(--warn-text)}
+.g-rating-tag,.g-rating-chip{background:transparent;color:var(--rating)}
 .hidden-reason-tag{background:var(--danger-bg);color:var(--danger-text)}
 .chip.active .chip-cnt{background:var(--card);color:var(--accent)}
 .offline-tile-note{background:var(--card);color:var(--muted)}

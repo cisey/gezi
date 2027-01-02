@@ -369,6 +369,26 @@ class BrowserAudit(unittest.TestCase):
                 self.assertEqual(p.locator("#navDrawer").get_attribute("aria-hidden"),"true")
                 p.locator("#navDrawer").wait_for(state="hidden", timeout=5000)
 
+    def assert_rating_plain(self, badge):
+        evidence=badge.evaluate("""el=>{
+          const style=getComputedStyle(el);
+          const parent=el.closest('.place-item,.modal-card');
+          const rgb=value=>value.match(/\\d+/g).slice(0,3).map(Number);
+          const linear=x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4};
+          const luminance=color=>rgb(color).map(linear).reduce((sum,x,i)=>sum+x*[.2126,.7152,.0722][i],0);
+          const fg=luminance(style.color);
+          const card=getComputedStyle(parent).backgroundColor;
+          const surface=luminance(card);
+          const probe=document.createElement('span');probe.style.background='var(--card2)';
+          parent.append(probe);const hover=luminance(getComputedStyle(probe).backgroundColor);probe.remove();
+          const ratio=bg=>(Math.max(bg,fg)+.05)/(Math.min(bg,fg)+.05);
+          return {bg:style.backgroundColor,fg:style.color,ratio:ratio(surface),hover:ratio(hover)}
+        }""")
+        self.assertEqual(evidence["bg"],"rgba(0, 0, 0, 0)")
+        self.assertEqual(evidence["fg"],"rgb(251, 191, 36)" if badge.evaluate("el=>document.documentElement.dataset.tema")=="dark" else "rgb(146, 64, 14)")
+        self.assertGreaterEqual(evidence["ratio"],4.5,evidence)
+        self.assertGreaterEqual(evidence["hover"],4.5,evidence)
+
     def test_archive_rating_compact_exact_count(self):
         for w,h in [(320,720),(390,844),(1366,768)]:
             p,_=self.page(w,h)
@@ -380,15 +400,21 @@ class BrowserAudit(unittest.TestCase):
                 badge=card.locator('.g-rating-tag');label=badge.inner_text()
                 self.assertRegex(label,r"^★ [0-9],[0-9] \([0-9.]+ oy\)$")
                 self.assertIn('Arşiv',badge.get_attribute('title'))
+                self.assert_rating_plain(badge)
+                mzk_colors=p.locator('.place-item .mzk-tag').evaluate_all('els=>els.map(el=>getComputedStyle(el).backgroundColor)')
+                self.assertTrue(all(c==('rgb(65, 46, 23)' if theme=='dark' else 'rgb(254, 243, 199)') for c in mzk_colors))
                 self.assertEqual(p.locator('.archive-rating-note').count(),1)
                 card.locator('.place-item-title').click()
                 chip=p.locator('.g-rating-chip');chip.wait_for();self.assertEqual(chip.inner_text(),label)
                 self.assertIn('Arşiv',chip.get_attribute('title'))
+                self.assert_rating_plain(chip)
                 p.goto(self.url+'rehberler/Ankara-Altindag.html')
                 p.locator('.atlas-guide-shell #list .pt b').first.wait_for()
                 self.assertEqual(p.locator('.archive-guide-note').count(),1)
                 self.assertRegex(p.locator('#list .pt b[title]').first.inner_text(),r"^★ [0-9],[0-9]$")
                 self.assertRegex(p.locator('#list .pt small[title]').first.inner_text(),r"^\([0-9.]+ oy\)$")
+                guide_colors=p.locator('#list .pt, #list .pt b[title], #list .pt small[title]').evaluate_all('els=>els.map(el=>getComputedStyle(el).backgroundColor)')
+                self.assertTrue(all(c=='rgba(0, 0, 0, 0)' for c in guide_colors))
                 self.assertFalse(p.evaluate('document.documentElement.scrollWidth>innerWidth'))
                 p.goto(self.url);p.locator('.place-item').first.wait_for()
 
