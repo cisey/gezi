@@ -1,4 +1,4 @@
-const CACHE_SURUMU = "v190-desktop-card-spacing";
+const CACHE_SURUMU = "v191-plain-rating";
 const CACHE_ADI = `cisey-gezi-pages-${CACHE_SURUMU}`;
 
 const ONBELLEK_DOSYALARI = [
@@ -6,7 +6,7 @@ const ONBELLEK_DOSYALARI = [
   "./index.html",
   "./style.css",
   "./app.js",
-  "./style.css?v=20270102-desktop-card-spacing",
+  "./style.css?v=20270102-plain-rating",
   "./app.js?v=20270102-district-match",
   "./manifest.webmanifest",
   "./favicon.svg",
