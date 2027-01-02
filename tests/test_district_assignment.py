@@ -364,4 +364,56 @@ class SecondPassOfficialDistrictTests(unittest.TestCase):
         self.assertEqual(d.apply_approved(raw,portal,mapping),43)
         self.assertEqual(raw,[by[k] for k in selected])
 
+
+class SecondPassRemainingDistrictTests(unittest.TestCase):
+    def test_second_pass_coast_boundary_and_address_labels(self):
+        rows=json.loads((ROOT/"data/yerler.json").read_text(encoding="utf-8"))
+        portal=json.loads((ROOT/"data/kultur_portali.json").read_text(encoding="utf-8"))
+        mapping=ROOT/"data/district_assignments.json"
+        assignments=json.loads(mapping.read_text(encoding="utf-8"))["assignments"]
+        selected=['1272', 'kultur-4c683f45e841152b', 'kultur-8c25a09a2d60542c', 'kultur-73a84c7eb3bec58b', 'kultur-e97f5228e9f4f77c', 'kultur-9136e9ae950d9e2d', 'kultur-842573816effb831', 'kultur-a70a41b385192f4a', 'kultur-7d94d79330404a9a', 'kultur-f985bf0385cc89cd', 'kultur-c40f4d1c74000216', 'kultur-9ace7311aa3b19a3', 'kultur-ca282694afc625d7', 'kultur-129b345e15265424', '6131', '5065', '4453']
+        by={r["id"]:r for r in rows}
+        self.assertEqual(len(set(selected)),17)
+        raw=[];counts={}
+        for ident in selected:
+            r=by[ident];x=assignments[ident];ev=x["evidence"];status=ev["geometry_status"]
+            counts[status]=counts.get(status,0)+1
+            self.assertEqual(x["city"],r["city"])
+            self.assertEqual(x["district"],r["district"])
+            self.assertEqual(d.MIN_MARGIN_M,150)
+            if status=="no_polygon":
+                self.assertEqual(ev["method"],"manual_second_pass_two_official_coast_existing_identity_no_polygon_pin_not_verified")
+                self.assertIsNone(ev["boundary_candidate"]);self.assertIsNone(ev["boundary_distance_m"])
+                self.assertEqual(ev["nearest_boundary"]["city"],r["city"])
+                self.assertEqual(d.fold(ev["nearest_boundary"]["district"]),d.fold(r["district"]))
+                self.assertGreaterEqual(ev["nearest_boundary"]["distance_m"],0)
+                self.assertFalse(ev["portal_record"]);self.assertFalse(ev["archive_address"])
+                self.assertEqual(ev["existing_identity"]["wikidata_id"],r["wikidata_id"])
+                self.assertEqual(ev["existing_identity"]["wikipedia_tr"],r["wikipedia_tr"])
+                self.assertEqual(sum(z.get("wikidata_id")==r["wikidata_id"] for z in rows),1)
+            else:
+                self.assertEqual(d.fold(ev["boundary_candidate"]),d.fold(r["district"]))
+                self.assertEqual(ev["portal_record"],r["kultur_portali_url"][0])
+                self.assertEqual(ev["archive_address"],portal[ev["portal_record"]]["adres"])
+                if status=="near_boundary":
+                    self.assertEqual(ev["method"],"manual_second_pass_exact_official_near_boundary_pin_not_verified")
+                    self.assertGreaterEqual(ev["boundary_distance_m"],0)
+                    self.assertLessEqual(ev["boundary_distance_m"],d.MIN_MARGIN_M)
+                else:
+                    self.assertEqual(status,"address_conflict")
+                    self.assertEqual(ev["method"],"manual_exact_official_resolved_address_conflict_pin_not_verified")
+                    self.assertGreater(ev["boundary_distance_m"],d.MIN_MARGIN_M)
+                    self.assertTrue(ev["archive_district_evidence"])
+            self.assertTrue(ev["independent_url"].startswith("https://"))
+            self.assertTrue(ev["supporting_url"].startswith("https://"))
+            self.assertNotEqual(ev["independent_url"],ev["supporting_url"])
+            self.assertEqual(x["fingerprint"],d.source_fingerprint(r,portal))
+            raw.append(dict(r,district=""))
+            self.assertEqual(d.apply_approved([dict(raw[-1],lat=raw[-1]["lat"]+.001)],portal,mapping),0)
+        self.assertEqual(counts,{"near_boundary":13,"no_polygon":3,"address_conflict":1})
+        self.assertEqual(d.apply_approved(raw,portal,mapping),17)
+        self.assertEqual(raw,[by[k] for k in selected])
+        self.assertFalse(by["kultur-89231ba629469641"]["district"])
+        self.assertNotIn("kultur-89231ba629469641",assignments)
+
 if __name__=="__main__":unittest.main()
