@@ -416,4 +416,37 @@ class SecondPassRemainingDistrictTests(unittest.TestCase):
         self.assertFalse(by["kultur-89231ba629469641"]["district"])
         self.assertNotIn("kultur-89231ba629469641",assignments)
 
+
+class ThirdPassIndependentDistrictTests(unittest.TestCase):
+    def test_exact_official_district_without_pin_change(self):
+        rows=json.loads((ROOT/"data/yerler.json").read_text(encoding="utf-8"))
+        portal=json.loads((ROOT/"data/kultur_portali.json").read_text(encoding="utf-8"))
+        mapping=ROOT/"data/district_assignments.json"
+        assignments=json.loads(mapping.read_text(encoding="utf-8"))["assignments"]
+        by={r["id"]:r for r in rows}
+        selected=['kultur-879a1d7e289a4580', 'kultur-97f26a75a2b6e6c4', 'kultur-e7892da200f15914', 'kultur-a470d4fa3292bf37', 'kultur-a16aa3c6e5c7e3d2', 'kultur-acb6937d6f06fb6d', 'kultur-dc62f23f7ba0e2f7', 'kultur-ca90280c7102bfbd']
+        self.assertEqual(len(selected),8)
+        raw=[]
+        for ident in selected:
+            r=by[ident];x=assignments[ident];ev=x["evidence"]
+            self.assertEqual(x["district"],r["district"])
+            self.assertEqual(x["city"],r["city"])
+            self.assertEqual(ev["method"],"manual_third_pass_new_official_named_district_existing_pin_unverified")
+            self.assertFalse(ev["boundary_rechecked"]);self.assertFalse(ev["coordinates_changed"])
+            self.assertEqual(ev["prior_status"],"geometry_only")
+            self.assertEqual(d.fold(ev["prior_candidate"]),d.fold(r["district"]))
+            self.assertEqual(ev["portal_record"],r["kultur_portali_url"][0])
+            self.assertEqual(ev["archive_address"],portal[ev["portal_record"]]["adres"])
+            self.assertTrue(ev["independent_url"].startswith("https://"))
+            self.assertTrue(ev["supporting_url"].startswith("https://"))
+            self.assertNotEqual(ev["independent_url"],ev["supporting_url"])
+            self.assertTrue(ev["identity_review"]);self.assertTrue(ev["prior_hold_reason"])
+            self.assertEqual(x["fingerprint"],d.source_fingerprint(r,portal))
+            raw.append(dict(r,district=""))
+            self.assertEqual(d.apply_approved([dict(raw[-1],lat=raw[-1]["lat"]+.001)],portal,mapping),0)
+        self.assertEqual(d.apply_approved(raw,portal,mapping),8)
+        self.assertEqual(raw,[by[k] for k in selected])
+        for ident in ("kultur-13ab80a336e8ab3b","kultur-30be306acb03b23d","kultur-2df377b33009a18a","kultur-2d8f9b6130f78477"):
+            self.assertFalse(by[ident]["district"]);self.assertNotIn(ident,assignments)
+
 if __name__=="__main__":unittest.main()
