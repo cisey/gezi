@@ -587,4 +587,36 @@ class MuseIndependentFollowupTests(unittest.TestCase):
         for ident in ("kultur-cfd60d1b2ba34b95","kultur-f47bdbe2e466bd96","kultur-de0c1842539a5260","kultur-ca7b5891a6bb17fb","3987","kultur-5a5c9b54e80d79b0","kultur-556786727dbf7fbd"):
             self.assertFalse(by[ident]["district"]);self.assertNotIn(ident,assignments)
 
+
+class MuseIndependentFinalReviewTests(unittest.TestCase):
+    def test_eight_exact_labels_and_retained_conflicts(self):
+        rows=json.loads((ROOT/"data/yerler.json").read_text(encoding="utf-8"))
+        portal=json.loads((ROOT/"data/kultur_portali.json").read_text(encoding="utf-8"))
+        mapping=ROOT/"data/district_assignments.json"
+        assignments=json.loads(mapping.read_text(encoding="utf-8"))["assignments"]
+        by={r["id"]:r for r in rows}
+        expected={'kultur-7f00cf041d945f98': ('Şehzadeler', 'geometry_only'), 'kultur-48a07712f22c7869': ('Merkez', 'geometry_only'), 'kultur-fb9918d6d64531c9': ('Merkez', 'geometry_only'), 'kultur-6820c19301b4c981': ('Merkez', 'geometry_only'), 'kultur-7d6600d8ab8d4dbe': ('Merkez', 'geometry_only'), 'kultur-ec462109cf309f7d': ('Merkez', 'geometry_only'), 'kultur-9dbdd682a5aaac69': ('Merkez', 'geometry_only'), 'kultur-8fdbbd2ca8a02eaf': ('Ayvalık', 'near_boundary')}
+        raw=[]
+        for ident,(district,status) in expected.items():
+            r=by[ident];a=assignments[ident];ev=a["evidence"]
+            self.assertEqual(r["district"],district)
+            self.assertEqual(r["district"],a["district"])
+            self.assertEqual(r["city"],a["city"])
+            self.assertEqual(ev["method"],"manual_muse_followup_official_named_district_existing_pin_unverified")
+            self.assertEqual(ev["prior_status"],status)
+            self.assertEqual(d.fold(ev["prior_candidate"]),d.fold(district))
+            self.assertFalse(ev["boundary_rechecked"]);self.assertFalse(ev["coordinates_changed"])
+            self.assertEqual(ev["portal_record"],r["kultur_portali_url"][0])
+            self.assertEqual(ev["archive_address"],portal[ev["portal_record"]]["adres"])
+            self.assertTrue(ev["independent_url"].startswith(("http://","https://")))
+            self.assertTrue(ev["supporting_url"].startswith("https://"))
+            self.assertNotEqual(ev["independent_url"],ev["supporting_url"])
+            self.assertEqual(a["fingerprint"],d.source_fingerprint(r,portal))
+            raw.append(dict(r,district=""))
+            self.assertEqual(d.apply_approved([dict(raw[-1],lat=raw[-1]["lat"]+.001)],portal,mapping),0)
+        self.assertEqual(d.apply_approved(raw,portal,mapping),len(expected))
+        self.assertEqual(raw,[by[k] for k in expected])
+        for ident in ("kultur-cfd60d1b2ba34b95","kultur-f47bdbe2e466bd96","kultur-de0c1842539a5260","kultur-ca7b5891a6bb17fb","3987","kultur-5a5c9b54e80d79b0","kultur-556786727dbf7fbd","kultur-798f51c064c451e6","kultur-030f64f548965278","kultur-bb09b2702663c4ab"):
+            self.assertFalse(by[ident]["district"]);self.assertNotIn(ident,assignments)
+
 if __name__=="__main__":unittest.main()
