@@ -86,6 +86,49 @@ class BuilderAudit(unittest.TestCase):
         self.assertEqual([r["kultur_portali_tur"] for r in rows], ["Sinagog","Havra","Mevlevihane"])
         self.assertEqual({r["grup"] for r in rows},{"Dini ve Mezar"})
 
+    def test_selimaga_exact_typo_and_immutable_raw_archive(self):
+        import copy
+        url=kp.SELIMAGA_URL
+        original={"url":url,"il_slug":"giresun","durum":"ok","baslik":"Tirebolu Selimağa Çeşmesi - Giresun","adres":kp.SELIMAGA_ADRES,"tur":"Çeşme","lat":40.0064,"lon":38.8137}
+        raw={url:copy.deepcopy(original)}
+        rows=[]
+        kp.birlestir(rows,raw,b.ILLER)
+        self.assertEqual(raw,{url:original})
+        self.assertEqual(len(rows),1)
+        row=rows[0]
+        self.assertEqual((row["id"],row["district"],row["lat"],row["lon"]),(kp.SELIMAGA_ID,"Tirebolu",41.0064,38.8137))
+        row["district"]=""
+        row["lat"]=40.0064
+        untouched=place("other")
+        rows.append(untouched)
+        frozen=copy.deepcopy(untouched)
+        kp.birlestir(rows,raw,b.ILLER)
+        self.assertEqual((row["district"],row["lat"],row["lon"]),("Tirebolu",41.0064,38.8137))
+        self.assertEqual(untouched,frozen)
+        self.assertEqual(raw,{url:original})
+        snapshot=copy.deepcopy(rows)
+        kp.birlestir(rows,raw,b.ILLER)
+        self.assertEqual(rows,snapshot)
+
+    def test_selimaga_exact_source_and_row_guards(self):
+        import copy
+        url=kp.SELIMAGA_URL
+        raw={"url":url,"il_slug":"giresun","adres":kp.SELIMAGA_ADRES,"lat":40.0064,"lon":38.8137}
+        row=place(kp.SELIMAGA_ID,"Tirebolu Selimağa Çeşmesi",40.0064,38.8137,"Giresun")
+        row["kultur_portali_url"]=[url]
+        for bad in ({"lat":40.5},{"lon":38.9},{"adres":"başka"},{"il_slug":"ordu"},{"url":"bad"}):
+            p={url:dict(raw,**bad)}; rr=[copy.deepcopy(row)]
+            old=copy.deepcopy((p,rr))
+            self.assertIs(kp.selimaga_yazim_duzelt(p,rr),p)
+            self.assertEqual((p,rr),old)
+        for bad in ({"lat":40.5},{"lon":38.9},{"district":"Espiye"},{"name":"başka"},{"city":"Ordu"},{"kultur_portali_url":[]}):
+            p={url:copy.deepcopy(raw)}; rr=[dict(row,**bad)]
+            old=copy.deepcopy((p,rr))
+            self.assertIs(kp.selimaga_yazim_duzelt(p,rr),p)
+            self.assertEqual((p,rr),old)
+        p={url:copy.deepcopy(raw)}; rr=[copy.deepcopy(row),copy.deepcopy(row)]
+        old=copy.deepcopy((p,rr));self.assertIs(kp.selimaga_yazim_duzelt(p,rr),p);self.assertEqual((p,rr),old)
+
     def test_g11_all_guides_canonical_current(self):
         import re
         for p in Path("rehberler").glob("*.html"):

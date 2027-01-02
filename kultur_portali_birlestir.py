@@ -22,6 +22,38 @@ def uzaklik(a, b):
     return 111.2 * math.hypot(a["lat"] - b["lat"], (a["lon"] - b["lon"]) * math.cos(lat))
 
 
+# One independently documented latitude typo; see docs/2027-01-02-selimaga-pin.md.
+SELIMAGA_URL = "https://www.kulturportali.gov.tr/turkiye/giresun/gezilecekyer/tirebolu-selimaga-cesmesi"
+SELIMAGA_ID = "kultur-d588866d8fbd90a0"
+SELIMAGA_ESKI = (40.0064, 38.8137)
+SELIMAGA_YENI = (41.0064, 38.8137)
+SELIMAGA_ADRES = "Çarşı Mahallesi Tirebolu/Giresun"
+
+
+def selimaga_yazim_duzelt(portal, yerler=()):
+    """Derive one correction without mutating the original portal source row."""
+    kaynak = portal.get(SELIMAGA_URL)
+    if not kaynak or kaynak.get("url") != SELIMAGA_URL or kaynak.get("il_slug") != "giresun" or kaynak.get("adres") != SELIMAGA_ADRES:
+        return portal
+    if (kaynak.get("lat"), kaynak.get("lon")) not in (SELIMAGA_ESKI, SELIMAGA_YENI):
+        return portal
+    hedef = [y for y in yerler if y.get("id") == SELIMAGA_ID]
+    if len(hedef) > 1:
+        return portal
+    if hedef:
+        y = hedef[0]
+        if (y.get("city") != "Giresun" or y.get("name") != "Tirebolu Selimağa Çeşmesi"
+                or SELIMAGA_URL not in y.get("kultur_portali_url", [])
+                or (y.get("lat"), y.get("lon")) not in (SELIMAGA_ESKI, SELIMAGA_YENI)
+                or y.get("district") not in ("", "Tirebolu")):
+            return portal
+        y["lat"], y["district"] = SELIMAGA_YENI[0], "Tirebolu"
+    # The accepted public archive keeps the old source coordinate unchanged.
+    corrected = dict(portal)
+    corrected[SELIMAGA_URL] = dict(kaynak, lat=SELIMAGA_YENI[0])
+    return corrected
+
+
 PORTAL_KONUM_DUZELTMELERI = {
     "https://www.kulturportali.gov.tr/turkiye/karaman/gezilecekyer/gokceseki-orenyeri": (
         "5126", "kultur-8a493da298378c24", "Gökçeseki Örenyeri (Philadelphia, Kilikya)",
@@ -54,6 +86,7 @@ def portal_konumlarini_duzelt(yerler, portal):
 
 
 def birlestir(yerler, portal, iller, haric_yerler=()):
+    portal = selimaga_yazim_duzelt(portal, yerler)
     portal_konumlarini_duzelt(yerler, portal)
     iller = {anahtar(il): il for il in iller}
     illere_gore = {}
@@ -143,4 +176,5 @@ def birlestir(yerler, portal, iller, haric_yerler=()):
         illere_gore.setdefault(il, []).append(yeni)
         mevcut_url[kaynak["url"]] = yeni
         rapor["yeni"].append(yeni)
+    selimaga_yazim_duzelt(portal, yerler)
     return rapor

@@ -1,4 +1,4 @@
-const CACHE_SURUMU = "v193-category-only";
+const CACHE_SURUMU = "v194-selimaga-pin";
 const CACHE_ADI = `cisey-gezi-pages-${CACHE_SURUMU}`;
 
 const ONBELLEK_DOSYALARI = [
@@ -14,7 +14,7 @@ const ONBELLEK_DOSYALARI = [
   "./atlas-icon-512.png",
   "./atlas-shell.js?v=20270101-compact-rating",
   "./atlas-shell.css?v=20270102-neutral-city",
-  "./data/yerler.json?v=20270102-district-match",
+  "./data/yerler.json?v=20270102-selimaga-pin",
   "./data/kumeler.json",
   "./vendor/leaflet.css",
   "./vendor/leaflet.js",
@@ -28,7 +28,7 @@ self.addEventListener("install", (event) => {
     const cache = await caches.open(CACHE_ADI);
     await cache.addAll(ONBELLEK_DOSYALARI.map(path => new Request(new URL(path, self.registration.scope), {cache: "reload"})));
     // Keep the legacy unversioned path offline-compatible without a second data download.
-    const places = await cache.match("./data/yerler.json?v=20270102-district-match");
+    const places = await cache.match("./data/yerler.json?v=20270102-selimaga-pin");
     if (places) await cache.put("./data/yerler.json", places);
     for (const file of ["atlas-shell.js","atlas-shell.css"]) {
       const response = await cache.match("./" + file + "?v=20270101-compact-rating");
