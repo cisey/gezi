@@ -1,0 +1,2346 @@
+{
+  "status": "candidate_only",
+  "basis": "cisey/gezi main 8796/284 blank, 2027-01-02",
+  "rules": {
+    "marker_allowed": false,
+    "route_allowed": false,
+    "coordinates_changed": false,
+    "scope_districts": "verified district membership only, not unique/physical POI",
+    "membership_complete": "false means only partial/unknown scope"
+  },
+  "counts": {
+    "district_collection": 20,
+    "multi_district": 33,
+    "broad_unknown": 17,
+    "multi_province": 16,
+    "route": 4
+  },
+  "records": [
+    {
+      "id": "kultur-6ea1f16d72dbe4a7",
+      "name": "Kirazlıdere Ve Gökçay Mesireliği",
+      "source_city": "Isparta",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "Isparta/Merkez"
+      ],
+      "scope_provinces": [
+        "Isparta"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/isparta/gezilecekyer/kirazlidere-ve-gokcay-mesireligi",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/isparta/gezilecekyer/kirazlidere-ve-gokcay-mesireligi"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-8c397cf5f38219d2",
+      "name": "Tarihi Kütahya Konakları",
+      "source_city": "Kütahya",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "Kütahya/Merkez"
+      ],
+      "scope_provinces": [
+        "Kütahya"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/kutahya/gezilecekyer/germiyan-sokagi-konaklari",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kutahya.bel.tr/tarihiyerler.asp?id=12&islem=goster",
+            "https://www.kulturportali.gov.tr/turkiye/kutahya/gezilecekyer/germiyan-sokagi-konaklari"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-653de71970089c9f",
+      "name": "Sarısu,Bağırganlı-Kandıra",
+      "source_city": "Kocaeli",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "Kocaeli/Kandıra"
+      ],
+      "scope_provinces": [
+        "Kocaeli"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/kocaeli/gezilecekyer/sarisubagirganli-kandira",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://kandira.bel.tr/icerik/dogal-guzellikler",
+            "https://www.kulturportali.gov.tr/turkiye/kocaeli/gezilecekyer/sarisubagirganli-kandira"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-b72f369ae6a2b70a",
+      "name": "Arsuz",
+      "source_city": "Hatay",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "Hatay/Arsuz"
+      ],
+      "scope_provinces": [
+        "Hatay"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/hatay/gezilecekyer/arsuz",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://hatay.ktb.gov.tr/TR-201540/arsuz.html",
+            "https://www.kulturportali.gov.tr/turkiye/hatay/gezilecekyer/arsuz"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-48e65a5dea6fa02f",
+      "name": "Tarihi Maraş Çarşıları",
+      "source_city": "Kahramanmaraş",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "Kahramanmaraş/Dulkadiroğlu"
+      ],
+      "scope_provinces": [
+        "Kahramanmaraş"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/kahramanmaras/gezilecekyer/tarihi-maras-carsilari",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/kahramanmaras/gezilecekyer/tarihi-maras-carsilari"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-ff1f7614f48c858e",
+      "name": "Tarihi Isparta Evleri",
+      "source_city": "Isparta",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "Isparta/Merkez"
+      ],
+      "scope_provinces": [
+        "Isparta"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/isparta/gezilecekyer/tarihi-isparta-evleri",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/isparta/gezilecekyer/tarihi-isparta-evleri"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-34f8901035f893a3",
+      "name": "İnebolu Evleri Ve Konakları",
+      "source_city": "Kastamonu",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "Kastamonu/İnebolu"
+      ],
+      "scope_provinces": [
+        "Kastamonu"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/kastamonu/gezilecekyer/nebolu-evler-ve-konaklari",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/kastamonu/gezilecekyer/nebolu-evler-ve-konaklari"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-022513159556cf58",
+      "name": "Eski Uşak Evleri",
+      "source_city": "Uşak",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "Uşak/Merkez"
+      ],
+      "scope_provinces": [
+        "Uşak"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/usak/gezilecekyer/eski-usak-konaklari",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/usak/gezilecekyer/eski-usak-konaklari"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-43730f434d84a3fc",
+      "name": "Geleneksel Muş Evleri",
+      "source_city": "Muş",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "Muş/Merkez"
+      ],
+      "scope_provinces": [
+        "Muş"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/mus/gezilecekyer/geleneksel-mus-evleri",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/mus/gezilecekyer/geleneksel-mus-evleri"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-9fda6f2b05e46725",
+      "name": "Kızılbük Ve Hayıtbük Koyları",
+      "source_city": "Muğla",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "Muğla/Datça"
+      ],
+      "scope_provinces": [
+        "Muğla"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/mugla/gezilecekyer/kizil-ve-hayit-bukler",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/mugla/gezilecekyer/kizil-ve-hayit-bukler"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-1808a672e45d065a",
+      "name": "Kırklareli'nin Tarihi Çeşmeleri",
+      "source_city": "Kırklareli",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "Kırklareli/Merkez"
+      ],
+      "scope_provinces": [
+        "Kırklareli"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/kirklareli/gezilecekyer/kirklarelnn-tarh-cesmeler",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/kirklareli/gezilecekyer/kirklarelnn-tarh-cesmeler"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-9b41cc63be3dc693",
+      "name": "Gümüşhane Konakları",
+      "source_city": "Gümüşhane",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "Gümüşhane/Merkez"
+      ],
+      "scope_provinces": [
+        "Gümüşhane"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/gumushane/gezilecekyer/gumushane-konaklari",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://www.gumushane.gov.tr/gumushane-konaklari"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-85119e650cdb9160",
+      "name": "Tarihi Afyon Evi",
+      "source_city": "Afyonkarahisar",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "Afyonkarahisar/Merkez"
+      ],
+      "scope_provinces": [
+        "Afyonkarahisar"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/afyonkarahisar/gezilecekyer/kentsel-sit",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://www.afyondayiz.gov.tr/afyonkarahisar-da-1-gun/"
+          ]
+        }
+      ],
+      "extra_source": " ; https://korumakurullari.ktb.gov.tr/TR-397321/mayis.html",
+      "note": "Resmî turizm kaynağı Afyon kent merkezi/kentsel sit; tek ev değil."
+    },
+    {
+      "id": "kultur-58909211f58d863a",
+      "name": "Perşembe - Sakin Şehir",
+      "source_city": "Ordu",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "Ordu/Perşembe"
+      ],
+      "scope_provinces": [
+        "Ordu"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/ordu/gezilecekyer/persembe---cittaslow",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-21.md",
+          "urls": []
+        }
+      ],
+      "extra_source": "https://www.ordu.gov.tr/persembe",
+      "note": ""
+    },
+    {
+      "id": "kultur-84ba4ff7be6f39b6",
+      "name": "Halfeti",
+      "source_city": "Şanlıurfa",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "Şanlıurfa/Halfeti"
+      ],
+      "scope_provinces": [
+        "Şanlıurfa"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/sanliurfa/gezilecekyer/halfeti-1",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-22.md",
+          "urls": [
+            "https://www.sanliurfa.bel.tr/icerik/227/624/halfeti"
+          ]
+        }
+      ],
+      "extra_source": "https://www.sanliurfa.bel.tr/icerik/227/624/halfeti",
+      "note": ""
+    },
+    {
+      "id": "kultur-5f27d4ce13fe2e65",
+      "name": "Bornova",
+      "source_city": "İzmir",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "İzmir/Bornova"
+      ],
+      "scope_provinces": [
+        "İzmir"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/izmir/gezilecekyer/bornova",
+      "evidence": [],
+      "extra_source": "https://www.izmir.gov.tr/bornova ; https://izmir.ktb.gov.tr/TR-77444/bornova.html",
+      "note": ""
+    },
+    {
+      "id": "kultur-599a077086f2b69d",
+      "name": "Selçuk– Şirince Köyü",
+      "source_city": "İzmir",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "İzmir/Selçuk"
+      ],
+      "scope_provinces": [
+        "İzmir"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/izmir/gezilecekyer/selcuk-sirince-koyu",
+      "evidence": [],
+      "extra_source": "https://izmir.ktb.gov.tr/TR-353670/sirince-2023-yilinin-en-iyi-turizm-koyu-secildi.html",
+      "note": ""
+    },
+    {
+      "id": "kultur-e8b9cdff13a274f8",
+      "name": "Kıyıköy",
+      "source_city": "Kırklareli",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "Kırklareli/Vize"
+      ],
+      "scope_provinces": [
+        "Kırklareli"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/kirklareli/gezilecekyer/karadeniz-sahili-kiyikoy",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-21.md",
+          "urls": []
+        }
+      ],
+      "extra_source": "https://kirklareli.meb.gov.tr/meb_iys_dosyalar/2021_08/02141255_YEHRYMYZ_KIRKLARELY.pdf#page=91",
+      "note": ""
+    },
+    {
+      "id": "kultur-bb30950c9b0d6b78",
+      "name": "Alsancak Kordonboyu",
+      "source_city": "İzmir",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "İzmir/Konak"
+      ],
+      "scope_provinces": [
+        "İzmir"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/izmir/gezilecekyer/alsancak-kordonboyu",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-21.md",
+          "urls": []
+        }
+      ],
+      "extra_source": "https://izmir.ktb.gov.tr/EN-110164/konak.html",
+      "note": ""
+    },
+    {
+      "id": "kultur-c3a15a1007e0eae4",
+      "name": "Havra Sokağı Ve Havralar",
+      "source_city": "İzmir",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "İzmir/Konak"
+      ],
+      "scope_provinces": [
+        "İzmir"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/izmir/gezilecekyer/havra-sokagi-ve-havralar",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-21.md",
+          "urls": []
+        }
+      ],
+      "extra_source": "https://www.izmir.bel.tr/tr/KararDetayi/29080 ; https://izmir.bel.tr/tr/Projeler/1558/4",
+      "note": ""
+    },
+    {
+      "id": "kultur-56cf899993ab6e08",
+      "name": "Serindere Kanyonu",
+      "source_city": "Kocaeli",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Kocaeli/Başiskele",
+        "Kocaeli/Kartepe"
+      ],
+      "scope_provinces": [
+        "Kocaeli"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/kocaeli/gezilecekyer/serindere-kanyonu",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/kocaeli/gezilecekyer/serindere-kanyonu"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-4c8869ee2110a63b",
+      "name": "Tabyalar",
+      "source_city": "Erzurum",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Erzurum/Yakutiye",
+        "Erzurum/Palandöken"
+      ],
+      "scope_provinces": [
+        "Erzurum"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/erzurum/gezilecekyer/erzurum-tabyalar",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/erzurum/gezilecekyer/erzurum-tabyalar"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-118b92e3931ada53",
+      "name": "Germir-Tavlusun Ve Derevenk Vadisi",
+      "source_city": "Kayseri",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Kayseri/Melikgazi",
+        "Kayseri/Talas"
+      ],
+      "scope_provinces": [
+        "Kayseri"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/kayseri/gezilecekyer/germir-tavlusun-ve-derevenk-vadisi",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/kayseri/gezilecekyer/germir-tavlusun-ve-derevenk-vadisi"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-89231ba629469641",
+      "name": "100. Yıl Atatürk Kültür Parkı",
+      "source_city": "Gaziantep",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Gaziantep/Şahinbey",
+        "Gaziantep/Şehitkamil"
+      ],
+      "scope_provinces": [
+        "Gaziantep"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/gaziantep/gezilecekyer/100-yil-ataturk-kultur-parki",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/gaziantep/gezilecekyer/100-yil-ataturk-kultur-parki"
+          ]
+        }
+      ],
+      "extra_source": "https://www.gaziantep.bel.tr/en/haberler/bu-proje-turkiyeye-ornek-olacak ; https://dosya.gaziantep.bel.tr/uploads/2025/11/2025-yili-ekim-ayi-2birlesim-meclis-kararlari.pdf#page=3",
+      "note": ""
+    },
+    {
+      "id": "kultur-cf89f12c97e6c9bc",
+      "name": "Yunus Emre Türbeleri",
+      "source_city": "Afyonkarahisar",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Afyonkarahisar/Sandıklı",
+        "Afyonkarahisar/İhsaniye"
+      ],
+      "scope_provinces": [
+        "Afyonkarahisar"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/afyonkarahisar/gezilecekyer/yunus-emre-turbeleri",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/afyonkarahisar/gezilecekyer/yunus-emre-turbeleri"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-42346d7f9ee5cf41",
+      "name": "Dağlık Frigya Porsuk Vadisi",
+      "source_city": "Eskişehir",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Eskişehir/Tepebaşı",
+        "Eskişehir/Odunpazarı"
+      ],
+      "scope_provinces": [
+        "Eskişehir"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/eskisehir/gezilecekyer/daglik-frigya-porsuk-vadisi",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://eskisehir.ktb.gov.tr/TR-70883/kus-gozlemciligi.html",
+            "https://www.kulturportali.gov.tr/turkiye/eskisehir/gezilecekyer/daglik-frigya-porsuk-vadisi"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-217387f4e573bca7",
+      "name": "Nif Dağı",
+      "source_city": "İzmir",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "İzmir/Kemalpaşa",
+        "İzmir/Torbalı",
+        "İzmir/Buca"
+      ],
+      "scope_provinces": [
+        "İzmir"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/izmir/gezilecekyer/kemalpasa-nif-dagi",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://www.torbali.gov.tr/nif-dagi-kazisi",
+            "https://izmir.ktb.gov.tr/TR-77170/nif-dagi-kazisi--kemalpasa.html"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-472565a002563fda",
+      "name": "At-Koç-Koyun Biçimli Mezar Taşları",
+      "source_city": "Tunceli",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Tunceli/Hozat",
+        "Tunceli/Mazgirt",
+        "Tunceli/Pertek",
+        "Tunceli/Pülümür",
+        "Tunceli/Nazımiye",
+        "Tunceli/Ovacık"
+      ],
+      "scope_provinces": [
+        "Tunceli"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/tunceli/gezilecekyer/koc-koyun-bcml-mezar-taslari",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://tunceli.ktb.gov.tr/TR-57330/mezar-taslari.html"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-4cb68d2f057d0262",
+      "name": "İzmir Kuş Cenneti",
+      "source_city": "İzmir",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "İzmir/Çiğli",
+        "İzmir/Menemen"
+      ],
+      "scope_provinces": [
+        "İzmir"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/izmir/gezilecekyer/zmir-kus-cenneti",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://bolge4.tarimorman.gov.tr/Documents/Gediz%20Deltas%C4%B1%20%28%C4%B0zmir%20Ku%C5%9F%20Cenneti%29.pdf#page=1",
+            "https://cigli.gov.tr/kus-cenneti"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": "Kuş cenneti dar kapsamı Çiğli/Menemen; DKMP geniş Gediz Deltası ayrıca Karşıyaka/Foça, dar alanla karıştırılmasın."
+    },
+    {
+      "id": "kultur-515c78ec0a129de3",
+      "name": "Kayseri Mesire Yerleri",
+      "source_city": "Kayseri",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Kayseri/Talas"
+      ],
+      "scope_provinces": [
+        "Kayseri"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/kayseri/gezilecekyer/mesire-yerleri",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://kayseri.ktb.gov.tr/TR-182996/mesire-yerleri.html"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-419d89ec403e0c60",
+      "name": "Muğla Yaylaları",
+      "source_city": "Muğla",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Muğla/Kavaklıdere",
+        "Muğla/Menteşe"
+      ],
+      "scope_provinces": [
+        "Muğla"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/mugla/gezilecekyer/yaylalar",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://mugla.ktb.gov.tr/TR-296393/nereye-gidilir.html",
+            "https://mugla.ktb.gov.tr/TR-296576/nereye-gidilir.html"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-9853a49e4b3972e5",
+      "name": "Rize'nin Köprüleri",
+      "source_city": "Rize",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Rize/Ardeşen",
+        "Rize/Çamlıhemşin"
+      ],
+      "scope_provinces": [
+        "Rize"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/rize/gezilecekyer/kopruler649459",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://beta.kulturportali.gov.tr/turkiye/rize/gezilecekyer/kopruler649459",
+            "https://www.xn--anadoluajans-d5b.gov.tr/tr/kultur/rizenin-tarihi-kemer-kopruleri-artik-turizme-hizmet-ediyor/2604798"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-76841da71b635f44",
+      "name": "Acarlar Longozu",
+      "source_city": "Sakarya",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Sakarya/Karasu",
+        "Sakarya/Kaynarca"
+      ],
+      "scope_provinces": [
+        "Sakarya"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/sakarya/gezilecekyer/acarlar-longozu",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/02/20260228-4-9.pdf#page=3",
+            "https://bolge1.tarimorman.gov.tr/Menu/48/Sulak-Alanlar"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-9d44c04aafe16962",
+      "name": "Maden Deresi Ve Şelalesi",
+      "source_city": "Sakarya",
+      "scope_type": "broad_unknown",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Sakarya"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/sakarya/gezilecekyer/maden-deresi-selalesi-ve-mesire-alani",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://sakarya.gov.tr/maden-deresi",
+            "https://kocaali.gov.tr/maden-deresi"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": "Karasu/Kocaali tanıtımı ve eski pin çelişkisi; dereden tek mesire/şelale ayrımı kesinleşmedi."
+    },
+    {
+      "id": "kultur-8a0c546e3bae67d7",
+      "name": "Pülümür Vadisi",
+      "source_city": "Tunceli",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Tunceli/Merkez",
+        "Tunceli/Pülümür"
+      ],
+      "scope_provinces": [
+        "Tunceli"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/tunceli/gezilecekyer/pulumur-vadisi",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://tunceli.ktb.gov.tr/TR-57337/pulumur-cayi-vadisi.html"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-1c6134c56085f103",
+      "name": "Balık Gölü",
+      "source_city": "Ağrı",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Ağrı/Taşlıçay",
+        "Ağrı/Doğubayazıt"
+      ],
+      "scope_provinces": [
+        "Ağrı"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/agri/gezilecekyer/balik-golu",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://agri.ktb.gov.tr/TR-122248/balik-golu.html"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-d76a91dabb3a8907",
+      "name": "Harmankaya Kanyonu",
+      "source_city": "Bilecik",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Bilecik/Yenipazar",
+        "Bilecik/İnhisar"
+      ],
+      "scope_provinces": [
+        "Bilecik"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/bilecik/gezilecekyer/harmankaya-kanyonu",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://bolge2.tarimorman.gov.tr/Sayfalar/Detay.aspx?TermId=dcbda54d-586f-4170-8f13-9bd6f4df4eed&TermSetId=d2927d63-5e60-4534-a7e4-475f94d70efb&TermStoreId=368e785b-af33-487d-a98d-c11d5495130b&UrlSuffix=152%2FBilecik-Harmankaya-Kanyonu-Tabiat-Parki",
+            "https://bilecik.ktb.gov.tr/TR-69131/sportif-etkinlikler.html"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-21311e37ae9583f8",
+      "name": "Nemrut Krater Gölü",
+      "source_city": "Bitlis",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Bitlis/Tatvan",
+        "Bitlis/Ahlat",
+        "Bitlis/Güroymak"
+      ],
+      "scope_provinces": [
+        "Bitlis"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/bitlis/gezilecekyer/nemrut-krater-golu-",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://www.tarimorman.gov.tr/DKMP/Belgeler/Peyzaj%20E-Kitap/3-%20ramsar%20alanlar_%C4%B0%C3%87%20SAYFALAR.pdf#page=163",
+            "https://okuldisiogrenme.eba.gov.tr/mekan-detay/nemrut-dagi-tabiat-parki-ve-ramsar-alani-67"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-d63de2a6ea4c2c64",
+      "name": "Honaz Dağı Milli Parkı",
+      "source_city": "Denizli",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Denizli/Honaz",
+        "Denizli/Pamukkale",
+        "Denizli/Serinhisar"
+      ],
+      "scope_provinces": [
+        "Denizli"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/denizli/gezilecekyer/honaz-dagi-milli-parki",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://beta.kulturportali.gov.tr/turkiye/denizli/gezilecekyer/honaz-dagi-milli-parki"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-bdb548682375b542",
+      "name": "Karçal Dağları",
+      "source_city": "Artvin",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Artvin/Borçka",
+        "Artvin/Şavşat"
+      ],
+      "scope_provinces": [
+        "Artvin"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/artvin/gezilecekyer/karcal-daglari",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://beta.kulturportali.gov.tr/turkiye/artvin/gezilecekyer/karcal-daglari"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-f97e8e0690f3b0ba",
+      "name": "Tarihi Evler",
+      "source_city": "Kırıkkale",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Kırıkkale/Keskin",
+        "Kırıkkale/Merkez"
+      ],
+      "scope_provinces": [
+        "Kırıkkale"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/kirikkale/gezilecekyer/tarihi-evler",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://beta.kulturportali.gov.tr/turkiye/kirikkale/gezilecekyer/tarihi-evler"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-af55c41c937da1a3",
+      "name": "Ganos Dağları",
+      "source_city": "Tekirdağ",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Tekirdağ/Şarköy",
+        "Tekirdağ/Süleymanpaşa"
+      ],
+      "scope_provinces": [
+        "Tekirdağ"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/tekirdag/gezilecekyer/ganos-daglari",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://beta.kulturportali.gov.tr/turkiye/tekirdag/gezilecekyer/ganos-daglari"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-de00048907650941",
+      "name": "Dedegöl Dağı",
+      "source_city": "Isparta",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Isparta/Aksu",
+        "Isparta/Yenişarbademli"
+      ],
+      "scope_provinces": [
+        "Isparta"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/isparta/gezilecekyer/dedegol-dagi-1",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-22.md",
+          "urls": [
+            "https://www.baka.gov.tr/isparta-yi-kesfet"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-66e01152579f4673",
+      "name": "Hazar Gölü",
+      "source_city": "Elazığ",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Elazığ/Sivrice",
+        "Elazığ/Maden"
+      ],
+      "scope_provinces": [
+        "Elazığ"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/elazig/gezilecekyer/hazar-golu",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-22.md",
+          "urls": [
+            "https://webdosya.csb.gov.tr/db/tabiat/duyurular/ilan_metni_20231227042527.pdf#page=1"
+          ]
+        }
+      ],
+      "extra_source": "https://www.elazig.gov.tr/yamac-parasutu-ve-tekne-turlari",
+      "note": "Sivrice–Maden kıyı uzanımı; Bakanlık havza Merkez'i de içerir ancak göl bütününe Merkez idari etiketi eklenmedi."
+    },
+    {
+      "id": "kultur-0bb442b13f7f2753",
+      "name": "Taşyaran Vadisi",
+      "source_city": "Uşak",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Uşak/Merkez",
+        "Uşak/Eşme"
+      ],
+      "scope_provinces": [
+        "Uşak"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/usak/gezilecekyer/tasyaran-vadisi",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-22.md",
+          "urls": [
+            "https://ekotaban.tarimorman.gov.tr/alan/415"
+          ]
+        }
+      ],
+      "extra_source": "https://ekotaban.tarimorman.gov.tr/alan/415",
+      "note": ""
+    },
+    {
+      "id": "kultur-db3d7d344f250123",
+      "name": "Beyazsu",
+      "source_city": "Mardin",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Mardin/Midyat",
+        "Mardin/Nusaybin"
+      ],
+      "scope_provinces": [
+        "Mardin"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/mardin/gezilecekyer/beyazsu",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-21.md",
+          "urls": []
+        }
+      ],
+      "extra_source": "https://mardin.ktb.gov.tr/TR-311896/cag-cag-suyu-ve-vadisi.html",
+      "note": ""
+    },
+    {
+      "id": "kultur-ba343b0d0fe5cb26",
+      "name": "Uludağ Milli Parkı",
+      "source_city": "Bursa",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Bursa/Yıldırım",
+        "Bursa/Kestel",
+        "Bursa/Osmangazi"
+      ],
+      "scope_provinces": [
+        "Bursa"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/bursa/gezilecekyer/uludag-milli-parki",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-22.md",
+          "urls": [
+            "https://bolge2.tarimorman.gov.tr/Documents/Bursa%20Korunan%20Alanlar.pdf#page=3"
+          ]
+        }
+      ],
+      "extra_source": "https://bolge2.tarimorman.gov.tr/Documents/Bursa%20Korunan%20Alanlar.pdf#page=3",
+      "note": ""
+    },
+    {
+      "id": "kultur-61b5a08b10a821b0",
+      "name": "Sahiller",
+      "source_city": "Samsun",
+      "scope_type": "multi_district",
+      "scope_districts": [
+        "Samsun/Yakakent",
+        "Samsun/Terme"
+      ],
+      "scope_provinces": [
+        "Samsun"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/samsun/gezilecekyer/sahiller",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://samsun.gov.tr/ilimizde-yuzme-alani-ilan-edilmis-ve-cankurtaran-hizmeti-verilen-bolgesahiller"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-db472dfdb9b7bbb9",
+      "name": "Düzce Şelaleleri",
+      "source_city": "Düzce",
+      "scope_type": "multi_district",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Düzce"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/selaleler-1",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://beta.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/selaleler-1"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-c6f879b8c5fe6cfc",
+      "name": "Düzce'nin Yaylaları",
+      "source_city": "Düzce",
+      "scope_type": "multi_district",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Düzce"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/trans-yayla-turizmi",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://duzce.ktb.gov.tr/TR-70732/yayla-turizmi.html"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-3ebb26eb510e281f",
+      "name": "Tümülüsler",
+      "source_city": "Kırklareli",
+      "scope_type": "multi_district",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Kırklareli"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/kirklareli/gezilecekyer/tumulusler",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://beta.kulturportali.gov.tr/turkiye/kirklareli/gezilecekyer/tumulusler"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-46679be3df6c696b",
+      "name": "Bozok Yaylası",
+      "source_city": "Yozgat",
+      "scope_type": "multi_district",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Yozgat"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/yozgat/gezilecekyer/bozok-yaylasi",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://beta.kulturportali.gov.tr/turkiye/yozgat/gezilecekyer/bozok-yaylasi"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-1e515b6124ed451c",
+      "name": "Samsun Plajları",
+      "source_city": "Samsun",
+      "scope_type": "multi_district",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Samsun"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/samsun/gezilecekyer/plajlar",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://beta.kulturportali.gov.tr/turkiye/samsun/gezilecekyer/plajlar"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-133e7a236c8f2b09",
+      "name": "Bin Tepeler",
+      "source_city": "Manisa",
+      "scope_type": "multi_district",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Manisa"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/manisa/gezilecekyer/bn-tepeler-kral-mezarlari",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://okuldisiogrenme.eba.gov.tr/mekan-detay/bin-tepeler-kral-mezarlari-6113",
+            "https://manisa.ktb.gov.tr/TR-152046/korunan-alanlar.html",
+            "https://www.xn--anadoluajans-d5b.gov.tr/tr/turkiye/manisadaki-2-bin-700-yillik-tumuluslerde-definecilere-karsi-tedbirler-artirildi/2128776"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-ba1ad18b5f612e1f",
+      "name": "Ilgaz Dağı Milli Parkı",
+      "source_city": "Kastamonu",
+      "scope_type": "multi_province",
+      "scope_districts": [
+        "Kastamonu/Merkez",
+        "Çankırı/Ilgaz"
+      ],
+      "scope_provinces": [
+        "Kastamonu",
+        "Çankırı"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/kastamonu/gezilecekyer/ilgaz-daglari-mll-parki",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/kastamonu/gezilecekyer/ilgaz-daglari-mll-parki"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-eb69daf0760490b8",
+      "name": "Kesikköprü Baraj Gölü",
+      "source_city": "Ankara",
+      "scope_type": "multi_province",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Ankara",
+        "Kırşehir"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/ankara/gezilecekyer/keskkopru-baraj-golu",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/ankara/gezilecekyer/keskkopru-baraj-golu"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": "İki ilin sınır gölü, kesin ilçeler belirlenmedi."
+    },
+    {
+      "id": "kultur-0d94bddb8561cad1",
+      "name": "Sarıyar Barajı",
+      "source_city": "Ankara",
+      "scope_type": "multi_province",
+      "scope_districts": [
+        "Ankara/Beypazarı",
+        "Ankara/Nallıhan",
+        "Eskişehir/Mihalıççık"
+      ],
+      "scope_provinces": [
+        "Ankara",
+        "Eskişehir"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/ankara/gezilecekyer/sariyar-baraji",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/ankara/gezilecekyer/sariyar-baraji"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-82c9854e4e1810c8",
+      "name": "Arapapıştı Kanyonu",
+      "source_city": "Aydın",
+      "scope_type": "multi_province",
+      "scope_districts": [
+        "Aydın/Karacasu",
+        "Aydın/Bozdoğan"
+      ],
+      "scope_provinces": [
+        "Aydın",
+        "Muğla",
+        "Denizli"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/aydin/gezilecekyer/arapapisti-kanyonu",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://aydinkaracasu.bel.tr/tr/arapapisti-kanyonu-pv2",
+            "https://www.kulturportali.gov.tr/turkiye/aydin/gezilecekyer/arapapisti-kanyonu"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-dc59ae0e47e21df5",
+      "name": "Mıhlı Çayı",
+      "source_city": "Balıkesir",
+      "scope_type": "multi_province",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Balıkesir",
+        "Çanakkale"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/balikesir/gezilecekyer/mihli-cayi",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/balikesir/gezilecekyer/mihli-cayi"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-6d40e442a0a437ea",
+      "name": "On Kemerli Ddy Köprüsü",
+      "source_city": "Batman",
+      "scope_type": "multi_province",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Batman",
+        "Diyarbakır"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/batman/gezilecekyer/on-kemerli-ddy-koprusu",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/batman/gezilecekyer/on-kemerli-ddy-koprusu"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-213420773218ce94",
+      "name": "Tuz Gölü",
+      "source_city": "Aksaray",
+      "scope_type": "multi_province",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Aksaray",
+        "Ankara",
+        "Konya"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/aksaray/gezilecekyer/tuz-golu",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://www.aksaray.gov.tr/tuz-golu-ve-flamingolar"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-7c3fb0147ef92716",
+      "name": "Sis Dağı Yaylası",
+      "source_city": "Giresun",
+      "scope_type": "multi_province",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Giresun",
+        "Trabzon"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/giresun/gezilecekyer/sis-dagi-yaylasi",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://www.karadeniz.gov.tr/sis-dagi-b-tipi-mesire-alani/",
+            "https://webdosya.csb.gov.tr/db/giresun/editordosya/giresunicd2008.pdf#page=150"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-7f183f06fdf7b543",
+      "name": "Kaz Dağı / İda Dağı",
+      "source_city": "Çanakkale",
+      "scope_type": "multi_province",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Çanakkale",
+        "Balıkesir"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/canakkale/gezilecekyer/kaz-dagi-da-dagi124208",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://canakkale.ktb.gov.tr/TR-70575/kazdagi-ida-dagi-bayramic.html",
+            "https://balikesir.ktb.gov.tr/TR-65922/kaz-dagi-ida-dagi.html"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": "Bayramiç yalnız erişim; dağ bütününün ilçesel kapsamı kesin değil."
+    },
+    {
+      "id": "kultur-464cf0b32c33fec5",
+      "name": "Göreme Milli Parkı Ve Kapadokya",
+      "source_city": "Nevşehir",
+      "scope_type": "broad_unknown",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Nevşehir"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/nevsehir/gezilecekyer/goreme-milli-parki-ve-kapadokya",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://kvmgm.ktb.gov.tr/TR-44433/goreme-milli-parki-ve-kapadokya-nevsehir.html"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": "KTB geniş Kapadokya bölgesini betimliyor; il adları sınır referansları, tam kapsam değil."
+    },
+    {
+      "id": "kultur-a56f43fccd10182b",
+      "name": "Latmos - Beşparmak Dağları",
+      "source_city": "Aydın",
+      "scope_type": "multi_province",
+      "scope_districts": [
+        "Aydın/Söke",
+        "Aydın/Koçarlı",
+        "Muğla/Milas"
+      ],
+      "scope_provinces": [
+        "Aydın",
+        "Muğla"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/aydin/gezilecekyer/latmos---besparmak-daglari",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://gzt.adu.edu.tr/haber/aydin-in-kesfedilmemis-hazinesi-latmos-11747",
+            "https://cdn.tbmm.gov.tr/KKBSPublicFile/D28/Y2/T7/WebOnergeMetni/be78e4fa-a068-498e-b887-644f565ff97b.pdf#page=1"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-ff78eb16a4105358",
+      "name": "Narlıgöl",
+      "source_city": "Aksaray",
+      "scope_type": "multi_province",
+      "scope_districts": [
+        "Aksaray/Gülağaç",
+        "Niğde/Merkez"
+      ],
+      "scope_provinces": [
+        "Aksaray",
+        "Niğde"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/aksaray/gezilecekyer/narli-gol",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://www.gulagac.gov.tr/narligol",
+            "https://aksaray.ktb.gov.tr/Eklenti/7712%2Cilcelertoplupdf.pdf?0=#page=63"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-c6cee915d7c4e83b",
+      "name": "Sapanca Gölü",
+      "source_city": "Kocaeli",
+      "scope_type": "multi_province",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Kocaeli",
+        "Sakarya"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/kocaeli/gezilecekyer/sapanca-golu",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://www.sapanca.gov.tr/sapanca-golu1",
+            "https://okuldisiogrenme.eba.gov.tr/mekan-detay/sapanca-golu-246"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-f7d9d1f082f93ee6",
+      "name": "Karacaören Barajı",
+      "source_city": "Isparta",
+      "scope_type": "multi_province",
+      "scope_districts": [
+        "Isparta/Sütçüler",
+        "Burdur/Bucak"
+      ],
+      "scope_provinces": [
+        "Isparta",
+        "Burdur"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/isparta/gezilecekyer/karacaoren-baraji-1",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://beta.kulturportali.gov.tr/turkiye/isparta/gezilecekyer/karacaoren-baraji-1",
+            "https://www.bucak.gov.tr/cografi-konum-ve-yapisi"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-eded1105595f7732",
+      "name": "Bafa Gölü",
+      "source_city": "Muğla",
+      "scope_type": "multi_province",
+      "scope_districts": [
+        "Muğla/Milas",
+        "Aydın/Söke",
+        "Aydın/Didim"
+      ],
+      "scope_provinces": [
+        "Muğla",
+        "Aydın"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/mugla/gezilecekyer/bafa-golu",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://www.resmigazete.gov.tr/eskiler/2026/09/20260910.pdf#page=41"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-141e69fe88d25668",
+      "name": "Sakarca Yaylası",
+      "source_city": "Düzce",
+      "scope_type": "multi_province",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Düzce",
+        "Bolu"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/sakarca-yaylasi-1",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://duzce.ktb.gov.tr/TR-208171/sakarca-yaylasi.html"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-425cda479fe1c32a",
+      "name": "Çıldır Gölü",
+      "source_city": "Ardahan",
+      "scope_type": "multi_province",
+      "scope_districts": [
+        "Ardahan/Çıldır",
+        "Kars/Arpaçay"
+      ],
+      "scope_provinces": [
+        "Ardahan",
+        "Kars"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/ardahan/gezilecekyer/cildir-golu-1",
+      "evidence": [],
+      "extra_source": "https://ekotaban.tarimorman.gov.tr/alan/605",
+      "note": ""
+    },
+    {
+      "id": "kultur-7f0f0c76f44c0261",
+      "name": "Yığılca'dan Yedigöller'e",
+      "source_city": "Düzce",
+      "scope_type": "route",
+      "scope_districts": [
+        "Düzce/Yığılca"
+      ],
+      "scope_provinces": [
+        "Düzce",
+        "Bolu"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/yigilcadan-yedgollere",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/duzce/gezilecekyer/yigilcadan-yedgollere"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": "Yığılca rotanın başlangıcıdır; kesin ilçe hedefi değildir."
+    },
+    {
+      "id": "kultur-e37567e9380a45a5",
+      "name": "Urartu Yolu",
+      "source_city": "Bingöl",
+      "scope_type": "route",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Elazığ",
+        "Bingöl"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/bingol/gezilecekyer/urartu-yolu-",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://fka.gov.tr/sharepoint/userfiles/Icerik_Dosya_Ekleri/YATIRIM_VE_TANITIM_DOKUMANLARI/B%C4%B0NG%C3%96L%20YATIRIM%20FIRSATLARI.pdf#page=20",
+            "https://www.kulturportali.gov.tr/turkiye/bingol/gezilecekyer/urartu-yolu-"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-80c57e7476c29948",
+      "name": "Sahil Yolu",
+      "source_city": "Samsun",
+      "scope_type": "route",
+      "scope_districts": [
+        "Samsun/İlkadım",
+        "Samsun/Canik"
+      ],
+      "scope_provinces": [
+        "Samsun"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/samsun/gezilecekyer/sahil-yolu",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://beta.kulturportali.gov.tr/turkiye/samsun/gezilecekyer/sahil-yolu"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": ""
+    },
+    {
+      "id": "kultur-e33b55250ba5e1bd",
+      "name": "Turnasuyu Vadisi (Yürüyüş Parkuru)",
+      "source_city": "Ordu",
+      "scope_type": "route",
+      "scope_districts": [
+        "Ordu/Altınordu"
+      ],
+      "scope_provinces": [
+        "Ordu"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/ordu/gezilecekyer/turnasuyu-vadisi-yuruyus-parkuru",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-22.md",
+          "urls": [
+            "https://ordu.ktb.gov.tr/TR-130744/turnasuyu-vadisi-yuruyus-parkuru--altinorduordu.html"
+          ]
+        }
+      ],
+      "extra_source": "https://ordu.ktb.gov.tr/TR-130744/turnasuyu-vadisi-yuruyus-parkuru--altinorduordu.html",
+      "note": ""
+    },
+    {
+      "id": "kultur-7d1958945019ca8c",
+      "name": "Kasteller",
+      "source_city": "Gaziantep",
+      "scope_type": "broad_unknown",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Gaziantep"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/gaziantep/gezilecekyer/kasteller",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/gaziantep/gezilecekyer/kasteller"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": "Altı kastel, Şahinbey tümü için henüz kanıt yok."
+    },
+    {
+      "id": "kultur-8cd01fb89da84de7",
+      "name": "19 Mayıs Turizm Merkezi",
+      "source_city": "Samsun",
+      "scope_type": "broad_unknown",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Samsun"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/samsun/gezilecekyer/ondokuzmayis-turizm-merkezi",
+      "evidence": [
+        {
+          "document": "2027-01-02-kapsam-29.md",
+          "urls": [
+            "https://www.kulturportali.gov.tr/turkiye/samsun/gezilecekyer/ondokuzmayis-turizm-merkezi"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": "Nebiyan yasal turizm alanının tüm sınırı teyit edilmedi."
+    },
+    {
+      "id": "kultur-14cd62cf22ef5935",
+      "name": "Tarihi Antep Evleri",
+      "source_city": "Gaziantep",
+      "scope_type": "broad_unknown",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Gaziantep"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/gaziantep/gezilecekyer/tarihi-atep-eleri",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-21.md",
+          "urls": []
+        }
+      ],
+      "extra_source": "",
+      "note": "Antep evleri genel mimari; tam ilçesel yayılım doğrulanmadı."
+    },
+    {
+      "id": "kultur-0c175caa3e49287e",
+      "name": "Yassıca Adaları",
+      "source_city": "Muğla",
+      "scope_type": "broad_unknown",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Muğla"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/mugla/gezilecekyer/yassica-adalar",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://beta.kulturportali.gov.tr/turkiye/mugla/gezilecekyer/yassica-adalar",
+            "https://www.kiyiemniyeti.gov.tr/yer-detay/606/GOCEK-YASSICA-ADALAR-KUZEY-KARDINAL-SAMANDIRA"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": "Yassıca adaları; tüm kara idaresi henüz kanıtlanmadı."
+    },
+    {
+      "id": "kultur-4bff3fef72028355",
+      "name": "Çamur Banyoları",
+      "source_city": "Muğla",
+      "scope_type": "broad_unknown",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Muğla"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/mugla/gezilecekyer/camur-banyolari",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-21.md",
+          "urls": []
+        }
+      ],
+      "extra_source": "",
+      "note": "Köyceğiz/Ortaca çamur banyoları farklı; kapsam belirsiz."
+    },
+    {
+      "id": "kultur-701a67a4f6733375",
+      "name": "Bilbilan Karagöl",
+      "source_city": "Artvin",
+      "scope_type": "broad_unknown",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Artvin"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/artvin/gezilecekyer/bilbilan-karagol",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-22.md",
+          "urls": [
+            "https://www.tarimorman.gov.tr/SYGM/Belgeler/Ta%C5%9Fk%C4%B1n%20Y%C3%B6netim%20Planlar%C4%B1/CORUH_HAVZASI_Taskin_Yonetim_Plani.pdf#page=49",
+            "https://beta.kulturportali.gov.tr/turkiye/artvin/gezilecekyer/bilbilan-karagol"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": "Bilbilan üç göl, tek göl ve kapsam ayrılmadı."
+    },
+    {
+      "id": "kultur-f8fe2845df06c963",
+      "name": "Kastros Plajları",
+      "source_city": "Kırklareli",
+      "scope_type": "broad_unknown",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Kırklareli"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/kirklareli/gezilecekyer/karadeniz-sahili-kastros",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://beta.kulturportali.gov.tr/turkiye/kirklareli/gezilecekyer/karadeniz-sahili-kastros",
+            "https://tekirdagsaray.gov.tr/kastro-milli-parki"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": "Kastros plajı ile Kastro/Çamlıköy parkı farklı olabilir."
+    },
+    {
+      "id": "kultur-61d64e2f7adc1e51",
+      "name": "Bilbilan Yaylası",
+      "source_city": "Artvin",
+      "scope_type": "broad_unknown",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Artvin"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/artvin/gezilecekyer/bilbilan-yaylasi",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://artvin.ktb.gov.tr/TR-55896/bilbilan-yaylasi.html",
+            "https://ardahan.ktb.gov.tr/TR-55787/yayla-turizmi.html",
+            "https://savsat.bel.tr/koylerimiz/cavdarli-koyu-sorsel"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": "Bilbilan yaylası Ardanuç/Ardahan/Şavşat çelişkili; kesin kapsam yok."
+    },
+    {
+      "id": "kultur-22919f88cef00254",
+      "name": "Yedi Göller",
+      "source_city": "Rize",
+      "scope_type": "broad_unknown",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Rize"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/rize/gezilecekyer/yedi-goller535047",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://www.karadeniz.gov.tr/yedi-goller-ovit/?amp=evet",
+            "https://www.tarimorman.gov.tr/SYGM/Belgeler/Ta%C5%9Fk%C4%B1n%20Y%C3%B6netim%20Planlar%C4%B1/CORUH_HAVZASI_Taskin_Yonetim_Plani.pdf#page=77"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": "Ovit Yedigöller Rize ve Erzurum resmi çelişki; kapsam iki il olduğu kanıt değil."
+    },
+    {
+      "id": "kultur-1767354c3406a4a4",
+      "name": "Malatya Konakları",
+      "source_city": "Malatya",
+      "scope_type": "broad_unknown",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Malatya"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/malatya/gezilecekyer/malatya-konaklari",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-21.md",
+          "urls": []
+        }
+      ],
+      "extra_source": "",
+      "note": "Malatya konakları genel mimari; tek ilçe kanıt yok."
+    },
+    {
+      "id": "kultur-2cc3584c6e3d4794",
+      "name": "Cas Evleri",
+      "source_city": "Siirt",
+      "scope_type": "broad_unknown",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Siirt"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/siirt/gezilecekyer/cas-evleri-",
+      "evidence": [],
+      "extra_source": "",
+      "note": "Siirt cas evleri genel mimari; GAP il genelinde."
+    },
+    {
+      "id": "kultur-7d696eefe58c6549",
+      "name": "Kurtboğazı Barajı",
+      "source_city": "Ankara",
+      "scope_type": "broad_unknown",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Ankara"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/ankara/gezilecekyer/kurtbogazi-baraji",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-21.md",
+          "urls": []
+        }
+      ],
+      "extra_source": "",
+      "note": "Kurtboğazı rezervuarı iki idari alan ilişkisi kesin kapsam değil."
+    },
+    {
+      "id": "kultur-14aacaf58d18afab",
+      "name": "Mihraplı Park",
+      "source_city": "Bursa",
+      "scope_type": "broad_unknown",
+      "scope_districts": [],
+      "scope_provinces": [
+        "Bursa"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/bursa/gezilecekyer/mihrapli-park",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://beta.kulturportali.gov.tr/turkiye/bursa/gezilecekyer/mihrapli-park",
+            "https://www.bursa.bel.tr/?id=19662&sayfa=haber"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": "Mihraplı/Hüdavendigar parkı iki ilçe iddiası açılmış resmî belgeyle teyit edilmedi."
+    },
+    {
+      "id": "kultur-8e5793690891cdf2",
+      "name": "İnciraltı",
+      "source_city": "İzmir",
+      "scope_type": "broad_unknown",
+      "scope_districts": [],
+      "scope_provinces": [
+        "İzmir"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/izmir/gezilecekyer/nciralti",
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-22.md",
+          "urls": [
+            "https://www.izmir.bel.tr/tr/Haberler/buyuksehirden-inciralti-aciklamasi/3694/156",
+            "https://webdosya.csb.gov.tr/db/izmir/icerikler/plan-aciklama-raporu-20250612103344.pdf"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": "İnciraltı genel kıyı alanı, Balçova/Konak çelişkisi."
+    },
+    {
+      "id": "2974",
+      "name": "Çeşme Deniz Savaşı",
+      "source_city": "İzmir",
+      "scope_type": "broad_unknown",
+      "scope_districts": [],
+      "scope_provinces": [
+        "İzmir"
+      ],
+      "membership_complete": false,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": null,
+      "evidence": [
+        {
+          "document": "2027-01-02-ilce-dogrulama-23.md",
+          "urls": [
+            "https://dergipark.org.tr/tr/pub/canakkalearastirmalari/article/585349"
+          ]
+        }
+      ],
+      "extra_source": "",
+      "note": "Deniz savaşı tarihsel olay; fiziki ziyaretçi noktası değil."
+    }
+  ]
+}
