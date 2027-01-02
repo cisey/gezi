@@ -1,0 +1,78 @@
+{
+  "status": "candidate_supplement_only",
+  "basis": "same 284 blank current snapshot",
+  "records": [
+    {
+      "id": "kultur-a296bfd8d296f26c",
+      "name": "Çiğdemli Tuğut Köyü",
+      "source_city": "Sivas",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "Sivas/Divriği"
+      ],
+      "scope_provinces": [
+        "Sivas"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/sivas/gezilecekyer/cigdemli-tugut-koyu",
+      "extra_source": "https://korumakurullari.ktb.gov.tr/Eklenti/88579%2Csivas-ili-divrigi-ilcesi--agilcik--cigdemli-turgut-kent-.pdf?0=#page=1 ; https://www.sivas.gov.tr/vali-yilmaz-simsek-divriginin-koylerinde-incelemelerde-bulundu",
+      "note": "KVMGM tescilli kent alanı, Çiğdemli/Tuğut/Ağılcık aynı yerleşim."
+    },
+    {
+      "id": "kultur-1976b63f91ed896e",
+      "name": "Ören",
+      "source_city": "Balıkesir",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "Balıkesir/Burhaniye"
+      ],
+      "scope_provinces": [
+        "Balıkesir"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/balikesir/gezilecekyer/oren",
+      "extra_source": "https://beta.kulturportali.gov.tr/turkiye/balikesir/gezilecekyer/oren ; https://www.sp.gov.tr/wp-content/uploads/2026/10/D6qP21-STRATEJIKPLAN20252029_99210.pdf#page=19",
+      "note": "Ören Mahallesi ve kıyı bölgesi, eski pin uyuşmazlığı korunmalı."
+    },
+    {
+      "id": "kultur-7e58486234bc6903",
+      "name": "Magdinus Ve Helkıs Köprüleri",
+      "source_city": "Amasya",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "Amasya/Merkez"
+      ],
+      "scope_provinces": [
+        "Amasya"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/amasya/gezilecekyer/magdinus-ve-helkis-kopruleri",
+      "extra_source": "https://beta.kulturportali.gov.tr/turkiye/amasya/gezilecekyer/magdinus-ve-helkis-kopruleri ; https://webdosya.csb.gov.tr/v2/amasya/2026/04/SehirRehberitr_20160211163643105-20260418133151.pdf#page=34 ; https://amasya.meb.gov.tr/meb_iys_dosyalar/2019_10/11144410_Okuloncesi.pdf#page=41",
+      "note": "İki tarihsel köprü, eski yapılar ayakta değil, günümüzde ayrı yeni köprüler; turistik kapsam kaydı."
+    },
+    {
+      "id": "kultur-7b7eb4820ce841bc",
+      "name": "Ören (Keramos)",
+      "source_city": "Muğla",
+      "scope_type": "district_collection",
+      "scope_districts": [
+        "Muğla/Milas"
+      ],
+      "scope_provinces": [
+        "Muğla"
+      ],
+      "membership_complete": true,
+      "marker_allowed": false,
+      "route_allowed": false,
+      "source_url": "https://www.kulturportali.gov.tr/turkiye/mugla/gezilecekyer/oren--keramos-",
+      "extra_source": "https://beta.kulturportali.gov.tr/turkiye/mugla/gezilecekyer/oren--keramos- ; https://www.mugla.gov.tr/zzzzkeramos-antik-kenti-kazi-baskani-prof-dr-billur-tekkok-karaoz-valimiz-sayin-dr-idris-akbiyiki-ziyaret-etti ; https://panel.mugla.bel.tr/uploads/sayfatr/gecmisin_izleri_3.pdf#page=56",
+      "note": "Ören yerleşimi ve antik kent dağınık kalıntıları; KTB kaynak karma kapsam, tek giriş değil."
+    }
+  ]
+}
