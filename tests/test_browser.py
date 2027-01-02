@@ -126,6 +126,26 @@ class BrowserAudit(unittest.TestCase):
         p.set_viewport_size({"width":1300,"height":740})
         p.wait_for_timeout(1000)
         self.assertLess(self.marker_weight(p),8796)
+    def test_verified_giresun_district_filter_and_guide(self):
+        dataset=json.loads((BASE/"data/yerler.json").read_text(encoding="utf-8"))
+        assigned=[x for x in dataset if x["city"]=="Giresun" and x.get("district")=="Yağlıdere"]
+        self.assertGreaterEqual(len(assigned),4)
+        for w,h in [(390,844),(1366,768)]:
+            p,_=self.page(w,h)
+            p.locator("#ilSelect").select_option("Giresun")
+            if p.locator("#ilceSelect").is_visible():
+                p.locator("#ilceSelect").select_option("Yağlıdere")
+            else:
+                p.locator("#filterDistrictSelect").select_option("Yağlıdere")
+                p.locator("#applyFiltersBtn").click()
+            p.wait_for_function("window.__GEZI_APP__.getState().filteredPlaces.length === "+str(len(assigned)))
+            self.assertEqual(set(p.evaluate("window.__GEZI_APP__.getState().filteredPlaces.map(x=>x.id)")),{x["id"] for x in assigned})
+            p.locator("#searchInput").fill("Gölyanı")
+            p.wait_for_function("window.__GEZI_APP__.getState().filteredPlaces.length === 1")
+            p.goto(self.url+"rehberler/Giresun-Yaglidere.html")
+            p.wait_for_selector("#list")
+            self.assertGreater(p.locator("#list").get_by_text("Gölyanı Obası Yaylası",exact=True).count(),0)
+
     def test_g08_guide_category_remains(self):
         p,_=self.page()
         p.goto(self.url+"rehberler/Ankara.html")
@@ -184,7 +204,7 @@ class BrowserAudit(unittest.TestCase):
         self.assertIn("(323)",p.locator("#filterCitySelect option:checked").inner_text())
         p.locator("#applyFiltersBtn").click()
         p.locator("#ilceSelect").select_option("__unknown_district__")
-        self.assertEqual(self.count(p),54)
+        self.assertEqual(self.count(p),23)
     def test_g10_hidden_favorite(self):
         p,_=self.page()
         p.locator("#toggleFiltersBtn").click()
@@ -429,7 +449,7 @@ class BrowserAudit(unittest.TestCase):
                 self.assertLessEqual(values["f"]["h"],125,(w,h,mobile,forced,theme,values))
                 self.assertFalse(values["overflow"])
                 self.assertEqual(values["style"],"11.84px")
-                self.assertEqual(values["links"],["./kultur-portali.html","https://cisey.github.io/","https://github.com/cisey/gezi"])
+                self.assertEqual(values["links"],["https://github.com/topografya/veri/tree/v2026.10.0/sinirlar","https://opendatacommons.org/licenses/odbl/1-0/","./kultur-portali.html","https://cisey.github.io/","https://github.com/cisey/gezi"])
                 self.assertLessEqual(values["s"]["y"]+values["s"]["h"],values["p"]["y"]+1)
                 self.assertLessEqual(values["p"]["y"]+values["p"]["h"],values["l"]["y"]+1)
                 for name in ("s","p","l"):
@@ -464,7 +484,7 @@ class BrowserAudit(unittest.TestCase):
         self.assertFalse(p.evaluate("window.__GEZI_APP__.getState().nearby.active"))
         p.locator("#ilSelect").select_option("Ankara")
         p.locator("#ilceSelect").select_option("Altındağ")
-        self.assertEqual(self.count(p),77)
+        self.assertEqual(self.count(p),94)
         p.reload();p.wait_for_selector(".place-item")
         self.assertEqual(p.locator("#ilSelect").input_value(),"Ankara")
         self.assertEqual(p.locator("#ilceSelect").input_value(),"Altındağ")

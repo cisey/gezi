@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr" data-tema="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Nazımiye (Tunceli) Gezilecek Yerler · Puanlı Rehber</title>
+<meta name="description" content="Tunceli Nazımiye&#x27;de gezilecek 1 yer; Google Haritalar puan ve yorumlarına göre sırala.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://cisey.github.io/gezi/rehberler/Tunceli-Nazimiye.html">
+<meta property="og:title" content="Nazımiye (Tunceli) Gezilecek Yerler · Puanlı Rehber">
+<meta property="og:description" content="Tunceli Nazımiye&#x27;de gezilecek 1 yer; Google Haritalar puan ve yorumlarına göre sırala.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cisey.github.io/gezi/rehberler/Tunceli-Nazimiye.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Nazımiye (Tunceli) Gezilecek Yerler · Puanlı Rehber", "description": "Tunceli Nazımiye'de gezilecek 1 yer; Google Haritalar puan ve yorumlarına göre sırala.", "numberOfItems": 1, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "TouristAttraction", "name": "Dereova Şelalesi", "url": "https://www.google.com/maps/search/?api=1\u0026query=39.271%2C39.8701"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/leaflet.css">
+<link rel="stylesheet" href="../vendor/MarkerCluster.css">
+<link rel="stylesheet" href="../vendor/MarkerCluster.Default.css">
+<link rel="stylesheet" href="./rehber.css">
+<script>try{var _t=localStorage.getItem('tema');document.documentElement.dataset.tema=(_t==='light')?'light':'dark';}catch(e){document.documentElement.dataset.tema='dark';}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top-nav" aria-label="Gezinti">
+    <div class="nav-links">
+      <a class="back" href="./Tunceli.html">← Tunceli</a>
+      <a class="back" href="../">🗺️ Ana Harita</a>
+    </div>
+    <button type="button" id="temaBtn" class="tema-btn">☀️ Açık</button>
+  </nav>
+
+  <header class="head">
+    <h1>📍 Nazımiye · Tunceli</h1>
+    <div class="sub-meta">Veri tarihi: 02.01.2027 · <span id="yerSayisi">1</span> yer · 0 Google puanlı</div>
+  </header>
+
+  <details class="ilce-kutusu"><summary><span>📍 Tunceli · Diğer İlçeler (8)</span><span>▾</span></summary><div class="ilce-strip"><a class="ilce-chip" href="./Tunceli-Hozat.html">Hozat <span>(2)</span></a><a class="ilce-chip" href="./Tunceli-Mazgirt.html">Mazgirt <span>(4)</span></a><a class="ilce-chip" href="./Tunceli-Merkez.html">Merkez <span>(5)</span></a><a class="ilce-chip aktif" href="./Tunceli-Nazimiye.html">Nazımiye <span>(1)</span></a><a class="ilce-chip" href="./Tunceli-Ovacik.html">Ovacık <span>(4)</span></a><a class="ilce-chip" href="./Tunceli-Pertek.html">Pertek <span>(2)</span></a><a class="ilce-chip" href="./Tunceli-Pulumur.html">Pülümür <span>(3)</span></a><a class="ilce-chip" href="./Tunceli-Cemisgezek.html">Çemişgezek <span>(7)</span></a></div></details>
+
+  <div class="filters">
+    <input id="q" type="search" placeholder="🔍 Yer adı, tür veya dönem ara...">
+    <details class="fdr" id="fdr">
+      <summary>⚙️ Sırala · Filtrele · Seç</summary>
+      <div class="fdr-icerik">
+        <div class="frow">
+          <select id="ic" aria-label="İlçe" style="display:none"></select>
+          <select id="sirala" aria-label="Sıralama">
+            <option value="puan">⭐ En Yüksek Puan</option>
+            <option value="yorum">💬 En Çok Yorum</option>
+            <option value="yakin">📍 Bana Yakın</option>
+          </select>
+        </div>
+        <div class="frow">
+          <label class="fld">En az puan<input id="mp" type="number" step="0.1" min="0" max="5" inputmode="decimal" placeholder="örn. 4,3"></label>
+          <label class="fld">En az yorum<input id="my" type="number" step="10" min="0" inputmode="numeric" placeholder="örn. 50"></label>
+          <label class="fld">Dönem<select id="donem" aria-label="Dönem"><option value="">Tüm dönemler</option></select></label>
+        </div>
+        <div class="check-row">
+          <label class="chk"><input id="mzk" type="checkbox"> 🎫 Sadece Müzekart</label>
+        </div>
+        <div class="act-row">
+          <button type="button" id="btnRastgele" class="reset">🎲 Nereye gitsem?</button>
+          <button type="button" id="btnPaylas" class="reset">🔗 Paylaş</button>
+          <button type="button" id="btnWa" class="reset">💬 WhatsApp</button>
+          <button type="button" id="btnSifirla" class="reset">↺ Sıfırla</button>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div id="nesecBox" class="nesec" style="display:none"></div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="chips" id="chips"></div>
+  <div id="map"></div>
+  <main id="list"></main>
+  <noscript><ul><li><a href="https://www.google.com/maps/search/?api=1&amp;query=39.271%2C39.8701">Dereova Şelalesi</a> (Şelale)</li></ul></noscript>
+
+  <footer class="foot">
+    📍 Türkiye Gezi Planlayıcı · Google Haritalar puanları · Harita: © OpenStreetMap · <a href="https://github.com/topografya/veri/tree/v2026.10.0/sinirlar">İlçe sınırları</a> (© OpenStreetMap katkıcıları, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>)<br>
+    <a href="./index.html">Tüm 81 İl ve İlçe Rehberleri</a> · <a href="../">Etkileşimli Ana Uygulama</a><br>
+    <span class="project-footer-links"><a href="https://cisey.github.io/">Projeler</a> · <a href="https://github.com/cisey/gezi">GitHub</a></span>
+  </footer>
+</div>
+
+<script id="veri" type="application/json">{"isIl":false,"I":[{"n":"Dereova Şelalesi","d":"Nazımiye","g":"Doğa","t":"Şelale","s":"değişken","kp":["https://www.kulturportali.gov.tr/turkiye/tunceli/gezilecekyer/dereova-selalesi-1"],"la":39.271,"lo":39.8701,"l":"https://www.google.com/maps/search/?api=1\u0026query=39.271%2C39.8701","wt":0.5}]}</script>
+<script src="../vendor/leaflet.js"></script>
+<script src="../vendor/leaflet.markercluster.js"></script>
+<script src="./rehber.js"></script>
+</body>
+</html>

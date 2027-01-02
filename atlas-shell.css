@@ -192,3 +192,6 @@ html[data-layout=mobile] .atlas-subpage-shell .atlas-shared-header{margin-inline
 .atlas-guide-shell #list .pt small{font-size:11px;white-space:normal;overflow-wrap:normal}
 html[data-layout=mobile] .atlas-guide-shell #list .row{grid-template-columns:72px 38px minmax(0,1fr)}
 html[data-layout=mobile] .atlas-guide-shell #list .row .pt{width:72px}
+
+/* Keep the required district attribution compact on narrow phones. */
+@media(max-width:360px){html[data-layout=mobile] .layout-footer .footer-sources>div{line-height:13px}}
