@@ -172,30 +172,39 @@ class BrowserAudit(unittest.TestCase):
           },0);
         }""")
     def test_g07_map_resize(self):
+        # Area records remain in the list but must never produce a map point.
+        rows=json.loads((BASE/"data/yerler.json").read_text(encoding="utf-8"))
+        scopes={x["id"] for x in json.loads((BASE/"data/scope_areas.json").read_text(encoding="utf-8"))}
+        self.assertEqual(len(rows),8796)
+        self.assertEqual(len(scopes),44)
+        self.assertTrue(scopes.issubset({x["id"] for x in rows}))
+        point_count=sum(x["id"] not in scopes for x in rows)
+        self.assertEqual(point_count,8752)
         p,_=self.page(1440,1050)
+        self.assertEqual(self.count(p),8796)
         self.assertFalse(p.locator("#map").is_visible())
         p.locator("#desktopMapBtn").click()
         p.wait_for_timeout(500)
-        self.assertEqual(self.marker_weight(p),8796)
+        self.assertEqual(self.marker_weight(p),point_count)
         p.set_viewport_size({"width":390,"height":844})
         p.locator("#viewMapBtn").click()
         p.wait_for_timeout(700)
-        self.assertEqual(self.marker_weight(p),8796)
+        self.assertEqual(self.marker_weight(p),point_count)
         p.set_viewport_size({"width":1366,"height":768})
         p.wait_for_timeout(700)
         if not p.locator("#map").is_visible():
             p.locator("#desktopMapBtn").click()
             p.wait_for_timeout(700)
-        self.assertEqual(self.marker_weight(p),8796)
+        self.assertEqual(self.marker_weight(p),point_count)
         for _ in range(3):
             p.locator(".leaflet-control-zoom-in").click()
             p.wait_for_timeout(750)
         p.wait_for_timeout(800)
         zoomed = self.marker_weight(p)
-        self.assertLess(zoomed,8796)
+        self.assertLess(zoomed,point_count)
         p.set_viewport_size({"width":1300,"height":740})
         p.wait_for_timeout(1000)
-        self.assertLess(self.marker_weight(p),8796)
+        self.assertLess(self.marker_weight(p),point_count)
     def test_verified_giresun_district_filter_and_guide(self):
         dataset=json.loads((BASE/"data/yerler.json").read_text(encoding="utf-8"))
         assigned=[x for x in dataset if x["city"]=="Giresun" and x.get("district")=="Yağlıdere"]
