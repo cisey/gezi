@@ -243,4 +243,35 @@ class MerkezDistrictPass7Tests(unittest.TestCase):
         self.assertEqual(d.apply_approved(raw,portal,mapping),20)
         self.assertEqual(raw,[by_id[k] for k in selected])
 
+
+class NearBoundaryOfficialDistrictTests(unittest.TestCase):
+    def test_explicit_administrative_labels_not_pin_confirmation(self):
+        rows=json.loads((ROOT/"data/yerler.json").read_text(encoding="utf-8"))
+        portal=json.loads((ROOT/"data/kultur_portali.json").read_text(encoding="utf-8"))
+        mapping=ROOT/"data/district_assignments.json"
+        a=json.loads(mapping.read_text(encoding="utf-8"))["assignments"]
+        selected=['kultur-2203e2db2154094a', 'kultur-ea8c9eed40d1618d', 'kultur-ef6d4d3fb89643f1', 'kultur-950eedbeeba99669', 'kultur-9c0a5da67a34dbde', 'kultur-4831c62e442a0806', 'kultur-16859e5471d387e8', 'kultur-44e6e7df1590a5a7', 'kultur-fd70bc8762d99d2d', 'kultur-7b40e13df7ae8e74', 'kultur-d71264377bcb993d', 'kultur-6271e088ac9d643e', 'kultur-dfb5f3f9e891f0eb', 'kultur-7124e83129875b10', 'kultur-760c01c5d3f57607', 'kultur-510fa3f164bcdfa3', 'kultur-aff385f53fc974ae', 'kultur-c2285650c9688629', 'kultur-1c5fa45147ad30a6', 'kultur-fdcf4fd73b5d8e2a', 'kultur-51c713827457ed42', 'kultur-1996173bb4aa4400', 'kultur-fdf4866519f15022', 'kultur-53a950950cb6c75b', 'kultur-86eb716f185996fb', 'kultur-02af40e07fccea2c', 'kultur-9d6b3249b5677e1e', 'kultur-d7aba604c8cfffec', 'kultur-472f3ae62b972486', 'kultur-ef4a9b5d4d7c2a0e', 'kultur-6765b517291cba0b', 'kultur-d5c2a0880150e425', 'kultur-e01bb5da44d5601e', 'kultur-0f80ffed7f43ea81', 'kultur-fecb31e34421d732', 'kultur-39c93af822c4039d', 'kultur-3bf8f8b6313759fd', 'kultur-486bc78dec64eff6', 'kultur-c76a1168653827b3', 'kultur-590ffdf22ec32948', 'kultur-7c1c56770731b812', 'kultur-c4426ff92ceaa1be', 'kultur-43030174c470c72e', 'kultur-13d6f7f24271e0b1', 'kultur-3ae7b18b57595fd1', 'kultur-6954ddc4d3fe3041', 'kultur-8453a46b4fb16f56', 'kultur-a82e4b6241a6ff5f', 'kultur-89983fde36189e5c', 'kultur-6c002828f9c6b2fa', 'kultur-6b97c758420b7a09', 'kultur-eab2ffabc7cc8f5e', 'kultur-11bbe501ea277be9', 'kultur-b7a49eb079552869', 'kultur-914311d15b3f8275', 'kultur-2bfa605e8cc9357d', 'kultur-783b5fd2d2b12e87', 'kultur-d764fcc5c02fdde0', 'kultur-466f213f57c73e8e', 'kultur-d72e46c1ebdbfba4', 'kultur-54fa16a11c38f8fe', 'kultur-62211d37c2bacff8', 'kultur-6b32f55d34074f91', 'kultur-0991d52efe279f00', 'kultur-010ff01d9ee58871', 'kultur-fe39e3d452b904f3', 'kultur-3e7633ddf881dabd', 'kultur-da68ec7e9a951de4', 'kultur-3d26c770d2d35bd8', 'kultur-31b65576db3d502b', 'kultur-7da5df4545a141d8', 'kultur-e90135fc050afd3f', 'kultur-e41c07f613599ab3']
+        by={r["id"]:r for r in rows}
+        self.assertEqual(len(set(selected)),73)
+        raw=[]
+        for ident in selected:
+            r=by[ident]; x=a[ident]; ev=x["evidence"]
+            self.assertEqual(ev["method"],"manual_exact_official_named_district_near_boundary_pin_not_verified")
+            self.assertEqual(ev["official_source_kind"],"named_district")
+            self.assertEqual(x["district"],r["district"])
+            self.assertEqual(x["city"],r["city"])
+            self.assertEqual(d.fold(ev["boundary_candidate"]),d.fold(r["district"]))
+            self.assertGreaterEqual(ev["boundary_distance_m"],0)
+            self.assertLessEqual(ev["boundary_distance_m"],d.MIN_MARGIN_M)
+            self.assertEqual(d.MIN_MARGIN_M,150)
+            self.assertEqual(ev["portal_record"],r["kultur_portali_url"][0])
+            self.assertEqual(ev["archive_address"],portal[ev["portal_record"]]["adres"])
+            self.assertTrue(ev["independent_url"].startswith("https://"))
+            self.assertTrue(ev["independent_summary"])
+            self.assertEqual(x["fingerprint"],d.source_fingerprint(r,portal))
+            raw.append(dict(r,district=""))
+            self.assertEqual(d.apply_approved([dict(raw[-1],lat=raw[-1]["lat"]+.001)],portal,mapping),0)
+        self.assertEqual(d.apply_approved(raw,portal,mapping),73)
+        self.assertEqual(raw,[by[k] for k in selected])
+
 if __name__=="__main__":unittest.main()
