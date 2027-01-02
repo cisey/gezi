@@ -523,4 +523,36 @@ class ThirdPassFinalEvidenceTests(unittest.TestCase):
         for ident in ("kultur-5a5c9b54e80d79b0","kultur-556786727dbf7fbd","kultur-02e86a50b2838b7a"):
             self.assertFalse(by[ident]["district"]);self.assertNotIn(ident,assignments)
 
+
+class MuseIndependentReviewTests(unittest.TestCase):
+    def test_twelve_exact_labels_and_retained_conflicts(self):
+        rows=json.loads((ROOT/"data/yerler.json").read_text(encoding="utf-8"))
+        portal=json.loads((ROOT/"data/kultur_portali.json").read_text(encoding="utf-8"))
+        mapping=ROOT/"data/district_assignments.json"
+        assignments=json.loads(mapping.read_text(encoding="utf-8"))["assignments"]
+        by={r["id"]:r for r in rows}
+        expected={'kultur-f2cf51c6b70b7812': ('Manavgat', 'near_boundary'), 'kultur-fceb54a161c70087': ('Merkez', 'geometry_only'), 'kultur-90d4fb6cc3549b25': ('Merkez', 'near_boundary'), 'kultur-9edecd81585649cb': ('Dulkadiroğlu', 'near_boundary'), 'kultur-2cfdb8f4af04d13b': ('Darıca', 'near_boundary'), 'kultur-baa60ac42b14cfaa': ('Aydıncık', 'near_boundary'), 'kultur-c4b25764fb0f52b3': ('Süleymanpaşa', 'geometry_only'), 'kultur-d585455acf3d0b34': ('Kozlu', 'near_boundary'), 'kultur-867232c1a978ba41': ('Merkez', 'geometry_only'), 'kultur-bbb127b4e7b73471': ('Beyoğlu', 'near_boundary'), 'kultur-fa163ef2e61271eb': ('Dulkadiroğlu', 'near_boundary'), 'kultur-de8bcc809946b8ae': ('Dulkadiroğlu', 'near_boundary')}
+        raw=[]
+        for ident,(district,status) in expected.items():
+            r=by[ident];a=assignments[ident];ev=a["evidence"]
+            self.assertEqual(r["district"],district)
+            self.assertEqual(r["district"],a["district"])
+            self.assertEqual(r["city"],a["city"])
+            self.assertEqual(ev["method"],"manual_muse_crosscheck_official_named_district_existing_pin_unverified")
+            self.assertEqual(ev["prior_status"],status)
+            self.assertEqual(d.fold(ev["prior_candidate"]),d.fold(district))
+            self.assertFalse(ev["boundary_rechecked"]);self.assertFalse(ev["coordinates_changed"])
+            self.assertEqual(ev["portal_record"],r["kultur_portali_url"][0])
+            self.assertEqual(ev["archive_address"],portal[ev["portal_record"]]["adres"])
+            self.assertTrue(ev["independent_url"].startswith(("http://","https://")))
+            self.assertTrue(ev["supporting_url"].startswith("https://"))
+            self.assertNotEqual(ev["independent_url"],ev["supporting_url"])
+            self.assertEqual(a["fingerprint"],d.source_fingerprint(r,portal))
+            raw.append(dict(r,district=""))
+            self.assertEqual(d.apply_approved([dict(raw[-1],lat=raw[-1]["lat"]+.001)],portal,mapping),0)
+        self.assertEqual(d.apply_approved(raw,portal,mapping),len(expected))
+        self.assertEqual(raw,[by[k] for k in expected])
+        for ident in ("kultur-cfd60d1b2ba34b95","kultur-f47bdbe2e466bd96","kultur-de0c1842539a5260","kultur-ca7b5891a6bb17fb","3987","kultur-5a5c9b54e80d79b0","kultur-556786727dbf7fbd"):
+            self.assertFalse(by[ident]["district"]);self.assertNotIn(ident,assignments)
+
 if __name__=="__main__":unittest.main()
