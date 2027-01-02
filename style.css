@@ -1786,6 +1786,8 @@ html[data-layout=desktop] .offline-tile-note{top:auto;bottom:24px;left:10px;righ
 /* Masaüstü: geniş sonuç listesi, yanında daha küçük Türkiye haritası. */
 html[data-layout=desktop] .app-shell{grid-template-columns:minmax(0,3fr) minmax(240px,1fr)}
 html[data-layout=desktop] .place-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));align-content:start;align-items:start;gap:8px}
+/* Align both card edges within each desktop row; keep natural height for long text. */
+html[data-layout=desktop] #placeList{align-items:stretch}
 html[data-layout=desktop] .place-list .place-item{min-width:0;min-height:76px}
 html[data-layout=desktop] .place-list .more-row,html[data-layout=desktop] .place-list .empty-hint{grid-column:1/-1}
 html[data-layout=desktop] .map-wrap{align-self:start;height:clamp(300px,45vh,520px);margin:10px 10px 0;border:1px solid var(--border-strong);border-radius:10px}

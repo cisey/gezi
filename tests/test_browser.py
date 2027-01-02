@@ -93,6 +93,46 @@ class BrowserAudit(unittest.TestCase):
                 self.assertEqual(p.locator("html").get_attribute("data-tema"),"dark")
                 p.locator(".place-item").first.scroll_into_view_if_needed()
                 self.assertTrue(p.evaluate("document.documentElement.scrollWidth<=innerWidth"))
+    def test_desktop_card_rows_and_gaps(self):
+        # Same real Gaziantep/Şahinbey results, desktop and desktop mode on a phone.
+        for w,h,mobile,forced in [(1366,768,False,False),(980,820,False,False),(390,844,True,True),(390,844,True,False)]:
+            for theme in ("light","dark"):
+                with self.subTest(w=w,h=h,mobile=mobile,forced=forced,theme=theme):
+                    ctx=self.browser.new_context(viewport={"width":w,"height":h},screen={"width":w,"height":h},is_mobile=mobile,has_touch=mobile)
+                    self.ctxs.append(ctx)
+                    ctx.route(re.compile(".*"),lambda r:r.continue_() if r.request.url.startswith(self.url) else r.abort())
+                    ctx.add_init_script("localStorage.setItem('gezi_location_v1',JSON.stringify({v:1,city:'Gaziantep',district:'Şahinbey'}));localStorage.setItem('tema',"+json.dumps(theme)+");"+("localStorage.setItem('gezi-atlasi-layout-v1','desktop');" if forced else ""))
+                    page=ctx.new_page();page.on("pageerror",lambda e:self.errors.append(str(e)))
+                    page.goto(self.url)
+                    page.wait_for_function("window.__GEZI_APP__?.getState().filteredPlaces.length >= 20")
+                    page.locator("#placeList .place-item").first.wait_for()
+                    values=page.locator("#placeList").evaluate("""el=>{
+                      const style=getComputedStyle(el),cards=[...el.querySelectorAll('.place-item')];
+                      const rects=cards.map(c=>{const r=c.getBoundingClientRect();return {x:r.x,y:r.y,bottom:r.bottom,height:r.height,w:r.width}});
+                      return {rects,gap:parseFloat(style.rowGap),layout:document.documentElement.dataset.layout,city:document.querySelector('#ilSelect').value,theme:document.documentElement.dataset.tema,display:style.display,overflow:document.documentElement.scrollWidth>innerWidth};
+                    }""")
+                    self.assertEqual(values["city"],"Gaziantep")
+                    self.assertEqual(values["theme"],theme)
+                    self.assertFalse(values["overflow"],values)
+                    self.assertEqual(values["gap"],8)
+                    cards=values["rects"]
+                    self.assertGreaterEqual(len(cards),20)
+                    if not mobile or forced:
+                        self.assertEqual(values["layout"],"desktop")
+                        self.assertEqual(values["display"],"grid")
+                        for i in range(0,len(cards)-1,2):
+                            left,right=cards[i:i+2]
+                            self.assertAlmostEqual(left["y"],right["y"],delta=0.5)
+                            self.assertAlmostEqual(left["bottom"],right["bottom"],delta=0.5)
+                            self.assertAlmostEqual(right["x"]-(left["x"]+left["w"]),8,delta=0.5)
+                            if i+2<len(cards):
+                                self.assertAlmostEqual(cards[i+2]["y"]-left["bottom"],8,delta=0.5)
+                    else:
+                        self.assertEqual(values["layout"],"mobile")
+                        self.assertEqual(values["display"],"flex")
+                        for a,b in zip(cards,cards[1:]):
+                            self.assertAlmostEqual(b["y"]-a["bottom"],8,delta=0.5)
+
     def test_header_city_selector_neutral_theme(self):
         for w,h in [(320,800),(390,844),(1366,768)]:
             with self.subTest(w=w,h=h):
