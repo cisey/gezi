@@ -1,4 +1,4 @@
-const CACHE_SURUMU = "v187-district-match";
+const CACHE_SURUMU = "v188-district-attribution";
 const CACHE_ADI = `cisey-gezi-pages-${CACHE_SURUMU}`;
 
 const ONBELLEK_DOSYALARI = [
@@ -13,7 +13,7 @@ const ONBELLEK_DOSYALARI = [
   "./atlas-icon-192.png",
   "./atlas-icon-512.png",
   "./atlas-shell.js?v=20270101-compact-rating",
-  "./atlas-shell.css?v=20270101-compact-rating",
+  "./atlas-shell.css?v=20270102-district-attribution",
   "./data/yerler.json?v=20270102-district-match",
   "./data/kumeler.json",
   "./vendor/leaflet.css",

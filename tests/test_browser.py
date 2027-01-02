@@ -136,7 +136,6 @@ class BrowserAudit(unittest.TestCase):
             if p.locator("#ilceSelect").is_visible():
                 p.locator("#ilceSelect").select_option("Yağlıdere")
             else:
-                p.locator("#toggleFiltersBtn").click()
                 p.locator("#filterDistrictSelect").select_option("Yağlıdere")
                 p.locator("#applyFiltersBtn").click()
             p.wait_for_function("window.__GEZI_APP__.getState().filteredPlaces.length === "+str(len(assigned)))
