@@ -1,4 +1,4 @@
-const CACHE_SURUMU = "v192-compact-filters";
+const CACHE_SURUMU = "v193-category-only";
 const CACHE_ADI = `cisey-gezi-pages-${CACHE_SURUMU}`;
 
 const ONBELLEK_DOSYALARI = [
@@ -7,7 +7,7 @@ const ONBELLEK_DOSYALARI = [
   "./style.css",
   "./app.js",
   "./style.css?v=20270102-compact-filters",
-  "./app.js?v=20270102-compact-filters",
+  "./app.js?v=20270102-category-only",
   "./manifest.webmanifest",
   "./favicon.svg",
   "./atlas-icon-192.png",
