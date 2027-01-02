@@ -1,4 +1,4 @@
-const CACHE_SURUMU = "v194-selimaga-pin";
+const CACHE_SURUMU = "v195-scope-pilot";
 const CACHE_ADI = `cisey-gezi-pages-${CACHE_SURUMU}`;
 
 const ONBELLEK_DOSYALARI = [
@@ -7,7 +7,7 @@ const ONBELLEK_DOSYALARI = [
   "./style.css",
   "./app.js",
   "./style.css?v=20270102-compact-filters",
-  "./app.js?v=20270102-category-only",
+  "./app.js?v=20270102-scope-pilot",
   "./manifest.webmanifest",
   "./favicon.svg",
   "./atlas-icon-192.png",
@@ -15,6 +15,7 @@ const ONBELLEK_DOSYALARI = [
   "./atlas-shell.js?v=20270101-compact-rating",
   "./atlas-shell.css?v=20270102-neutral-city",
   "./data/yerler.json?v=20270102-selimaga-pin",
+  "./data/scope_areas.json?v=20270102-scope-pilot",
   "./data/kumeler.json",
   "./vendor/leaflet.css",
   "./vendor/leaflet.js",

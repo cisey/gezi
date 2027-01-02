@@ -16,6 +16,7 @@ import re
 import time
 import urllib.parse
 from public_safety import safe_public_url, script_json
+from scope_areas import decorate_scope, district_memberships
 
 KOK = os.path.dirname(os.path.abspath(__file__))
 YERLER_YOL = os.path.join(KOK, "data", "yerler.json")
@@ -60,6 +61,7 @@ def ilde_eki(ad):
 
 
 def gmaps_link(yer):
+    if yer.get("_scope"): return ""
     if yer.get("google_cid"):
         return "https://www.google.com/maps?" + urllib.parse.urlencode({"cid": yer["google_cid"]})
     params = {"api": 1, "query": f"{yer['lat']},{yer['lon']}"}
@@ -95,6 +97,11 @@ def kompakta_cevir(y):
         "l": gmaps_link(y),
         "wt": w,
     }
+    if y.get("_scope"):
+        # Never emit coordinates or routable Google URL for a non-point area.
+        obj.pop("la"); obj.pop("lo"); obj.pop("l")
+        obj["sd"] = y["_scope"]["districts"]
+        obj["sk"] = y["_scope"]["kind"]
     # Bos alanlari cikar (boyutu kucultmek icin)
     return {k: v for k, v in obj.items() if v not in ("", None, 0)}
 
@@ -141,7 +148,7 @@ def sayfa_html_uret(
                 {
                     "@type": "ListItem",
                     "position": i + 1,
-                    "item": {"@type": "TouristAttraction", "name": x["n"], "url": x["l"]},
+                    "item": {"@type": "Thing" if x.get("sk") else "TouristAttraction", "name": x["n"], "url": x.get("l") or (x.get("kp") or [""])[0]},
                 }
                 for i, x in enumerate(top_n)
             ],
@@ -150,7 +157,7 @@ def sayfa_html_uret(
     )
 
     noscript_li = "".join(
-        f'<li><a href="{html_esc(x["l"])}">{html_esc(x["n"])}</a> ({html_esc(x["t"])}'
+        f'<li><a href="{html_esc(x.get("l") or (x.get("kp") or [""])[0])}">{html_esc(x["n"])}</a> ({html_esc(x["t"])}'
         + (f' · ★ {x["p"]} · {x.get("y", 0)} yorum' if x.get("p") else "")
         + ")</li>"
         for x in top_n[:25]
@@ -248,7 +255,7 @@ def sayfa_html_uret(
 <script id="veri" type="application/json">{veri_json}</script>
 <script src="../vendor/leaflet.js"></script>
 <script src="../vendor/leaflet.markercluster.js"></script>
-<script src="./rehber.js"></script>
+<script src="./rehber.js{'?v=20270102-scope-pilot' if any(x.get('sk') for x in ogeler) else ''}"></script>
 </body>
 </html>
 """
@@ -446,7 +453,7 @@ def main():
         return 1
 
     with open(YERLER_YOL, encoding="utf-8") as f:
-        yerler = json.load(f)
+        yerler = decorate_scope(json.load(f), strict=True)
 
     tarih = time.strftime("%d.%m.%Y")
     os.makedirs(CIKTI_KLASOR, exist_ok=True)
@@ -468,8 +475,7 @@ def main():
 
         ilceler_map = collections.defaultdict(list)
         for y in il_yerler:
-            d = (y.get("district") or "").strip()
-            if d:
+            for d in district_memberships(y):
                 ilceler_map[d].append(y)
 
         # Ilce dosya adlarini cakisma olmadan uret

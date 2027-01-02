@@ -1,6 +1,7 @@
 import json,os,re,unittest
 from pathlib import Path
 from collections import Counter
+from scope_areas import decorate_scope, district_memberships, load_scope_areas
 ROOT=Path(__file__).resolve().parents[1]
 def embedded(path,ident):
     h=path.read_text(encoding="utf-8")
@@ -8,7 +9,7 @@ def embedded(path,ident):
 class DistrictGuideTests(unittest.TestCase):
     def test_all_generated_counts(self):
         rows=json.loads((ROOT/'data/yerler.json').read_text(encoding="utf-8"))
-        districts=Counter((r["city"],r["district"]) for r in rows if r.get("district"))
+        districts=Counter((r["city"],d) for r in decorate_scope(rows,strict=True) for d in district_memberships(r))
         provinces=Counter(r["city"] for r in rows)
         index=embedded(ROOT/'rehberler/index.html',"dizin")
         self.assertEqual(len(index),81)
@@ -23,9 +24,37 @@ class DistrictGuideTests(unittest.TestCase):
                 self.assertEqual(count,districts[key])
                 guide=embedded(ROOT/'rehberler'/filename,"veri")
                 self.assertEqual(len(guide["I"]),count)
-                self.assertTrue(all(row.get("d")==district for row in guide["I"]))
+                self.assertTrue(all(row.get("d")==district or district in row.get("sd",[]) for row in guide["I"]))
                 checked.add(key)
         self.assertEqual(checked,set(districts))
+    def test_scope_pilot_and_archive(self):
+        rows=json.loads((ROOT/'data/yerler.json').read_text(encoding="utf-8"))
+        self.assertEqual(len(rows),8796)
+        self.assertEqual(sum(not x.get("district") for x in rows),283)
+        areas=load_scope_areas()
+        self.assertEqual(len(areas),44)
+        self.assertEqual(sum(len(x["districts"]) for x in areas.values()),62)
+        urls=set()
+        for x in rows:
+            if str(x["id"]) in areas:
+                self.assertFalse(x["district"])
+                urls.update(x["kultur_portali_url"])
+        archive=embedded(ROOT/'kultur-portali.html',"portalData")
+        self.assertEqual(len(archive),3534)
+        marked=[x for x in archive if x.get("kapsam")]
+        self.assertEqual({x["url"] for x in marked},urls)
+        self.assertTrue(all(x["lat"] is None and x["lon"] is None for x in marked))
+        index=embedded(ROOT/'rehberler/index.html',"dizin")
+        count=0
+        for c in index:
+            guide=embedded(ROOT/'rehberler'/c["dosya"],"veri")
+            for x in guide["I"]:
+                if x.get("sk"):
+                    self.assertFalse(any(k in x for k in ("la","lo","l")))
+                    self.assertTrue(x.get("kp"))
+                    self.assertTrue(x.get("sd"))
+                    count+=1
+        self.assertEqual(count,44)
     def test_source_unchanged(self):
         old_path=os.environ.get("GEZI_BEFORE_DISTRICT_JSON")
         if not old_path:self.skipTest("Requires baseline dataset")

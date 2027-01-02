@@ -2,6 +2,29 @@
   "use strict";
 
   const PLACES_DATA_URL = "./data/yerler.json?v=20270102-selimaga-pin";
+  const SCOPE_DATA_URL = "./data/scope_areas.json?v=20270102-scope-pilot";
+  let scopeAreas = new Map();
+
+  function parseScopeAreas(raw) {
+    if (!Array.isArray(raw) || raw.length !== 44) throw new Error("Alan kapsamı verisi eksik.");
+    const result = new Map();
+    for (const area of raw) {
+      if (!area || typeof area.id !== "string" || !area.id || result.has(area.id)
+          || typeof area.city !== "string" || !area.city || !["collection", "multi"].includes(area.kind)
+          || !Array.isArray(area.districts) || !area.districts.length
+          || area.districts.some(d => typeof d !== "string" || !d)
+          || new Set(area.districts).size !== area.districts.length
+          || (area.kind === "collection" && area.districts.length !== 1)) throw new Error("Alan kapsamı geçersiz.");
+      result.set(area.id, area);
+    }
+    return result;
+  }
+  const scopeLabel = p => p._scope.kind === "collection" ? "İlçe geneli" : "Birden çok ilçe / il";
+  const scopeLocation = p => p._scope
+    ? p.city + " / " + p._scope.districts.join(", ") + " · " + scopeLabel(p)
+    : (p.district ? p.city + " / " + p.district : p.city);
+  const districtMemberships = p => p._scope ? p._scope.districts : [p.district || UNKNOWN_DISTRICT];
+  const isRoutable = p => Boolean(p && !p._scope);
   const STORAGE_KEYS = {
     VOTES: "gezi_votes_v1",
     NAME: "gezi_user_name_v1",
@@ -187,6 +210,7 @@
   }
 
   function buildGoogleMapsPlaceUrl(place) {
+    if (!isRoutable(place)) return "";
     if (place.google_cid) {
       return `https://www.google.com/maps?cid=${encodeURIComponent(place.google_cid)}`;
     }
@@ -197,6 +221,7 @@
   }
 
   function buildGoogleMapsCoordUrl(place) {
+    if (!isRoutable(place)) return "";
     return `https://www.google.com/maps/search/?api=1&query=${place.lat}%2C${place.lon}`;
   }
 
@@ -280,7 +305,7 @@
     return h >>> 0;
   }
 
-  function decoratePlaces(raw) {
+  function decoratePlaces(raw, areas = scopeAreas) {
     if (!Array.isArray(raw)) throw new Error("Geçersiz yer verisi.");
     return raw.map((record) => {
       if (!record || !Number.isFinite(record.lat) || Math.abs(record.lat) > 90 ||
@@ -295,11 +320,14 @@
           ? record.kultur_portali_url.map(u => safePublicUrl(u, "portal")).filter(Boolean) : [],
         ziyaret_dk: Number.isFinite(record.ziyaret_dk) && record.ziyaret_dk >= 0 ? record.ziyaret_dk : 30,
       };
+      const area = areas.get(String(p.id));
+      if (area && (area.city !== p.city || p.district || !p.kultur_portali_url.length)) throw new Error("Alan kimliği değişmiş.");
       return {
         ...p,
+        _scope: area || null,
         _foldedName: foldTr(p.name),
         _foldedCity: foldTr(p.city),
-        _foldedDistrict: foldTr(p.district || ""),
+        _foldedDistrict: foldTr(area ? area.districts.join(" ") : (p.district || "")),
         _w: 0.5 + (p.wikipedia_tr || p.wikidata_id ? 1.5 : 0) + (p.image_url ? 0.5 : 0) + (p.muzekart === "evet" ? 1.5 : 0),
         _idHash: hashPlaceId(p.id),
       };
@@ -416,9 +444,9 @@
     if (f.status === "x" && myVote !== "x") return false;
 
     if (ignoreKey !== "cities" && f.cities.size > 0 && !f.cities.has(place.city)) return false;
-    if (ignoreKey !== "districts" && f.districts.size > 0 && !f.districts.has(place.district || UNKNOWN_DISTRICT)) return false;
+    if (ignoreKey !== "districts" && f.districts.size > 0 && !districtMemberships(place).some(d => f.districts.has(d))) return false;
     if (ignoreKey !== "groups" && f.groups.size > 0 && !f.groups.has(place.grup)) return false;
-    if (ignoreKey !== "durations" && f.durations.size > 0 && !f.durations.has(getDurationBucket(place.ziyaret_dk))) {
+    if (ignoreKey !== "durations" && f.durations.size > 0 && (!isRoutable(place) || !f.durations.has(getDurationBucket(place.ziyaret_dk)))) {
       return false;
     }
 
@@ -430,6 +458,7 @@
     }
 
     if (state.nearby.active && state.nearby.lat !== null) {
+      if (!isRoutable(place)) { place._distKm = null; return false; }
       const dist = haversineKm(state.nearby.lat, state.nearby.lon, place.lat, place.lon);
       place._distKm = dist;
       if (state.nearby.radiusKm > 0 && dist > state.nearby.radiusKm) return false;
@@ -660,8 +689,7 @@
     const sayac = new Map();
     for (const p of state.places) {
       if (p.city !== city || !visibleByChoice(p)) continue;
-      const district = p.district || UNKNOWN_DISTRICT;
-      sayac.set(district, (sayac.get(district) || 0) + 1);
+      for (const district of districtMemberships(p)) sayac.set(district, (sayac.get(district) || 0) + 1);
     }
     for (const selected of state.filters.districts) if (!sayac.has(selected)) sayac.set(selected, 0);
     const ilceler = [...sayac.entries()].sort((x, y) => x[0].localeCompare(y[0], "tr"));
@@ -721,7 +749,7 @@
     const city = validSaved ? saved.city : cityExists("Gaziantep") ? "Gaziantep" : "";
     const district = validSaved && city && typeof saved.district === "string" &&
       state.places.some(place => place.city === city &&
-        (saved.district === UNKNOWN_DISTRICT ? !place.district : place.district === saved.district))
+        districtMemberships(place).includes(saved.district))
       ? saved.district : "";
     state.filters.cities.clear();
     state.filters.districts.clear();
@@ -787,7 +815,7 @@
     // Süre sayaçları
     const durCounts = { kisa: 0, orta: 0, uzun: 0 };
     for (const p of state.places) {
-      if (matchesBaseFilters(p, "durations")) {
+      if (isRoutable(p) && matchesBaseFilters(p, "durations")) {
         durCounts[getDurationBucket(p.ziyaret_dk)]++;
       }
     }
@@ -817,7 +845,7 @@
     li.className = "place-item" + (myVote === "x" ? " is-x" : "");
     const meta = GROUP_META[place.grup] || GROUP_META["Diğer"];
 
-    const locText = place.district ? `${place.city} / ${place.district}` : place.city;
+    const locText = scopeLocation(place);
     const stats = state.friends.length > 0 ? getPlaceVoteStats(place.id) : null;
 
     let voteBadge = "";
@@ -863,8 +891,7 @@
           <span>${escapeHtml(locText)}</span>
           <span>•</span>
           <span class="place-kind-label">${escapeHtml(place.tur)}</span>
-          <span>•</span>
-          <span>${escapeHtml(place.ziyaret_suresi)}</span>
+          ${isRoutable(place) ? `<span>•</span><span>${escapeHtml(place.ziyaret_suresi)}</span>` : ""}
           ${distTag}
         </div>
       </div>
@@ -882,7 +909,7 @@
 
     li.addEventListener("click", () => {
       openPlaceDetail(place.id);
-      if (map) {
+      if (map && isRoutable(place)) {
         setMapViewport(() => map.setView([place.lat, place.lon], Math.max(map.getZoom(), 12), { animate: true }));
       }
     });
@@ -953,7 +980,7 @@
   }
 
   function fitFilteredPlaces(maxZoom) {
-    const pts = state.filteredPlaces.filter(p => Number.isFinite(p.lat) && Number.isFinite(p.lon)).map(p => [p.lat, p.lon]);
+    const pts = state.filteredPlaces.filter(p => isRoutable(p) && Number.isFinite(p.lat) && Number.isFinite(p.lon)).map(p => [p.lat, p.lon]);
     if (pts.length) setMapViewport(() => map.fitBounds(L.latLngBounds(pts), { padding: [30, 30], maxZoom, animate: false }), true);
     else automaticMapViewport = null;
   }
@@ -1081,7 +1108,7 @@
     const hasFriends = state.friends.length > 0;
 
     for (const p of state.filteredPlaces) {
-      if (typeof p.lat !== "number" || typeof p.lon !== "number") continue;
+      if (!isRoutable(p) || typeof p.lat !== "number" || typeof p.lon !== "number") continue;
       markers.push(getOrCreateMarker(p, hasFriends));
     }
 
@@ -1115,7 +1142,7 @@
     if (!place) return;
     const meta = GROUP_META[place.grup] || GROUP_META["Diğer"];
     const myVote = state.votes[place.id] || "";
-    const locText = place.district ? `${place.city} / ${place.district}` : place.city;
+    const locText = scopeLocation(place);
 
     const DEPREM_YUMUSAK = ["Kahramanmaraş", "Adıyaman", "Gaziantep", "Osmaniye", "Malatya", "Kilis", "Adana", "Diyarbakır", "Şanlıurfa", "Elazığ"];
     const hatayWarn =
@@ -1157,7 +1184,7 @@
 
     const gmapsOpen = buildGoogleMapsPlaceUrl(place);
     const destinationId = place.google_place_id ? `&destination_place_id=${encodeURIComponent(place.google_place_id)}` : "";
-    const gmapsDir = `https://www.google.com/maps/dir/?api=1&destination=${place.lat}%2C${place.lon}${destinationId}`;
+    const gmapsDir = isRoutable(place) ? `https://www.google.com/maps/dir/?api=1&destination=${place.lat}%2C${place.lon}${destinationId}` : "";
     const wikiBtn = place.wikipedia_tr
       ? `<a href="${escapeHtml(place.wikipedia_tr)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">📖 Vikipedi'de oku</a>`
       : "";
@@ -1172,9 +1199,9 @@
       <h2 id="detailTitle" class="modal-title">${meta.icon} ${escapeHtml(place.name)}</h2>
       <div class="detail-meta">
         ${gRatingChip}
-        <span class="meta-chip">📍 ${escapeHtml(locText)}</span>
+        <span class="meta-chip">${isRoutable(place) ? "📍 " : ""}${escapeHtml(locText)}</span>
         <span class="meta-chip">${escapeHtml(place.grup)} • ${escapeHtml(place.tur)}</span>
-        <span class="meta-chip">⏱️ ${escapeHtml(place.ziyaret_suresi)} (~${place.ziyaret_dk} dk)</span>
+        ${isRoutable(place) ? `<span class="meta-chip">⏱️ ${escapeHtml(place.ziyaret_suresi)} (~${place.ziyaret_dk} dk)</span>` : ""}
         ${place.muzekart === "evet" ? `<span class="meta-chip" style="background:#fef3c7;color:#92400e;">🎫 Müzekart</span>` : ""}
         ${donemText ? `<span class="meta-chip">🏛️ ${escapeHtml(donemText)}</span>` : ""}
       </div>
@@ -1186,13 +1213,13 @@
       </div>
       ${friendsHtml}
       <div class="detail-links">
-        <a href="${gmapsOpen}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${place.google_place_id || place.google_cid ? "🗺️ Google Haritalar" : "📍 Konumu aç"}</a>
+        ${isRoutable(place) ? `<a href="${gmapsOpen}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${place.google_place_id || place.google_cid ? "🗺️ Google Haritalar" : "📍 Konumu aç"}</a>
         <a href="${gmapsDir}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">🧭 Yol tarifi</a>
-        <button id="detailShowOnMapBtn" type="button" class="btn btn-outline btn-sm">📍 Haritada göster</button>
+        <button id="detailShowOnMapBtn" type="button" class="btn btn-outline btn-sm">📍 Haritada göster</button>` : ""}
         ${(place.kultur_portali_url || []).map(url => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Kültür Portalı’nda oku</a>`).join("")}
         ${wikiBtn}
       </div>
-      <p class="detail-note">Açılış saati ve giriş bilgisi için Google Haritalar'a bakabilirsiniz.</p>
+      <p class="detail-note">${isRoutable(place) ? "Açılış saati ve giriş bilgisi için Google Haritalar'a bakabilirsiniz." : "Alan kapsamı; tek ziyaret noktası değil. Konum, yakınlık ve rota kullanılmaz. Kaynağı inceleyebilirsiniz."}</p>
     `;
 
     body.querySelectorAll(".vote-btn").forEach((btn) => {
@@ -1202,7 +1229,7 @@
       });
     });
 
-    document.getElementById("detailShowOnMapBtn").addEventListener("click", () => {
+    document.getElementById("detailShowOnMapBtn")?.addEventListener("click", () => {
       document.getElementById("detailModal").classList.add("hidden");
       setMobileView("map");
       if (map) {
@@ -1392,7 +1419,7 @@
       const excludeAnyX = document.getElementById("excludeAnyX").checked;
       picked = getOrtakPlaces(excludeAnyX, includeExtra);
     } else picked = state.places.filter((p) => state.votes[p.id] === "g");
-    return picked.filter(p => includeExtra || !isExtraRecord(p));
+    return picked.filter(p => isRoutable(p) && (includeExtra || !isExtraRecord(p)));
   }
 
   function orderNearestNeighbor(places, startId) {
@@ -1466,7 +1493,7 @@
   }
 
   function buildGoogleMapsLinks(stops) {
-    if (!stops || stops.length === 0) return [];
+    if (!stops || stops.length === 0 || stops.some(p => !isRoutable(p))) return [];
     if (stops.length === 1) {
       const s = stops[0];
       return [{ label: `Haritada aç (${s.name})`, url: buildGoogleMapsPlaceUrl(s) }];
@@ -1500,13 +1527,13 @@
   function renderPlanTab() {
     const container = document.getElementById("planContent");
     const cityPlans = buildCityPlans();
-
+    const scopedFavorites = state.places.some(p => p._scope && state.votes[p.id] === "g");
     if (cityPlans.length === 0) {
-      container.innerHTML = `<p class="empty-hint">Plan oluşturmak için en az bir yeri ⭐ olarak işaretle.</p>`;
+      container.innerHTML = `<p class="empty-hint">${scopedFavorites ? "Alan kayıtları favorilerde kalır; rota planına eklenmez." : "Plan oluşturmak için en az bir yeri ⭐ olarak işaretle."}</p>`;
       return;
     }
 
-    container.innerHTML = "";
+    container.innerHTML = scopedFavorites ? '<p class="empty-hint">Alan kayıtları favorilerde kalır; rota planına eklenmez.</p>' : "";
     for (const cp of cityPlans) {
       const card = document.createElement("div");
       card.className = "plan-city-card";
@@ -1713,6 +1740,7 @@ ${folders}
   }
 
   function kumeSec(c) {
+    if (!Array.isArray(c.ids) || c.ids.some(id => scopeAreas.has(String(id)))) return;
     state.kumeSet = new Set(c.ids);
     state.kumeInfo = c;
     document.getElementById("kumeModal").classList.add("hidden");
@@ -1774,7 +1802,8 @@ ${folders}
     try {
       const res = await fetch("./data/kumeler.json");
       if (!res.ok) throw new Error("yok");
-      state.kumeler = await res.json();
+      state.kumeler = (await res.json()).filter(c => Array.isArray(c.ids) && !c.ids.some(id => scopeAreas.has(String(id))));
+      if (!state.kumeler.length) btn.classList.add("hidden");
     } catch {
       btn.classList.add("hidden");
     }
@@ -1824,8 +1853,7 @@ ${folders}
         byIl.set(p.city, entry);
       }
       entry.n += 1;
-      const d = (p.district || "").trim();
-      if (d) entry.dist.set(d, (entry.dist.get(d) || 0) + 1);
+      for (const d of districtMemberships(p)) if (d !== UNKNOWN_DISTRICT) entry.dist.set(d, (entry.dist.get(d) || 0) + 1);
     }
 
     const items = [];
@@ -2363,9 +2391,10 @@ ${folders}
     updateFriendsUI();
 
     try {
-      const res = await fetch(PLACES_DATA_URL);
-      if (!res.ok) throw new Error("Veri yüklenemedi");
-      const raw = await res.json();
+      const [res, scopeRes] = await Promise.all([fetch(PLACES_DATA_URL), fetch(SCOPE_DATA_URL)]);
+      if (!res.ok || !scopeRes.ok) throw new Error("Veri yüklenemedi");
+      const [raw, scopeRaw] = await Promise.all([res.json(), scopeRes.json()]);
+      scopeAreas = parseScopeAreas(scopeRaw);
       state.places = decoratePlaces(raw);
       for (const p of state.places) {
         state.placesById.set(p.id, p);
@@ -2425,10 +2454,11 @@ ${folders}
         if (extraLoadPromise) await extraLoadPromise;
         let loadExtra = state.extraLoaded || state.filters.showHidden || state.filters.showUnimportantMounds ||
           Object.keys(state.votes).some(id => !state.placesById.has(id));
-        let [main, extra, clusters] = await Promise.all([
+        let [main, extra, clusters, scopeRaw] = await Promise.all([
           fetchFreshArray(PLACES_DATA_URL),
           loadExtra ? fetchFreshArray("./data/yerler_diger.json") : Promise.resolve([]),
-          fetchFreshArray("./data/kumeler.json")
+          fetchFreshArray("./data/kumeler.json"),
+          fetchFreshArray(SCOPE_DATA_URL)
         ]);
         if (!loadExtra && (state.extraLoaded || extraLoadPromise || state.filters.showHidden || state.filters.showUnimportantMounds)) {
           if (extraLoadPromise) await extraLoadPromise;
@@ -2439,14 +2469,17 @@ ${folders}
             typeof p.city !== "string" || !Number.isFinite(p.lat) || !Number.isFinite(p.lon))) {
           throw new Error("Yer verisi geçersiz.");
         }
-        const places = decoratePlaces(main.concat(extra));
+        const nextScope = parseScopeAreas(scopeRaw);
+        const places = decoratePlaces(main.concat(extra), nextScope);
         const byId = new Map(places.map(p => [p.id, p]));
         if (byId.size !== places.length || clusters.some(c => !c || !Array.isArray(c.ids))) {
           throw new Error("Tekrarlanan yer veya geçersiz küme.");
         }
+        clusters = clusters.filter(c => !c.ids.some(id => nextScope.has(String(id))));
         const oldCluster = state.kumeInfo;
         const sameCluster = oldCluster && clusters.find(c => c.id === oldCluster.id &&
           c.ids.length === oldCluster.ids.length && c.ids.every(id => state.kumeSet.has(id)));
+        scopeAreas = nextScope;
         state.places = places;
         state.placesById = byId;
         state.extraLoaded = loadExtra;

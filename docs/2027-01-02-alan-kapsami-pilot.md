@@ -1,0 +1,11 @@
+# Gezi Atlası — alan kapsamı pilotu (taslak)
+Taban: `86924f35608af12253a2adcea2fa408b0c9c7983`, 8.796 görünür kayıt, ilçesi boş 283. Raw veri SHA256: `c61ab13c70b65d41c13afbf5f4e123d33f0106edca8c3e81f1aa0ba0cc054561`. Ham il/ilçe/kimlik/koordinat/puan ve ek kayıtlar değişmedi. **44 benzersiz alan kaydı**, 24 yüksek güvenli C + 20 tam kapsamlı M, **62 aynı-il üyeliği**. 47 öneriden orta güvenli Anadolu Aslanı ve düşük güvenli Uludağ, Taşyaran dışarıda. Kaynak kanıtları [284 ID sözlüğünde](2027-01-02-kalan-284-siniflandirma.json) ve [kapsam incelemesinde](2027-01-02-kalan-284-kapsam-inceleme.json). Pilot eşlemesi [scope_areas.json](../data/scope_areas.json) dosyasındadır.
+
+- İlçe üyeliği, tekil yer/ilçe ataması veya giriş pini değildir. Aynı alan ilgili ilçelerde görülebilir, il/genel toplamında yalnız bir kez sayılır. İkinci illerde kopya üretilmez.
+- Ana uygulama, il/ilçe rehberi ve Kültür Portalı arşiv görünümü bir alan için yol tarifi, yakınlık, harita noktası, rota/KML/CSV koordinatlarını kullanmaz. Kaynak URL ve favori kimliği korunur. Önceki favoriler ve arkadaş paylaşım kodları değişmez; alanlar plan duraklarından çıkarılır.
+- Tüm 44 alanın kaynak bağlantısı mevcut. Arşiv görünümü 3.534 önceki kayıt üzerinden yalnız bu 44'ün konum bağlantısını kaldırır; geçmiş kayıtların diğer alanları korunur. Gelecek kaynak üreticisi de aynı güvenlik kuralını uygular.
+- Diğer 239 boş ilçe henüz bu pilotta çözülmedi; ham boş sayı 283 olarak kalır. Türkiye Atlası ayrı, eski sabit kaynak tüketicisidir; ayrıca uyumluluk incelemesi ve onay gerekir. Buradaki değişiklik Türkiye Atlası için yayın iddiası değildir.
+- Geri alma: yan dosyayı, türetilmiş rehberleri ve uygulama değişikliklerini birlikte geri al; ham veri ve kullanıcı favorileri etkilenmez. Pilot CI doğrulaması olmadan birleştirilmemeli.
+
+## Bağımsız pin değerlendirmesi
+Selimağa ayrı PR48 ile düzeltildi. Piraziz Şeyh İdris Camii, Tiralizade Hasan Bey Konağı, Kalkandere Hüseyin Hoca, Borçka Çavuşlu ve Ardeşen Kulaber HOLD: DOKAP kullanım izni açık değil, Rize KTB koordinatları bilgilendirme amaçlı telif uyarılı; Kulaber iki resmî aday arasında çelişkili. Kültür Envanteri lisansında CC BY-SA 4.0 bulunsa da beş noktanın tam veri kökeni doğrulanmadı. Koordinat/yayınlanabilirlik iddiası veya değişiklik yok.
