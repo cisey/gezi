@@ -172,30 +172,39 @@ class BrowserAudit(unittest.TestCase):
           },0);
         }""")
     def test_g07_map_resize(self):
+        # Area records remain in the list but must never produce a map point.
+        rows=json.loads((BASE/"data/yerler.json").read_text(encoding="utf-8"))
+        scopes={x["id"] for x in json.loads((BASE/"data/scope_areas.json").read_text(encoding="utf-8"))}
+        self.assertEqual(len(rows),8796)
+        self.assertEqual(len(scopes),44)
+        self.assertTrue(scopes.issubset({x["id"] for x in rows}))
+        point_count=sum(x["id"] not in scopes for x in rows)
+        self.assertEqual(point_count,8752)
         p,_=self.page(1440,1050)
+        self.assertEqual(self.count(p),8796)
         self.assertFalse(p.locator("#map").is_visible())
         p.locator("#desktopMapBtn").click()
         p.wait_for_timeout(500)
-        self.assertEqual(self.marker_weight(p),8796)
+        self.assertEqual(self.marker_weight(p),point_count)
         p.set_viewport_size({"width":390,"height":844})
         p.locator("#viewMapBtn").click()
         p.wait_for_timeout(700)
-        self.assertEqual(self.marker_weight(p),8796)
+        self.assertEqual(self.marker_weight(p),point_count)
         p.set_viewport_size({"width":1366,"height":768})
         p.wait_for_timeout(700)
         if not p.locator("#map").is_visible():
             p.locator("#desktopMapBtn").click()
             p.wait_for_timeout(700)
-        self.assertEqual(self.marker_weight(p),8796)
+        self.assertEqual(self.marker_weight(p),point_count)
         for _ in range(3):
             p.locator(".leaflet-control-zoom-in").click()
             p.wait_for_timeout(750)
         p.wait_for_timeout(800)
         zoomed = self.marker_weight(p)
-        self.assertLess(zoomed,8796)
+        self.assertLess(zoomed,point_count)
         p.set_viewport_size({"width":1300,"height":740})
         p.wait_for_timeout(1000)
-        self.assertLess(self.marker_weight(p),8796)
+        self.assertLess(self.marker_weight(p),point_count)
     def test_verified_giresun_district_filter_and_guide(self):
         dataset=json.loads((BASE/"data/yerler.json").read_text(encoding="utf-8"))
         assigned=[x for x in dataset if x["city"]=="Giresun" and x.get("district")=="Yağlıdere"]
@@ -277,7 +286,8 @@ class BrowserAudit(unittest.TestCase):
         p.locator("#ilceSelect").select_option("__unknown_district__")
         # District enrichment changes expected counts; use the committed source, not app state.
         dataset=json.loads((BASE/"data/yerler.json").read_text(encoding="utf-8"))
-        expected={r["id"] for r in dataset if r["city"]=="Ankara" and not r.get("district")}
+        scoped={r["id"] for r in json.loads((BASE/"data/scope_areas.json").read_text(encoding="utf-8"))}
+        expected={r["id"] for r in dataset if r["city"]=="Ankara" and not r.get("district") and r["id"] not in scoped}
         self.assertTrue(expected)
         self.assertEqual(set(p.evaluate("window.__GEZI_APP__.getState().filteredPlaces.map(x=>x.id)")),expected)
     def test_g10_hidden_favorite(self):
@@ -681,6 +691,63 @@ class BrowserAudit(unittest.TestCase):
         p.locator("#nearbyBtn").click()
         p.wait_for_function("window.__GEZI_APP__.getState().nearby.active")
         self.assertGreater(self.count(p),0)
+
+    def test_scope_memberships_no_point_actions_or_exports(self):
+        p,ctx=self.page()
+        area="kultur-89231ba629469641"
+        name="100. Yıl Atatürk Kültür Parkı"
+        raw=json.loads((BASE/"data/yerler.json").read_text(encoding="utf-8"))
+        a=next(x for x in raw if x["id"]==area)
+        ordinary=next(x for x in raw if x["city"]=="Gaziantep" and x.get("district")=="Şahinbey")
+        p.locator("#ilSelect").select_option("Gaziantep")
+        for district in ("Şahinbey","Şehitkamil",""):
+            p.locator("#ilceSelect").select_option(district)
+            self.assertEqual(p.evaluate("id=>window.__GEZI_APP__.getState().filteredPlaces.filter(x=>x.id===id).length",area),1)
+        self.assertEqual(p.evaluate("id=>{const x=window.__GEZI_APP__.getState().placesById.get(id);return [x.district,x.lat,x.lon]}",area),[a["district"],a["lat"],a["lon"]])
+        p.locator("#searchInput").fill(name)
+        card=p.locator(".place-item").filter(has_text=name)
+        self.assertIn("Birden çok ilçe",card.inner_text())
+        card.locator(".star-btn").click()
+        card.click()
+        body=p.locator("#detailBody")
+        self.assertEqual(body.locator('a[href*="google.com/maps"], #detailShowOnMapBtn').count(),0)
+        self.assertTrue(body.locator('a[href*="kulturportali.gov.tr"]').count())
+        p.locator("#detailModal .modal-close").click()
+        # Legacy stored favorite and start ID remain persisted but are not route stops.
+        p.evaluate("id=>window.__GEZI_APP__.getState().planStartByCity.Gaziantep=id",area)
+        p.locator("#openPlanBtn").evaluate("el=>el.click()")
+        self.assertIn("rota planına eklenmez",p.locator("#planContent").inner_text())
+        p.locator("#planModal .modal-close").click()
+        p.reload();p.wait_for_selector(".place-item")
+        self.assertEqual(p.evaluate("id=>window.__GEZI_APP__.getState().votes[id]",area),"g")
+        p.evaluate("id=>{const x=JSON.parse(localStorage.getItem('gezi_votes_v1'));x[id]='g';localStorage.setItem('gezi_votes_v1',JSON.stringify(x))}",ordinary["id"])
+        p.reload();p.wait_for_selector(".place-item")
+        p.locator("#openPlanBtn").evaluate("el=>el.click()")
+        for selector in ("#exportCsvBtn","#exportKmlBtn"):
+            with p.expect_download() as d:p.locator(selector).click()
+            data=d.value.path().read_text(encoding="utf-8-sig")
+            self.assertNotIn(name,data)
+            self.assertIn(ordinary["name"],data)
+        p.locator("#planModal .modal-close").click()
+        p.locator("#searchInput").fill("")
+        ctx.grant_permissions(["geolocation"])
+        ctx.set_geolocation({"latitude":a["lat"],"longitude":a["lon"]})
+        p.locator("#nearbyBtn").click()
+        p.wait_for_function("window.__GEZI_APP__.getState().nearby.active")
+        self.assertFalse(p.evaluate("id=>window.__GEZI_APP__.getState().filteredPlaces.some(x=>x.id===id)",area))
+        for file in ("Gaziantep.html","Gaziantep-Sahinbey.html","Gaziantep-Sehitkamil.html"):
+            p.goto(self.url+"rehberler/"+file)
+            p.locator("#q").fill(name)
+            card=p.locator(".row").filter(has_text=name)
+            self.assertTrue(card.count())
+            self.assertFalse(card.locator(".map-btn").count())
+            self.assertIn("Birden çok ilçe",card.inner_text())
+        p.goto(self.url+"kultur-portali.html")
+        p.locator("#query").fill(name)
+        card=p.locator("#cards article").filter(has_text=name)
+        self.assertTrue(card.count())
+        self.assertFalse(card.locator('a[href*="google.com/maps"]').count())
+        self.assertIn("Tek konum yok",card.inner_text())
 
     def test_favorite_only_filter_preserves_marks_and_period_metadata(self):
         for w,h in [(390,844),(1366,768)]:

@@ -89,11 +89,14 @@
   }
 
   function cleanPlace(record) {
-    const safeMap = safePublicUrl(record.l, "maps");
-    const validCoords = Number.isFinite(record.la) && Math.abs(record.la) <= 90 &&
+    const isScope = ["collection", "multi"].includes(record.sk);
+    const safeMap = isScope ? "" : safePublicUrl(record.l, "maps");
+    const validCoords = !isScope && Number.isFinite(record.la) && Math.abs(record.la) <= 90 &&
       Number.isFinite(record.lo) && Math.abs(record.lo) <= 180;
     return {
       ...record,
+      sd: isScope && Array.isArray(record.sd) ? record.sd.filter(d => typeof d === "string" && d) : [],
+      la: isScope ? undefined : record.la, lo: isScope ? undefined : record.lo,
       w: safePublicUrl(record.w, "wiki"),
       img: safePublicUrl(record.img, "image"),
       kp: Array.isArray(record.kp) ? record.kp.map(u => safePublicUrl(u, "portal")).filter(Boolean) : [],
@@ -148,7 +151,7 @@
   }
 
   function uzak(x) {
-    return konum && typeof x.la === "number" && typeof x.lo === "number"
+    return !x.sk && konum && typeof x.la === "number" && typeof x.lo === "number"
       ? km(konum.lat, konum.lon, x.la, x.lo)
       : null;
   }
@@ -181,12 +184,12 @@
   // Veri ön hazırlık
   const donemler = new Set();
   for (const x of I) {
-    x._fn = tl(`${x.n} ${x.t} ${x.d || ""} ${x.dn || ""}`);
+    x._fn = tl(`${x.n} ${x.t} ${x.d || ""} ${(x.sd || []).join(" ")} ${x.dn || ""}`);
     if (x.dn) donemler.add(x.dn);
   }
 
   if (ic) {
-    const unknownCount = I.filter(x => !x.d).length;
+    const unknownCount = I.filter(x => !x.d && !x.sk).length;
     if (ILCELER.length >= 2 || (IS_IL && unknownCount)) {
       ic.style.display = "";
       ic.innerHTML =
@@ -217,7 +220,8 @@
     const y0 = parseInt(my.value, 10) || 0;
     const ilceSec = ic && ic.style.display !== "none" ? ic.value : "";
     const donemSec = donem ? donem.value : "";
-    if (ilceSec && (x.d || "__unknown_district__") !== ilceSec) return false;
+    if (ilceSec && (x.sk ? !x.sd.includes(ilceSec) : (x.d || "__unknown_district__") !== ilceSec)) return false;
+    if (sirala.value === "yakin" && x.sk) return false;
     if (donemSec && x.dn !== donemSec) return false;
     if (mzk && mzk.checked && !x.mz) return false;
     if (txt && !x._fn.includes(txt)) return false;
@@ -259,8 +263,9 @@
 
     const dm = uzak(x);
     const parcalar = [x.t];
-    if (IS_IL && x.d) parcalar.push(x.d);
-    if (x.s && x.s !== "değişken") parcalar.push(`⏱️ ${x.s}`);
+    if (x.sk) parcalar.push((x.sk === "collection" ? "İlçe geneli" : "Birden çok ilçe / il") + ": " + x.sd.join(", "));
+    else if (IS_IL && x.d) parcalar.push(x.d);
+    if (!x.sk && x.s && x.s !== "değişken") parcalar.push(`⏱️ ${x.s}`);
     if (x.dn) parcalar.push(x.dn);
     if (dm != null) parcalar.push(`📍 ${mesafeYazi(dm)}`);
 
@@ -335,7 +340,7 @@
     setTimeout(() => map.invalidateSize(), 60);
     if (katman) map.removeLayer(katman);
 
-    const pts = f.filter((x) => typeof x.la === "number" && typeof x.lo === "number");
+    const pts = f.filter((x) => !x.sk && typeof x.la === "number" && typeof x.lo === "number");
     katman = L.markerClusterGroup
       ? L.markerClusterGroup({ chunkedLoading: true, maxClusterRadius: 48, disableClusteringAtZoom: 15 })
       : L.featureGroup();
@@ -511,7 +516,7 @@
       const j = Math.floor(Math.random() * (i + 1));
       [havuz[i], havuz[j]] = [havuz[j], havuz[i]];
     }
-    const secilen = havuz.slice(0, 3);
+    const secilen = havuz.filter(x => !x.sk).slice(0, 3);
     nesecBox.style.display = "block";
     nesecBox.innerHTML =
       `<h4>🎲 Şunlara göz at</h4>` +

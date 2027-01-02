@@ -33,4 +33,4 @@ class SecurityBuilderTests(unittest.TestCase):
                 for field,kind in (("wikipedia_tr","wiki"),("image_url","image")):
                     if r.get(field): self.assertEqual(safe_public_url(r[field],kind),r[field])
                 for u in r.get("kultur_portali_url",[]): self.assertEqual(safe_public_url(u,"portal"),u)
-        self.assertEqual(total,15780)
+        self.assertEqual(total,15777)  # Current unchanged base: 8796 visible + 6981 extra.

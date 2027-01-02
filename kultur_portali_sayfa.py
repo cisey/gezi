@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from kultur_portali_birlestir import anahtar, portal_konumlarini_duzelt, selimaga_yazim_duzelt
+from scope_areas import load_scope_areas
 
 
 KOK = Path(__file__).resolve().parent
@@ -14,6 +15,8 @@ def sayfa_uret(portal, yerler):
     portal_konumlarini_duzelt(yerler, portal)
     iller = {anahtar(y["city"]): y["city"] for y in yerler}
     baglantilar = {u: y for y in yerler for u in y.get("kultur_portali_url", [])}
+    scopes = load_scope_areas()
+    scope_urls = {u for y in yerler if str(y.get("id","")) in scopes for u in y.get("kultur_portali_url", [])}
     kayitlar = []
     for r in portal.values():
         yer = baglantilar.get(r["url"], {})
@@ -21,10 +24,12 @@ def sayfa_uret(portal, yerler):
         ad = r["baslik"]
         if ad.endswith(" - " + il):
             ad = ad[:-len(" - " + il)]
+        is_scope = r["url"] in scope_urls
         kayitlar.append({
             "ad": ad, "il": il, "tur": r["tur"], "url": r["url"],
             "adres": r.get("adres", ""), "resim": yer.get("image_url", ""),
-            "lat": r.get("lat"), "lon": r.get("lon"),
+            "lat": None if is_scope else r.get("lat"), "lon": None if is_scope else r.get("lon"),
+            **({"kapsam": True} if is_scope else {}),
         })
     kayitlar.sort(key=lambda r: (anahtar(r["il"]), anahtar(r["ad"])))
     sablon = (KOK / "kultur-portali.template.html").read_text(encoding="utf-8")
