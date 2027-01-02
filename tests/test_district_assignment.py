@@ -101,4 +101,30 @@ class KocaeliSakaryaDistrictPassTests(unittest.TestCase):
             self.assertFalse(index[k]['district'])
             self.assertNotIn(k,assignments)
 
+class OfficialDistrictPass3Tests(unittest.TestCase):
+    def test_40_live_portal_addresses_and_exact_source_fingerprints(self):
+        rows=json.loads((ROOT/"data/yerler.json").read_text(encoding="utf-8"))
+        portal=json.loads((ROOT/"data/kultur_portali.json").read_text(encoding="utf-8"))
+        mapping=ROOT/"data/district_assignments.json"
+        assignments=json.loads(mapping.read_text(encoding="utf-8"))["assignments"]
+        selected=['kultur-21c417dcf783c673', 'kultur-5c0772884c653e53', 'kultur-55d78c27e457c372', 'kultur-ae7cfd7b201d611d', 'kultur-b98a973013c89ba4', 'kultur-8f7afdf4b6c6722f', 'kultur-3329a8cc482cd9e0', 'kultur-1fe6a37ce40d23b5', 'kultur-e32424d39b46e04a', 'kultur-84942d7d3762d8fd', 'kultur-57aaf46ba8f9b8b3', 'kultur-de8e16c347f048f2', 'kultur-c24ba54f031d5259', 'kultur-7c85670cb9e5efd4', 'kultur-566ec4fa622824d3', 'kultur-e03a2c3f2e26824a', 'kultur-73bb75c063409a51', 'kultur-f1e12a5dd939e15a', 'kultur-54b4dcb0d96c396c', 'kultur-f126d29f90d9d2ba', 'kultur-0542748b80716902', 'kultur-c1276b0a0fc13eaf', 'kultur-f65e8d73a30599ac', 'kultur-0ca43c6d9d6816c1', 'kultur-c54bcbb48de62960', 'kultur-d988164e4a4e9099', 'kultur-d78126abf060f0cb', 'kultur-0cd689e3c831c0a8', 'kultur-ce141069a63ec1c1', 'kultur-b3947e9aad5bd032', 'kultur-1946e3b6ed7e29f1', 'kultur-4310f04488fd2c27', 'kultur-74da0cc1d8053d2f', 'kultur-af69a88eab521a52', 'kultur-aef9781d637e7d41', 'kultur-147799dd04d9a69b', 'kultur-a3f96fd5311c28c1', 'kultur-b74e146a4684447a', 'kultur-7fa01a8a53a58f2c', 'kultur-a4961d3fa0fd0649']
+        self.assertEqual(len(set(selected)),40)
+        by_id={r["id"]:r for r in rows}
+        raw=[]
+        for ident in selected:
+            r=by_id[ident]; a=assignments[ident]; ev=a["evidence"]
+            self.assertEqual(a["district"],r["district"])
+            self.assertEqual(a["city"],r["city"])
+            self.assertEqual(ev["boundary_candidate"],r["district"])
+            self.assertGreater(ev["boundary_distance_m"],d.MIN_MARGIN_M)
+            self.assertEqual(ev["portal_record"],r["kultur_portali_url"][0])
+            self.assertEqual(ev["live_review_url"],ev["portal_record"].replace("www.","beta."))
+            self.assertEqual(" ".join(ev["address_reviewed"].split())," ".join(portal[ev["portal_record"]]["adres"].split()))
+            self.assertIn(d.fold(r["district"]),d.fold(ev["address_reviewed"]))
+            self.assertEqual(a["fingerprint"],d.source_fingerprint(r,portal))
+            raw.append(dict(r,district=""))
+            self.assertEqual(d.apply_approved([dict(raw[-1],lat=raw[-1]["lat"]+.001)],portal,mapping),0)
+        self.assertEqual(d.apply_approved(raw,portal,mapping),40)
+        self.assertEqual(raw,[by_id[k] for k in selected])
+
 if __name__=="__main__":unittest.main()

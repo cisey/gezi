@@ -274,7 +274,11 @@ class BrowserAudit(unittest.TestCase):
         self.assertIn("(323)",p.locator("#filterCitySelect option:checked").inner_text())
         p.locator("#applyFiltersBtn").click()
         p.locator("#ilceSelect").select_option("__unknown_district__")
-        self.assertEqual(self.count(p),23)
+        # District enrichment changes expected counts; use the committed source, not app state.
+        dataset=json.loads((BASE/"data/yerler.json").read_text(encoding="utf-8"))
+        expected={r["id"] for r in dataset if r["city"]=="Ankara" and not r.get("district")}
+        self.assertTrue(expected)
+        self.assertEqual(set(p.evaluate("window.__GEZI_APP__.getState().filteredPlaces.map(x=>x.id)")),expected)
     def test_g10_hidden_favorite(self):
         p,_=self.page()
         p.locator("#toggleFiltersBtn").click()
@@ -554,7 +558,10 @@ class BrowserAudit(unittest.TestCase):
         self.assertFalse(p.evaluate("window.__GEZI_APP__.getState().nearby.active"))
         p.locator("#ilSelect").select_option("Ankara")
         p.locator("#ilceSelect").select_option("Altındağ")
-        self.assertEqual(self.count(p),94)
+        dataset=json.loads((BASE/"data/yerler.json").read_text(encoding="utf-8"))
+        expected={r["id"] for r in dataset if r["city"]=="Ankara" and r.get("district")=="Altındağ"}
+        self.assertTrue(expected)
+        self.assertEqual(set(p.evaluate("window.__GEZI_APP__.getState().filteredPlaces.map(x=>x.id)")),expected)
         p.reload();p.wait_for_selector(".place-item")
         self.assertEqual(p.locator("#ilSelect").input_value(),"Ankara")
         self.assertEqual(p.locator("#ilceSelect").input_value(),"Altındağ")
