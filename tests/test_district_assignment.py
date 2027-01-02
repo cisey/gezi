@@ -43,4 +43,34 @@ class DistrictAssignmentTests(unittest.TestCase):
             self.assertEqual(d.apply_approved([self.row],portal,f),0)
             self.assertEqual(d.apply_approved([self.row],portal,Path(tmp)/"missing"),0)
 
+ROOT=Path(__file__).resolve().parents[1]
+class GaziantepDistrictPass2Tests(unittest.TestCase):
+    def test_pinned_evidence_and_holdouts(self):
+        rows=json.loads((ROOT/'data/yerler.json').read_text(encoding='utf-8'))
+        p=json.loads((ROOT/'data/kultur_portali.json').read_text(encoding='utf-8'))
+        mapping_path=ROOT/'data/district_assignments.json'
+        assignments=json.loads(mapping_path.read_text(encoding='utf-8'))['assignments']
+        expected={'kultur-a66a1c899378d47b':'Nurdağı','kultur-4f50fbcff61485b4':'Şahinbey','kultur-089a0c275a93f2dc':'Şahinbey','kultur-01066d0c93d1b08f':'Şahinbey','kultur-8e77fc597d52a64f':'Araban','kultur-d347383322dd2588':'Araban','kultur-79e40cf4bb0852b2':'Şehitkamil','kultur-f965d7e6ca99a249':'Şehitkamil'}
+        hold={'kultur-14cd62cf22ef5935','kultur-89231ba629469641','kultur-7d1958945019ca8c'}
+        gaz={r['id']:r for r in rows if r['city']=='Gaziantep'}
+        self.assertEqual({k for k,v in gaz.items() if not v['district']},hold)
+        self.assertTrue(hold.isdisjoint(assignments))
+        before=[]
+        for ident,district in expected.items():
+            r=gaz[ident]; a=assignments[ident]
+            self.assertEqual((r['district'],a['district'],a['evidence']['boundary_candidate']),(district,)*3)
+            self.assertEqual(a['fingerprint'],d.source_fingerprint(r,p))
+            self.assertEqual(a['evidence']['portal_record'],r['kultur_portali_url'][0])
+            self.assertTrue(a['evidence']['independent_url'].startswith('https://'))
+            raw=dict(r,district='')
+            before.append(raw)
+            changed=dict(raw,lat=raw['lat']+.001)
+            self.assertEqual(d.apply_approved([changed],p,mapping_path),0)
+        self.assertEqual(d.apply_approved(before,p,mapping_path),8)
+        self.assertEqual(before,[gaz[k] for k in expected])
+        ali=assignments['kultur-f965d7e6ca99a249']['evidence']
+        self.assertIn('tbmm.gov.tr',ali['independent_url'])
+        self.assertIn('sehitkamil.bel.tr',ali['supporting_url'])
+        self.assertIn('Şahinbey',ali['conflict_note'])
+
 if __name__=="__main__":unittest.main()
