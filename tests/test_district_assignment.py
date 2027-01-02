@@ -50,8 +50,8 @@ class GaziantepDistrictPass2Tests(unittest.TestCase):
         p=json.loads((ROOT/'data/kultur_portali.json').read_text(encoding='utf-8'))
         mapping_path=ROOT/'data/district_assignments.json'
         assignments=json.loads(mapping_path.read_text(encoding='utf-8'))['assignments']
-        expected={'kultur-a66a1c899378d47b':'Nurdağı','kultur-4f50fbcff61485b4':'Şahinbey','kultur-089a0c275a93f2dc':'Şahinbey','kultur-01066d0c93d1b08f':'Şahinbey','kultur-8e77fc597d52a64f':'Araban','kultur-d347383322dd2588':'Araban','kultur-79e40cf4bb0852b2':'Şehitkamil'}
-        hold={'kultur-14cd62cf22ef5935','kultur-89231ba629469641','kultur-7d1958945019ca8c','kultur-f965d7e6ca99a249'}
+        expected={'kultur-a66a1c899378d47b':'Nurdağı','kultur-4f50fbcff61485b4':'Şahinbey','kultur-089a0c275a93f2dc':'Şahinbey','kultur-01066d0c93d1b08f':'Şahinbey','kultur-8e77fc597d52a64f':'Araban','kultur-d347383322dd2588':'Araban','kultur-79e40cf4bb0852b2':'Şehitkamil','kultur-f965d7e6ca99a249':'Şehitkamil'}
+        hold={'kultur-14cd62cf22ef5935','kultur-89231ba629469641','kultur-7d1958945019ca8c'}
         gaz={r['id']:r for r in rows if r['city']=='Gaziantep'}
         self.assertEqual({k for k,v in gaz.items() if not v['district']},hold)
         self.assertTrue(hold.isdisjoint(assignments))
@@ -66,7 +66,11 @@ class GaziantepDistrictPass2Tests(unittest.TestCase):
             before.append(raw)
             changed=dict(raw,lat=raw['lat']+.001)
             self.assertEqual(d.apply_approved([changed],p,mapping_path),0)
-        self.assertEqual(d.apply_approved(before,p,mapping_path),7)
+        self.assertEqual(d.apply_approved(before,p,mapping_path),8)
         self.assertEqual(before,[gaz[k] for k in expected])
+        ali=assignments['kultur-f965d7e6ca99a249']['evidence']
+        self.assertIn('tbmm.gov.tr',ali['independent_url'])
+        self.assertIn('sehitkamil.bel.tr',ali['supporting_url'])
+        self.assertIn('Şahinbey',ali['conflict_note'])
 
 if __name__=="__main__":unittest.main()
