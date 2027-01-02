@@ -205,4 +205,29 @@ class MerkezDistrictPass6Tests(unittest.TestCase):
         self.assertEqual(d.apply_approved(raw,portal,mapping),30)
         self.assertEqual(raw,[by_id[k] for k in selected])
 
+class MerkezDistrictPass7Tests(unittest.TestCase):
+    def test_20_live_administrative_merkez_addresses(self):
+        rows=json.loads((ROOT/"data/yerler.json").read_text(encoding="utf-8"))
+        portal=json.loads((ROOT/"data/kultur_portali.json").read_text(encoding="utf-8"))
+        mapping=ROOT/"data/district_assignments.json"
+        assignments=json.loads(mapping.read_text(encoding="utf-8"))["assignments"]
+        selected=['kultur-24b1e3f54ad6aed7', 'kultur-1b5f426b37c6a997', 'kultur-f63a9c1075f04c73', 'kultur-febc1333c0ae4bca', 'kultur-854895441fa986d5', 'kultur-997b16980b82abc3', 'kultur-ca4dc159ec554a5b', 'kultur-a1b2539e04a205d2', 'kultur-a3b94a606099e28e', 'kultur-277c9cbbe1054956', 'kultur-b3dc9c0b1ae8b2bc', 'kultur-23f17d8413635381', 'kultur-8cbb71f3022b30bc', 'kultur-aac07e0010d6ec72', 'kultur-21301daada40be66', 'kultur-128bb408af0d5568', 'kultur-d169e312d698443e', 'kultur-a138680372f14933', 'kultur-2480143e4259e62b', 'kultur-93f2b7bf7728c0b8']
+        self.assertEqual(len(set(selected)),20)
+        by_id={r["id"]:r for r in rows}
+        raw=[]
+        for ident in selected:
+            r=by_id[ident]; a=assignments[ident]; ev=a["evidence"]
+            self.assertEqual((a["district"],r["district"],ev["boundary_candidate"]),("Merkez",)*3)
+            self.assertEqual(a["city"],r["city"])
+            self.assertGreater(ev["boundary_distance_m"],d.MIN_MARGIN_M)
+            self.assertEqual(ev["portal_record"],r["kultur_portali_url"][0])
+            self.assertEqual(ev["live_review_url"],ev["portal_record"].replace("www.","beta."))
+            self.assertEqual(" ".join(ev["address_reviewed"].split())," ".join(portal[ev["portal_record"]]["adres"].split()))
+            self.assertIn("merkez",d.fold(ev["address_reviewed"]))
+            self.assertEqual(a["fingerprint"],d.source_fingerprint(r,portal))
+            raw.append(dict(r,district=""))
+            self.assertEqual(d.apply_approved([dict(raw[-1],lat=raw[-1]["lat"]+.001)],portal,mapping),0)
+        self.assertEqual(d.apply_approved(raw,portal,mapping),20)
+        self.assertEqual(raw,[by_id[k] for k in selected])
+
 if __name__=="__main__":unittest.main()
