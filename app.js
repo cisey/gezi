@@ -500,7 +500,6 @@
       if (v === "g") g++;
     }
     document.getElementById("cntG").textContent = g;
-    document.getElementById("cntGModal").textContent = g;
     document.getElementById("filterResultCount").textContent = state.filteredPlaces.length;
   }
 
@@ -586,7 +585,8 @@
       button.setAttribute("aria-label", label + " filtresini kaldır");
       button.onclick = () => {
         clear(); if (redraw) applyFiltersAndRender();
-        document.getElementById("toggleFiltersBtn").focus({preventScroll:true});
+        const focusTarget = document.documentElement.dataset.layout === "desktop" ? "favQuickBtn" : "toggleFiltersBtn";
+        document.getElementById(focusTarget).focus({preventScroll:true});
       };
       box.append(button);
     };
@@ -611,19 +611,19 @@
   }
 
   function syncQuickStripState() {
-    document.getElementById("favQuickBtn").classList.toggle("active", state.filters.status === "g");
+    const favorite = document.getElementById("favQuickBtn");
+    favorite.classList.toggle("active", state.filters.status === "g");
+    favorite.setAttribute("aria-pressed", String(state.filters.status === "g"));
     document.getElementById("onlyMuzekart").checked = state.filters.onlyMuzekart;
     document.getElementById("nearbyBtn").classList.toggle("active", state.nearby.active);
     document.getElementById("kumeBtn").classList.toggle("active", Boolean(state.kumeSet));
     const sortSel = document.getElementById("sortSelect");
     if (sortSel.value !== state.filters.sort) sortSel.value = state.filters.sort;
     sortSel.classList.toggle("active", state.filters.sort !== "puan");
+    document.getElementById("minRatingSelect").classList.toggle("active", state.filters.minRating > 0);
+    document.getElementById("minReviewsSelect").classList.toggle("active", state.filters.minReviews > 0);
     document.getElementById("sortHint").textContent = "· " + ({puan:"Puana göre",oy:"Yoruma göre",yakin:"En yakın"}[state.filters.sort] || "Puana göre");
 
-    document.querySelectorAll("#filterStatusPills [data-status]").forEach((btn) => {
-      btn.classList.toggle("active", state.filters.status === btn.dataset.status);
-      btn.setAttribute("aria-pressed", String(state.filters.status === btn.dataset.status));
-    });
   }
 
   // ---------- İl & İlçe Seçiciler ----------
@@ -761,6 +761,7 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "chip" + (selectedSet.has(label) ? " active" : "");
+      btn.setAttribute("aria-pressed", String(selectedSet.has(label)));
       btn.innerHTML = `${escapeHtml(label)} <span class="chip-cnt">${count}</span>`;
       btn.addEventListener("click", () => onToggle(label));
       container.appendChild(btn);
@@ -811,6 +812,7 @@
     document.querySelectorAll("#durationChips .chip").forEach((btn) => {
       const key = btn.dataset.dur;
       btn.classList.toggle("active", state.filters.durations.has(key));
+      btn.setAttribute("aria-pressed", String(state.filters.durations.has(key)));
       btn.querySelector("[data-dur-cnt]").textContent = durCounts[key] || 0;
     });
 
@@ -2030,6 +2032,12 @@ ${folders}
 
     // Süzgeç çekmecesi modalı
     const filtersModal = document.getElementById("filtersModal");
+    filtersModal.querySelectorAll("details.filter-details").forEach((details) => {
+      const summary = details.querySelector("summary");
+      const syncExpanded = () => summary.setAttribute("aria-expanded", String(details.open));
+      details.addEventListener("toggle", syncExpanded);
+      syncExpanded();
+    });
     document.getElementById("toggleFiltersBtn").addEventListener("click", () => {
       filtersModal.classList.remove("hidden");
       if (filterDrawerDirty) {
@@ -2089,13 +2097,7 @@ ${folders}
     document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
     document.getElementById("clearFiltersInlineBtn").addEventListener("click", resetAllFilters);
 
-    // Çekmece içi durum, süre, birlikte ve anahtarlar
-    document.querySelectorAll("#filterStatusPills [data-status]").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        state.filters.status = state.filters.status === "g" ? "all" : "g";
-        applyFiltersAndRender();
-      });
-    });
+    // Çekmece içi süre, birlikte ve anahtarlar
     document.querySelectorAll("#durationChips .chip").forEach((btn) => {
       btn.addEventListener("click", () => {
         const k = btn.dataset.dur;

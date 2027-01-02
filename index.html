@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="./vendor/leaflet.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.Default.css">
-  <link rel="stylesheet" href="./style.css?v=20270102-plain-rating">
+  <link rel="stylesheet" href="./style.css?v=20270102-compact-filters">
   <link rel="stylesheet" href="./atlas-shell.css?v=20270102-neutral-city" data-atlas-shell-css>
   <script src="./atlas-shell.js?v=20270101-compact-rating"></script>
 <script>
@@ -116,7 +116,25 @@ apply();
             <option value="">İlçe</option>
           </select>
           <button id="nearbyBtn" type="button" class="pill">Yakınımda</button>
-          <button id="favQuickBtn" type="button" class="pill">Favoriler (<span id="cntG">0</span>)</button>
+          <button id="favQuickBtn" type="button" class="pill" aria-pressed="false">Favoriler (<span id="cntG">0</span>)</button>
+          <select id="sortSelect" class="select-md" aria-label="Sıralama">
+            <option value="puan">Puan sırası</option>
+            <option value="oy">Yorum sırası</option>
+            <option value="yakin">En yakın</option>
+          </select>
+          <select id="minRatingSelect" class="select-md" aria-label="En az Google puanı">
+              <option value="0">Puan: Tümü</option>
+              <option value="4.0">★ 4,0+</option>
+              <option value="4.3">★ 4,3+</option>
+              <option value="4.5">★ 4,5+</option>
+              <option value="4.7">★ 4,7+</option>
+            </select>
+          <select id="minReviewsSelect" class="select-md" aria-label="En az yorum sayısı">
+              <option value="0">Yorum: Tümü</option>
+              <option value="50">50+ yorum</option>
+              <option value="250">250+ yorum</option>
+              <option value="1000">1.000+ yorum</option>
+            </select>
           <select id="radiusSelect" class="pill-select hidden" aria-label="Mesafe sınırı">
             <option value="5">5 km</option>
             <option value="15">15 km</option>
@@ -223,10 +241,44 @@ apply();
         </div>
 
         <div class="filter-group">
-          <div id="filterStatusPills" class="chip-grid" role="group" aria-label="Favoriler">
-            <button type="button" class="chip" data-status="g" aria-pressed="false">Favorilerim <span class="chip-cnt" id="cntGModal">0</span></button>
-          </div>
+          <label class="filter-label">Kategori</label>
+          <div id="groupChips" class="chip-grid"></div>
         </div>
+
+        <details class="filter-details" id="typeDisclosure">
+          <summary aria-controls="typeChips" aria-expanded="false">Alt Türler</summary>
+          <div id="typeChips" class="chip-grid chip-grid-scroll"></div>
+        </details>
+
+
+
+        <details class="filter-details" id="extraFilterDisclosure">
+          <summary aria-controls="extraFilterOptions" aria-expanded="false">Diğer filtreler</summary>
+          <div id="extraFilterOptions">
+            <div id="togetherFiltersGroup" class="filter-group hidden">
+              <label class="filter-label">Birlikte Süzgeci</label>
+              <div class="chip-grid">
+                <button type="button" class="chip" data-together="all_star">Herkesin ⭐ verdikleri</button>
+                <button type="button" class="chip" data-together="min2_star">En az 2 kişi ⭐</button>
+                <button type="button" class="chip" data-together="no_x">Kimsenin ✖ vermediği</button>
+              </div>
+            </div>
+            <div class="filter-switches">
+              <label class="switch-row">
+                <input id="onlyMuzekart" type="checkbox">
+                <span>🎫 Sadece Müzekart ile girilen yerler</span>
+              </label>
+              <label class="switch-row">
+                <input id="showUnimportantMounds" type="checkbox">
+                <span>Önemsiz kayıtları da göster (sıradan höyük, tepe, çeşme...)</span>
+              </label>
+              <label class="switch-row">
+                <input id="showHiddenRecords" type="checkbox">
+                <span>Gizlenen kayıtları göster</span>
+              </label>
+            </div>
+          </div>
+        </details>
 
         <div class="filter-group">
           <label class="filter-label">Ziyaret Süresi</label>
@@ -235,70 +287,6 @@ apply();
             <button type="button" class="chip" data-dur="orta">🕐 Orta (26–75 dk) <span class="chip-cnt" data-dur-cnt="orta">0</span></button>
             <button type="button" class="chip" data-dur="uzun">🌄 Uzun (&gt;75 dk) <span class="chip-cnt" data-dur-cnt="uzun">0</span></button>
           </div>
-        </div>
-
-        <div class="filter-group">
-          <label class="filter-label">Kategori</label>
-          <div id="groupChips" class="chip-grid"></div>
-        </div>
-
-        <details class="filter-details">
-          <summary>Alt Türler</summary>
-          <div id="typeChips" class="chip-grid chip-grid-scroll" style="margin-top:8px;"></div>
-        </details>
-
-
-
-        <div id="togetherFiltersGroup" class="filter-group hidden">
-          <label class="filter-label">Birlikte Süzgeci</label>
-          <div class="chip-grid">
-            <button type="button" class="chip" data-together="all_star">Herkesin ⭐ verdikleri</button>
-            <button type="button" class="chip" data-together="min2_star">En az 2 kişi ⭐</button>
-            <button type="button" class="chip" data-together="no_x">Kimsenin ✖ vermediği</button>
-          </div>
-        </div>
-
-        <div class="filter-group">
-          <label class="filter-label" for="sortSelect">Sıralama</label>
-          <select id="sortSelect" class="select-md" aria-label="Sıralama">
-            <option value="puan">⭐ En Yüksek Puan</option>
-            <option value="oy">💬 En Çok Yorum</option>
-            <option value="yakin">📍 En Yakın</option>
-          </select>
-        </div>
-
-        <div class="filter-group">
-          <label class="filter-label">Google Puanı &amp; Yorum</label>
-          <div class="filter-loc-grid">
-            <select id="minRatingSelect" class="select-md" aria-label="En az Google puanı">
-              <option value="0">Puan: Tümü</option>
-              <option value="4.0">★ 4.0 ve üzeri</option>
-              <option value="4.3">★ 4.3 ve üzeri</option>
-              <option value="4.5">★ 4.5 ve üzeri</option>
-              <option value="4.7">★ 4.7 ve üzeri</option>
-            </select>
-            <select id="minReviewsSelect" class="select-md" aria-label="En az yorum sayısı">
-              <option value="0">Yorum: Tümü</option>
-              <option value="50">50+ yorum</option>
-              <option value="250">250+ yorum</option>
-              <option value="1000">1.000+ yorum</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="filter-switches">
-          <label class="switch-row">
-            <input id="onlyMuzekart" type="checkbox">
-            <span>🎫 Sadece Müzekart ile girilen yerler</span>
-          </label>
-          <label class="switch-row">
-            <input id="showUnimportantMounds" type="checkbox">
-            <span>Önemsiz kayıtları da göster (sıradan höyük, tepe, çeşme...)</span>
-          </label>
-          <label class="switch-row">
-            <input id="showHiddenRecords" type="checkbox">
-            <span>Gizlenen kayıtları göster</span>
-          </label>
         </div>
       </div>
 
@@ -467,7 +455,7 @@ apply();
 
   <script src="./vendor/leaflet.js"></script>
   <script src="./vendor/leaflet.markercluster.js"></script>
-  <script src="./app.js?v=20270102-district-match"></script>
+  <script src="./app.js?v=20270102-compact-filters"></script>
 <footer class="layout-footer">
   <div class="footer-resources">
     <div class="footer-sources">
